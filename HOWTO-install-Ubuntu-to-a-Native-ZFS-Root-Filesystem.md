@@ -4,12 +4,12 @@ These are instructions for recreating the Native ZFS Root Filesystem Demo virtua
 
 ### System Requirements
 
-  * Ubuntu Live CD.
-  * AMD64 compatible computer.  (ie: 64-bit; x86_64)
+  * 64-bit Ubuntu Live CD.
+  * AMD64 compatible computer. (ie: x86_64)
+  * 8GB disk storage available.
   * 2GB memory minimum.
-  * 8GB disk.
 
-Systems that have less than 2GB of memory start unreliably.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
+Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
 
 
 ## Step 1: Prepare The Install Environment
