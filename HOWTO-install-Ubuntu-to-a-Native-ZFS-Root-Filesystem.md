@@ -161,20 +161,21 @@ This `preferences` file prevents the installation of the regular GRUB package.  
 	# mount --bind /proc /mnt/proc
 	# mount --bind /sys  /mnt/sys
 	# chroot /mnt /bin/bash --login
-Install these packages on the new system:
+
+5.6 Install these packages on the new system:
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
 	# apt-get install linux-image linux-image-generic linux-headers-generic
 
 Remember that we do *not* want the regular GRUB package to be installed when the kernel package is installed.  If the regular GRUB package is installed, then all subsequent `dpkg` actions will result in warnings.  Remove the grub-pc and grub-common packages if they are accidentally installed.
 
-5.6  Install ZFS on the new system:
+5.7  Install ZFS on the new system:
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-get update
 	# apt-get install ubuntu-zfs
 	# apt-get install zfs-initramfs
 
-5.7  Set a root password on a the new system:
+5.8  Set a root password on a the new system:
 	# passwd root
 
 If instead you want a regular user account and an `/etc/sudoers` configuration like the regular Ubuntu desktop installer does it, then make those changes now.
@@ -199,7 +200,7 @@ Do not reboot the computer until you get exactly that result message.
 
 Remember that `/boot/grub` was mounted in step 4.3, and that the the `*.mod` files must be in a 'stage1' compatible filesystem, which means that they cannot be in a ZFS filesystem.
 
-Obtaining the latest GRUB source code and compiling it against the zfs-lib package is difficult and beyond the scope of this document.  Right now, the autoconf only checks for the Debian kFreeBSD libraries, but it should be patched to recognize the Linux libraries too.
+Obtaining the latest GRUB source code and compiling it against the zfs-lib package for Linux is difficult and beyond the scope of this document.  Right now, the autoconf only checks for the Debian kFreeBSD libraries, but it should be patched to recognize the Linux libraries too.
 
 
 ## Step 7: GRUB Configuration
@@ -234,15 +235,15 @@ Refer to the GRUB documentation for more information on the `(hd0,1)` syntax, wh
 7.2  Refresh the initrd files:
 	# update-initramfs -c -k all
 
-Until the GRUB packages are enhanced to recognize a ZFS root filesystem, you must manually repeat Step 7.1 and Step 7.2 each time a kernel package is installed or updated. 
+Until the GRUB packages are enhanced to automatically recognize a ZFS root filesystem, you must manually repeat Step 7.1 and Step 7.2 each time a kernel package is installed or updated. 
 
 
 ## Step 8:  Cleanup and First Reboot
 
-8.1  If you are still in the `chroot` environment, then exit back to the LiveCD environment.
+8.1  Exit back to the LiveCD environment if you are still in the `chroot` environment.
 	# exit
 
-8.2  Run these commands in the LiveCD environment:
+8.2  Run these commands in the LiveCD environment to dismount all filesystems:
 	# umount /mnt/boot/grub
 	# umount /mnt/dev
 	# umount /mnt/proc
