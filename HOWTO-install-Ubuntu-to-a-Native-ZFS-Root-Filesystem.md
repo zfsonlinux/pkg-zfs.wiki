@@ -77,15 +77,10 @@ The pool name is arbitrary.  On systems that can automatically install to ZFS, t
 3.4  Create a descendant filesystem for the Ubuntu system:
 	# zfs create rpool/ROOT/ubuntu-1
 
-The filesystem name is arbitrary.  Notice how the `/rpool/ROOT/ubuntu-1` directory tree was created in the LiveCD environment.
-
-The word "root" has many contexts in the Unix world.  In just this document we have a root user, a root pool, and conventional ROOT, and system root.  Each means something different.
-
+On Solaris systems, the root filesystem is cloned and the suffix is incremented for major system changes through `pkg image-update` or `beadm`.  It is possible to hook APT to do the same thing, but currently unimplemented.
 
 3.5  Dismount all ZFS filesystems.
 	# zfs umount -a
-
-The `/rpool/ROOT/ubuntu-1` directory should disappear.
 
 3.6  Set the `mountpoint` property on the root filesystem:
 	# zfs set mountpoint=/ rpool/ROOT/ubuntu-1
@@ -105,11 +100,11 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 4.1  Import the pool:
 	# zpool import -N rpool
-The `-N` switch prevents automatic mounting.  Step 3.6 set a `mountpoint=/` property on a filesystem in this pool,  so importing it to a foreign system (the LiveCD environment) now requires the `-R` parameter.
+The `-N` switch prevents automatic mounting.  The `mountpoint=/` property was set on a filesystem in this pool by Step 3.4, so automatically importing it to a foreign system (the LiveCD environment) now requires the `-N` switch or the `-R` parameter.
 
 4.2  Manually mount the root filesystem through the system helper:
 	# mount -t zfs rpool/ROOT/ubuntu-1 /mnt
-Do not use the `zfs mount` command here, and be precise because "rpool/ROOT/ubuntu-1" means something different than "/rpool/ROOT/ubuntu-1" or "rpool/ROOT/ubuntu-1/".
+Do not use the `zfs mount` command here.  Note that "rpool/ROOT/ubuntu-1" means something different than "/rpool/ROOT/ubuntu-1" or "rpool/ROOT/ubuntu-1/".
 
 4.3  Mount the small boot filesystem that was created in step 3.1: 
 	# mkdir -p /mnt/boot/grub
@@ -130,7 +125,7 @@ The `debootstrap` command leaves the new system in an unconfigured state.  We wi
 
 5.2  The `/mnt/etc/fstab` file should be empty.  Add this line to the `/mnt/etc/fstab` file.
 	/dev/sda2  /boot/grub  ext2  defaults  0  1
-The regular Ubuntu installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab file`, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
+The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab file`, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
 
 5.3  Edit the `/mnt/etc/network/interfaces` file so that it contains something like this:
 	# interfaces(5) file used by ifup(8) and ifdown(8)
@@ -151,12 +146,12 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	Pin: version *
 	Pin-Priority: -1
 
-The `preferences` parser is brittle; extra whitespace can cause APT to ignore it or fail on it.  The `preferences` file must contain exactly:
- * One empty line between stanzas.
- * Zero whitespace before the first stanza.
- * Zero whitespace after the last stanza.
- * Zero tab characters.
- * Zero comments.
+The `preferences` parser is brittle; extra whitespace can cause APT to ignore it or to fail.  The `preferences` file must contain exactly:
+  * One empty line between stanzas.
+  * Zero whitespace before the first stanza.
+  * Zero whitespace after the last stanza.
+  * Zero tab characters.
+  * Zero comments.
 This `preferences` file prevents the installation of the regular GRUB package.  We do a local GRUB installation later.
 
 5.5  Rebind the virtual filesystems from the LiveCD environment to the new system and `chroot` into it:
@@ -180,7 +175,7 @@ Remember that we do *not* want the regular GRUB package to be installed when the
 5.7  Set a root password on a the new system:
 	# passwd root
 
-If instead you want a regular user account and an `/etc/sudoers` configuration like the regular Ubuntu installer does it, then make those changes now.
+If instead you want a regular user account and an `/etc/sudoers` configuration like the regular Ubuntu desktop installer does it, then make those changes now.
 
 
 ## Step 6:  GRUB Installation
@@ -227,13 +222,15 @@ Obtaining the latest GRUB source code and compiling it against the zfs-lib packa
 	  initrd /ROOT/ubuntu-1/@/boot/initrd.img-2.6.35-27-generic
 	}
 
-
-7.2  Create the initrd file:
-	# update-initramfs -c -k all
-
 Remember to substitute `ubuntu-1` for the name of the ZFS filesystem that Step 3.4 created.  Also substitute `vmlinuz-2.6.35-27-generic` for the kernel that is currently installed to the `/boot` directory.
 
 Check that the `grub.cfg` file is in the boot filesystem that Step 3.1 created, not the ZFS root filesystem.
+
+Refer to the GRUB documentation for more information on the `(hd0,1)` syntax, which means "first partition on the first hard disk" and corresponds to the `/dev/sda1` device node.  `(hd0,2)` would be `/dev/sda2`, and `(hd1,1)` would be `/dev/sdb1`.
+
+
+7.2  Refresh the initrd files:
+	# update-initramfs -c -k all
 
 Until the GRUB packages are enhanced to recognize a ZFS root filesystem, you must manually repeat Step 7.1 and Step 7.2 each time a kernel package is installed or updated. 
 
@@ -261,13 +258,11 @@ The `zpool export` command must succeed without being forced or the new system w
 
 The zfs-initramfs package requires that `boot=zfs` always be on the kernel command line.  If the `boot=zfs` parameter is not set, then the init process skips the ZFS routine entirely.  This behavior is for safety; it makes the casual installation of the zfs-initramfs package unlikely to break a working system.
 
-ZFS properties can be overridden on the the kernel command line with `rpool` and `bootfs` arguments.
-
-For example, at the GRUB prompt:
+ZFS properties can be overridden on the the kernel command line with `rpool` and `bootfs` arguments.  For example, at the GRUB prompt:
 
 `linux /ROOT/ubuntu-1/@/boot/vmlinuz-2.6.35-27-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
 
-Note that GRUB does not currently dereference symbolic links in a ZFS filesystem.  You cannot use the  `/vmlinux` or `/initrd.img` symlinks that are usually present as GRUB parameters.
+Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
 
 # Roadmap
