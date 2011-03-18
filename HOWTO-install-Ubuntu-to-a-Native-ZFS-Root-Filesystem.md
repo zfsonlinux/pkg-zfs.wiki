@@ -146,12 +146,14 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	Pin: version *
 	Pin-Priority: -1
 
-The `preferences` parser is brittle; extra whitespace can cause APT to ignore it or to fail.  The `preferences` file must contain exactly:
+The `preferences` parser is brittle; extra whitespace can cause APT to fail or ignore the configuration.  The `preferences` file must contain exactly:
+
   * One empty line between stanzas.
   * Zero whitespace before the first stanza.
   * Zero whitespace after the last stanza.
   * Zero tab characters.
   * Zero comments.
+
 This `preferences` file prevents the installation of the regular GRUB package.  We do a local GRUB installation later.
 
 5.5  Rebind the virtual filesystems from the LiveCD environment to the new system and `chroot` into it:
