@@ -155,8 +155,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-add-repository ppa:dajhorn/zfs-grub
 	# apt-get update
-	# apt-get install ubuntu-zfs zfs-initramfs
 	# apt-get install linux-image linux-image-generic linux-headers-generic
+	# apt-get install ubuntu-zfs zfs-initramfs
 
 5.7  Set a root password on a the new system:
 	# passwd root
