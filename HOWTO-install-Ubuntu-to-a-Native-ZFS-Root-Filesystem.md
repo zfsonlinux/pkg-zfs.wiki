@@ -59,7 +59,9 @@ The partition table in the OVA example looks like this:
 	/dev/sda1    *          1           1        8001   be  Solaris boot
 	/dev/sda2            1305        1305    10474380   bf  Solaris
 
-**Note:**  Recent GRUB releases expect that the /boot/grub/grubenv file be writable in the pre-Linux environment.  Until GRUB gets a ZFS write enhancement, the GRUB modules must be installed to a separate filesystem.  If /boot/grub is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`   
+**Note:**  Recent GRUB releases expect that the /boot/grub/grubenv file be writable in the pre-Linux environment.  Until GRUB gets a ZFS write enhancement, the GRUB modules must be installed to a separate filesystem.
+
+If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza.  Edit the `/etc/grub.d/10_linux` file to make the change permanent.
 
 **Remember:**  Substitute `/dev/sda1` and `/dev/sda2` appropriately below.
 
