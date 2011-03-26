@@ -235,10 +235,10 @@ Two things must happen before Debian or Ubuntu installations to a native ZFS fil
 
     + The Debian kFreeBSD installer already has preliminary support for direct installation to a native ZFS root filesystem that could be added to the Ubuntu alternate installer.
 
-  * GRUB Enhancements
+  * GRUB Enhancements (finished)
 
-    + The regular GRUB packages in Ubuntu releases prior to 11.04 Natty Narwhal do not recognize zpool version 28 or lack zfs support entirely.  The local GRUB 1.99~rc1 build provided here was taken directly from the upstream bzr head and forcibly linked against zfs-lib.  It should be properly patched and packaged.
+    + <strike>The regular GRUB packages in Ubuntu releases prior to 11.04 Natty Narwhal do not recognize zpool version 28 or lack zfs support entirely.  The local GRUB 1.99~rc1 build provided here was taken directly from the upstream bzr head and forcibly linked against zfs-lib.  It should be properly patched and packaged.</strike>
 
-    + The `grub-probe` utility must be enhanced to resolve a "zfs" mount point.
+    + <strike>The `grub-probe` utility must be enhanced to resolve a "zfs" mount point.</strike>
 
-    + The `grub-mkconfig` utility and its run-parts must be enhanced to recognize a ZFS root and create the `/boot/grub/grub.cfg` file appropriately.
+    + <strike>The `grub-mkconfig` utility and its run-parts must be enhanced to recognize a ZFS root and create the `/boot/grub/grub.cfg` file appropriately.</strike>
