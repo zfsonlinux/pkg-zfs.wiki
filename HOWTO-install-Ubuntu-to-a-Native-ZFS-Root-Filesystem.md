@@ -59,17 +59,17 @@ The partition table in the OVA example looks like this:
 	/dev/sda1    *          1           1        8001   be  Solaris boot
 	/dev/sda2            1305        1305    10474380   bf  Solaris
 
-**Note:**  Recent GRUB releases expect that the /boot/grub/grubenv file be writable in the pre-Linux environment.  Until GRUB gets a ZFS write enhancement, the GRUB modules must be installed to a separate filesystem.
-
-If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza.  Edit the `/etc/grub.d/10_linux` file to make the change permanent.
-
 **Remember:**  Substitute `/dev/sda1` and `/dev/sda2` appropriately below.
+
+**Note:**  Recent GRUB releases assume that the /boot/grub/grubenv file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules must be installed to a separate filesystem.
+
+**Hint:** If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
 
 
 ## Step 3: Disk Formatting
 
 3.1  Format the small boot partition created by Step 2.2 as a filesystem that has stage1 GRUB support.  The OVA example was created like this:
-	# mke2fs -m 0 -L /boot/grub /dev/sda1
+	# mke2fs -m 0 -L /boot/grub -j /dev/sda1
 
 3.2  Create the root pool on the larger partition:
 	# zpool create rpool /dev/sda2
