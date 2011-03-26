@@ -147,23 +147,21 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# mount --bind /sys  /mnt/sys
 	# chroot /mnt /bin/bash --login
 
-5.5 Install these packages on the new system:
+5.5 Install PPA support like this:
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
-	# apt-get install linux-image linux-image-generic linux-headers-generic
-
-Install the ubuntu-desktop package if you want a full Ubuntu installation.
 
 5.6  Install ZFS on the new system:
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-add-repository ppa:dajhorn/zfs-grub
 	# apt-get update
 	# apt-get install ubuntu-zfs zfs-initramfs
+	# apt-get install linux-image linux-image-generic linux-headers-generic
 
 5.7  Set a root password on a the new system:
 	# passwd root
 
-If instead you want a regular user account and an `/etc/sudoers` configuration like the regular Ubuntu desktop installer does it, then make those changes now.
+Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.
 
 
 ## Step 6:  GRUB Installation
