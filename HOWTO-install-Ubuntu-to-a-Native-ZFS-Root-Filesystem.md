@@ -127,9 +127,9 @@ The `debootstrap` command leaves the new system in an unconfigured state.  We wi
 	# cp /etc/hostname /mnt/etc/
 	# cp /etc/hosts /mnt/etc/
 
-5.2  The `/mnt/etc/fstab` file should be empty.  Add this line to the `/mnt/etc/fstab` file.
-	/dev/sda1  /boot/grub  ext2  defaults  0  1
-The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab file`, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
+5.2  The `/mnt/etc/fstab` file should be empty except for a comment.  Add this line to the `/mnt/etc/fstab` file:
+	/dev/sda1  /boot/grub  auto  defaults  0  1
+The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab` file, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
 
 5.3  Edit the `/mnt/etc/network/interfaces` file so that it contains something like this:
 	# interfaces(5) file used by ifup(8) and ifdown(8)
