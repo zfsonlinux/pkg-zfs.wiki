@@ -178,13 +178,13 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 
 6.3  Refresh the initrd files:
 	# update-initramfs -c -k all
-	update-initramfs: Generating /boot/initrd.img-2.6.35-22-virtual
+	update-initramfs: Generating /boot/initrd.img-2.6.35-22-generic
 
 6.4  Update the boot configuration:
 	# update-grub
 	Generating grub.cfg ...
-	Found linux image: /boot/vmlinuz-2.6.35-22-virtual
-	Found initrd image: /boot/initrd.img-2.6.35-22-virtual
+	Found linux image: /boot/vmlinuz-2.6.35-22-generic
+	Found initrd image: /boot/initrd.img-2.6.35-22-generic
 	done
 
 6.5  Install the boot loader to the MBR like this:
