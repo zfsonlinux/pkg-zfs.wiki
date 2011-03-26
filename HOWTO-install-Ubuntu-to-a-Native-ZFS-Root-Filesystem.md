@@ -178,16 +178,16 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 	# ls /boot/grub/zfs*
 	/boot/grub/zfs.mod  /boot/grub/zfsinfo.mod
 
-6.3  Update the boot configuration:
+6.3  Refresh the initrd files:
+	# update-initramfs -c -k all
+	update-initramfs: Generating /boot/initrd.img-2.6.35-22-virtual
+
+6.4  Update the boot configuration:
 	# update-grub
 	Generating grub.cfg ...
 	Found linux image: /boot/vmlinuz-2.6.35-22-virtual
 	Found initrd image: /boot/initrd.img-2.6.35-22-virtual
 	done
-
-6.4  Refresh the initrd files:
-	# update-initramfs -c -k all
-	update-initramfs: Generating /boot/initrd.img-2.6.35-22-virtual
 
 6.5  Install the boot loader to the MBR like this:
 	# grub-install /dev/sda
@@ -196,10 +196,9 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 Do not reboot the computer until you get exactly that result message.
 
 
-
 ## Step 7:  Cleanup and First Reboot
 
-7.1  Exit back to the LiveCD environment if you are still in the `chroot` environment.
+7.1  Exit from th `chroot` environment back to the LiveCD environment:
 	# exit
 
 7.2  Run these commands in the LiveCD environment to dismount all filesystems:
