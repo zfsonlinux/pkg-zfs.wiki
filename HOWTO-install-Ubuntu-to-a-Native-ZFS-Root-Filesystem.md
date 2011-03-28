@@ -3,7 +3,7 @@ These are instructions for recreating the Native ZFS Root Filesystem Demo virtua
 **Do not** use this procedure to dual-boot Linux on an existing ZFS filesystem if the boot loader was installed by Solaris because `beadm` does not recognize grub2 installations.
 
 ### System Requirements
-  * 64-bit Ubuntu Live CD.
+  * 64-bit Ubuntu Live CD.  (*not* the alternate installer)
   * AMD64 compatible computer. (ie: x86_64)
   * 8GB disk storage available.
   * 2GB memory minimum.
