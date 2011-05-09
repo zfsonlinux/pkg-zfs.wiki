@@ -11,22 +11,24 @@ These are instructions for recreating the Native ZFS Root Filesystem Demo virtua
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
 
 ### Current Version
-* Ubuntu_Native_ZFS_Demo-4.ova 
-* Ubuntu 10.10 Maverick Meerkat
-* spl-0.6.0.5 (upstream spl-0.6.0-rc2 with patches)
-* zfs-0.6.0.5 (upstream zfs-0.6.0-rc2 with patches)
+* Ubuntu_Native_ZFS_Demo-5.ova 
+* Ubuntu 11.04 Natty Narwhal
+* spl-0.6.0.13 (upstream spl-0.6.0-rc4)
+* zfs-0.6.0.13 (upstream zfs-0.6.0-rc4)
 
 ## Step 1: Prepare The Install Environment
 
 1.1 Start the Ubuntu LiveCD and open a terminal at the desktop.
 
 1.2 Input these commands at the terminal prompt:
+
 	$ sudo -i
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-get update
 	# apt-get install debootstrap ubuntu-zfs
 
 1.3 Check that the ZFS filesystem is installed and available:
+
 	# modprobe zfs
 	# dmesg | grep ZFS:
 	ZFS: Loaded module v0.6.0.5, ZFS pool version 28, ZFS filesystem version 5
@@ -69,9 +71,11 @@ The partition table in the OVA example looks like this:
 ## Step 3: Disk Formatting
 
 3.1  Format the small boot partition created by Step 2.2 as a filesystem that has stage1 GRUB support.  The OVA example was created like this:
+
 	# mke2fs -m 0 -L /boot/grub -j /dev/sda1
 
 3.2  Create the root pool on the larger partition:
+
 	# zpool create rpool /dev/sda2
 
 The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
@@ -79,20 +83,25 @@ The pool name is arbitrary.  On systems that can automatically install to ZFS, t
 **Remember:** Substitute `rpool` appropriately below if you choose a different name.
 
 3.3  Create a "ROOT" filesystem in the root pool:
+
 	# zfs create rpool/ROOT
 
 3.4  Create a descendant filesystem for the Ubuntu system:
+
 	# zfs create rpool/ROOT/ubuntu-1
 
 On Solaris systems, the root filesystem is cloned and the suffix is incremented for major system changes through `pkg image-update` or `beadm`.  Similar functionality for APT is possible but currently unimplemented.
 
 3.5  Dismount all ZFS filesystems.
+
 	# zfs umount -a
 
 3.6  Set the `mountpoint` property on the root filesystem:
+
 	# zfs set mountpoint=/ rpool/ROOT/ubuntu-1
 
 3.7  Set the `bootfs` property on the root pool.
+
 	# zpool set bootfs=rpool/ROOT/ubuntu-1 rpool
 
 The boot loader uses these two properties to find and start the operating system.  These property names are *not* arbitrary.
@@ -100,6 +109,7 @@ The boot loader uses these two properties to find and start the operating system
 **Hint:**  Putting `rpool=MyPool` or `bootfs=MyPool/ROOT/system-1` on the kernel command line overrides the ZFS properties.
 
 3.9  Export the pool:
+
 	# zpool export rpool
 
 Don't skip this step.  The system is put into an inconsistent state if this command fails or if you reboot at this point.
@@ -108,15 +118,19 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 ## Step 4:  System Installation
 
 4.1  Import the pool:
+
 	# zpool import -R /mnt rpool
+
 This implicitly mounts the new filesystem hierarchy on `/mnt`.
 
 4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
+
 	# mkdir -p /mnt/boot/grub
 	# mount /dev/sda1 /mnt/boot/grub
 
 4.4  Install the minimal system:
-	# debootstrap maverick /mnt
+
+	# debootstrap natty /mnt
 
 The `debootstrap` command leaves the new system in an unconfigured state.  We will only do the minimum amount of configuration necessary in Step 5 to make the new system runnable.  An alternative to using `debootstrap` is to copy the entirety of a working Ubuntu system into the new ZFS root.
 
@@ -124,14 +138,18 @@ The `debootstrap` command leaves the new system in an unconfigured state.  We wi
 ## Step 5:  System Configuration
 
 5.1  Copy these files from the LiveCD environment to the new system:
+
 	# cp /etc/hostname /mnt/etc/
 	# cp /etc/hosts /mnt/etc/
 
 5.2  The `/mnt/etc/fstab` file should be empty except for a comment.  Add this line to the `/mnt/etc/fstab` file:
+
 	/dev/sda1  /boot/grub  auto  defaults  0  1
+
 The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab` file, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
 
 5.3  Edit the `/mnt/etc/network/interfaces` file so that it contains something like this:
+
 	# interfaces(5) file used by ifup(8) and ifdown(8)
 	auto lo
 	iface lo inet loopback
@@ -142,16 +160,19 @@ The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the
 Customize this file if the new system is not a DHCP client on the LAN.
 
 5.4  Rebind the virtual filesystems from the LiveCD environment to the new system and `chroot` into it:
+
 	# mount --bind /dev  /mnt/dev
 	# mount --bind /proc /mnt/proc
 	# mount --bind /sys  /mnt/sys
 	# chroot /mnt /bin/bash --login
 
 5.5 Install PPA support like this:
+
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
 
 5.6  Install ZFS on the new system:
+
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-add-repository ppa:dajhorn/zfs-grub
 	# apt-get update
@@ -159,6 +180,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get install ubuntu-zfs zfs-initramfs
 
 5.7  Set a root password on a the new system:
+
 	# passwd root
 
 Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.
@@ -169,18 +191,22 @@ Install the ubuntu-desktop package now or later if you want a full Ubuntu instal
 The grub-common and grub-pc packages from the zfs-grub repository should already be installed, but automatic configuration may fail.  Manually install GRUB again to be certain that the system is bootable.
 
 6.1  Verify that the ZFS root filesystem is recognized:
+
 	# grub-probe /
 	zfs
 
 6.2  Verify that the ZFS modules are installed:
+
 	# ls /boot/grub/zfs*
 	/boot/grub/zfs.mod  /boot/grub/zfsinfo.mod
 
 6.3  Refresh the initrd files:
+
 	# update-initramfs -c -k all
 	update-initramfs: Generating /boot/initrd.img-2.6.35-22-generic
 
 6.4  Update the boot configuration:
+
 	# update-grub
 	Generating grub.cfg ...
 	Found linux image: /boot/vmlinuz-2.6.35-22-generic
@@ -188,6 +214,7 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 	done
 
 6.5  Install the boot loader to the MBR like this:
+
 	# grub-install /dev/sda
 	Installation finished. No error reported.
 
@@ -197,9 +224,11 @@ Do not reboot the computer until you get exactly that result message.
 ## Step 7:  Cleanup and First Reboot
 
 7.1  Exit from th `chroot` environment back to the LiveCD environment:
+
 	# exit
 
 7.2  Run these commands in the LiveCD environment to dismount all filesystems:
+
 	# umount /mnt/boot/grub
 	# umount /mnt/dev
 	# umount /mnt/proc
@@ -210,6 +239,7 @@ Do not reboot the computer until you get exactly that result message.
 The `zpool export` command must succeed without being forced or the new system will fail to start.
 
 7.3  We're done!
+
 	# reboot
 
 
