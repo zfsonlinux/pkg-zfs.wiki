@@ -166,18 +166,20 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# mount --bind /sys  /mnt/sys
 	# chroot /mnt /bin/bash --login
 
-5.5 Install PPA support like this:
+5.5 Install PPA support in the chroot environment like this:
 
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
 
-5.6  Install ZFS on the new system:
+5.6  Install ZFS in the chroot environment for the new system:
 
 	# apt-add-repository ppa:dajhorn/zfs
 	# apt-add-repository ppa:dajhorn/zfs-grub
 	# apt-get update
 	# apt-get install linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs zfs-initramfs
+
+This is the second time that you must wait for the SPL and ZFS modules to compile.  Don't try to skip this step by copying anything from the host environment into the chroot environment.  Don't combine the `apt-get install` commands.
 
 5.7  Set a root password on a the new system:
 
