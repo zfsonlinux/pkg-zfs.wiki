@@ -59,7 +59,7 @@ The partition table in the OVA example looks like this:
 	
 	Device    Boot      Start         End      Blocks   Id  System
 	/dev/sda1    *          1           1        8001   be  Solaris boot
-	/dev/sda2            1305        1305    10474380   bf  Solaris
+	/dev/sda2               2        1305    10474380   bf  Solaris
 
 **Remember:**  Substitute `/dev/sda1` and `/dev/sda2` appropriately below.
 
@@ -180,6 +180,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get install ubuntu-zfs zfs-initramfs
 
 This is the second time that you must wait for the SPL and ZFS modules to compile.  Don't try to skip this step by copying anything from the host environment into the chroot environment.  Don't combine the `apt-get install` commands.
+
+**Warning:**  A recent Natty update seems to have broken this step.  I am working on it.
 
 5.7  Set a root password on a the new system:
 
