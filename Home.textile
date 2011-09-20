@@ -1,1 +1,2 @@
 * "HOWTO install Ubuntu to a Native ZFS Root Filesystem":https://github.com/dajhorn/pkg-zfs/wiki/HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem
+* "Dual booting Linux and Solaris with ZFS aware GRUB 0.97":https://github.com/dajhorn/pkg-zfs/wiki/Dual-booting-Linux-and-Solaris-with-ZFS-aware-GRUB-0.97
