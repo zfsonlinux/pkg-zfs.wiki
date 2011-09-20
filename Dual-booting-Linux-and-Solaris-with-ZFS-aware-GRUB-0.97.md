@@ -5,7 +5,7 @@ GRUB 0.97 can be used to start a Linux system from a ZFS root pool or other file
 
 ## Example menu.lst Configuration
 
-The GRUB 0.97 configuration file is usually `rpool/boot/grub/menu.lst`.  Consider this example that has stanzas for Ubuntu 11.10 (Oneiric Ocelot), OpenIndiana, and OpenSolaris:
+The GRUB 0.97 configuration file is usually `rpool/boot/grub/menu.lst`.  This example has stanzas for Ubuntu 11.10 (Oneiric Ocelot), OpenIndiana, and OpenSolaris:
 
 	splashimage /boot/grub/splash.xpm.gz
 	foreground 343434
@@ -35,18 +35,28 @@ The GRUB 0.97 configuration file is usually `rpool/boot/grub/menu.lst`.  Conside
 	module$ /platform/i86pc/$ISADIR/boot_archive
 	#============ End of LIBBE entry =============
 
-This file is safe to edit manually, just add a stanza for the Linux installation. 
+This file is safe to edit manually, just add a stanza for the Linux installation, but do not change any existing comments or whitespace.
 
-## Grub Notes
+## Stanza lines for Linux
 
-* Use the `kernel` and `initrd` directives for Linux stanzas.  The `kernel$` and `module$` directives, which do variable substitution, are incompatible.
+All lines given in the example are required to start Linux from a native ZFS root filesystem.
 
-* Use absolute path names in the Linux root filesystem. `kernel /vmlinuz` and `initrd /initrd.img` are incompatible because GRUB 0.97 cannot dereference symlinks in a ZFS filesystem.
+* **title**:  An arbitrary name for the stanza that appears in the boot menu.
+* **findroot**: Use the same value as the Solaris lines, which is almost always "(pool_rpool,0,a)".
+* **bootfs**: The root filesystem name. (This never begins with a '/' character.)
+* **kernel**: The absolute path name of the kernel image with kernel parameters.
+* **initrd**: the absolute path name of the initramfs archive.
 
-* Tab completion at a GRUB 0.97 recovery prompt is currently broken or unimplemented for ZFS.
+NOTE: The `boot=zfs bootfs=rpool/ROOT/ubuntu-1` kernel parameters are correct if the Linux system is using the zfs-initramfs package.  Substitute `boot=zfs root:zfs:rpool/ROOT/ubuntu-1` if the Linux system is using the zfs-dracut package.
+
+Always use the `kernel` and `initrd` directives for starting Linux.  The `kernel$` and `module$` directives, which do variable substitution, are incompatible with Linux.  
+
+All path names in this configuration file must be absolute.  Using `kernel /vmlinuz` or `initrd /initrd.img` is incompatible because GRUB 0.97 cannot dereference symlinks in a ZFS filesystem.
+
+Tab completion at a GRUB 0.97 recovery prompt is currently broken or unimplemented for ZFS.
 
 ## Integration Notes
 
-* Linux systems conventionally use different UID and GID ranges than Solaris systems, which will cause file ownership in the Linux environment to mismatch the Solaris environment.  This is an annoyance, but also a security hole.
+Linux systems conventionally use different UID and GID ranges than Solaris systems, which will cause file ownership in the Linux environment to mismatch the Solaris environment.  This is an annoyance, but also a security hole.
 
-* It is safe to change the numeric IDs in `/etc/passwd` and `/etc/group` on the Linux system to match the Solaris system, but remember to update the shadow files too.
+It is safe to change the numeric IDs in `/etc/passwd` and `/etc/group` on the Linux system to match the Solaris system. Remember to update the shadow files too.
