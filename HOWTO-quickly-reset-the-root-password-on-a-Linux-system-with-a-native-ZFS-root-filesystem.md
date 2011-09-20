@@ -1,4 +1,4 @@
-1. Start the computer and hold the left **<shift>** button to get the GRUB boot menu.
+1. Start the computer and hold the left **&lt;shift&gt;** button to get the GRUB boot menu.
 
 1. Select the desired system and push the edit button. (Look for a key legend at the bottom of the screen.)
 
