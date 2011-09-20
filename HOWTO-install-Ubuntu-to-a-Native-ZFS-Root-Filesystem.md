@@ -23,7 +23,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# apt-add-repository ppa:dajhorn/zfs
+	# apt-add-repository ppa:zfs-native/stable
 	# apt-get update
 	# apt-get install debootstrap ubuntu-zfs
 
@@ -173,13 +173,13 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 5.6  Install ZFS in the chroot environment for the new system:
 
-	# apt-add-repository ppa:dajhorn/zfs
-	# apt-add-repository ppa:dajhorn/zfs-grub
+	# apt-add-repository ppa:zfs-native/stable
+	# apt-add-repository ppa:zfs-native/grub
 	# apt-get update
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs zfs-initramfs
 
-This is the second time that you must wait for the SPL and ZFS modules to compile.  Don't try to skip this step by copying anything from the host environment into the chroot environment.  Don't combine the `apt-get install` commands.
+This is the second time that you must wait for the SPL and ZFS modules to compile.  **Do not** try to skip this step by copying anything from the host environment into the chroot environment.  Don't combine the `apt-get install` commands.
 
 5.7  Set a root password on a the new system:
 
