@@ -1,4 +1,4 @@
-Current Solaris, OpenSolaris, and OpenIndiana releases install the GRUB 0.97 boot loader (aka "[GRUB Legacy](http://www.gnu.org/software/grub/grub-legacy.en.html)") with [with special downstream ZFS support](http://src.opensolaris.org/source/history/onnv/onnv-gate/usr/src/grub/grub-0.97/).
+Current Solaris, OpenSolaris, and OpenIndiana releases install the GRUB 0.97 boot loader (aka "[GRUB Legacy](http://www.gnu.org/software/grub/grub-legacy.en.html)") with [special downstream ZFS support](http://src.opensolaris.org/source/history/onnv/onnv-gate/usr/src/grub/grub-0.97/).
 
 GRUB 0.97 can be used to start a Linux system from a ZFS root pool or other filesystem, but the GRUB 2.0 package that is usually distributed with Linux cannot start Solaris from a ZFS root pool.
 
