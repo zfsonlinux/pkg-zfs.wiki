@@ -45,7 +45,7 @@ All lines given in the example are required to start Linux from a native ZFS roo
 * **findroot**: Use the same value as the Solaris lines, which is almost always "(pool_rpool,0,a)".
 * **bootfs**: The root filesystem name. (This never begins with a '/' character.)
 * **kernel**: The absolute path name of the kernel image with kernel parameters.
-* **initrd**: the absolute path name of the initramfs archive.
+* **initrd**: The absolute path name of the initramfs archive.
 
 NOTE: The `boot=zfs bootfs=rpool/ROOT/ubuntu-1` kernel parameters are correct if the Linux system is using the zfs-initramfs package.  Substitute `boot=zfs root:zfs:rpool/ROOT/ubuntu-1` if the Linux system is using the zfs-dracut package.
 
@@ -54,6 +54,14 @@ Always use the `kernel` and `initrd` directives for starting Linux.  The `kernel
 All path names in this configuration file must be absolute.  Using `kernel /vmlinuz` or `initrd /initrd.img` is incompatible because GRUB 0.97 cannot dereference symlinks in a ZFS filesystem.
 
 Tab completion at a GRUB 0.97 recovery prompt is currently broken or unimplemented for ZFS.
+
+
+## Maintenance
+
+The `menu.lst` file must be manually updated each time a Linux kernel package is installed, or any time the Linux root filesystem is cloned.
+
+The `beadm` and `bootadm` utilities in Solaris do not recognize Linux installations, and the `update-grub` helper in Linux does not recognize Solaris installations.
+
 
 ## Integration Notes
 
