@@ -38,11 +38,11 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 2.1 Run your favorite disk partitioner, like `gparted` or `cfdisk`.
 
-2.2 Create a small MBR primary partition of at least 8 megabytes.  This is `/dev/sda1` in the OVA example.
+2.2 Create a small MBR primary partition of at least 8 megabytes.  This is `/dev/sda1` in the OVA example, `/dev/disk/by-id/scsi-SATA_disk1-part1` in this document.
 
 2.3 On this first small partition, set `type=BE` and enable the `bootable` flag.
 
-2.4 Create a large partition of at least 4 gigabytes.  This is `/dev/sda2` in the OVA example.
+2.4 Create a large partition of at least 4 gigabytes.  This is `/dev/sda2` in the OVA example, and `/dev/disk/by-id/scsi-SATA_disk1-part2` in this document.
 
 2.5 On this second large partition, set `type=BF` and disable the `bootable` flag.
 
@@ -72,11 +72,13 @@ The partition table in the OVA example looks like this:
 
 3.1  Format the small boot partition created by Step 2.2 as a filesystem that has stage1 GRUB support.  The OVA example was created like this:
 
-	# mke2fs -m 0 -L /boot/grub -j /dev/sda1
+	# mke2fs -m 0 -L /boot/grub -j /dev/disk/by-id/scsi-SATA_disk1-part1
 
 3.2  Create the root pool on the larger partition:
 
-	# zpool create rpool /dev/sda2
+	# zpool create rpool /dev/disk/by-id/scsi-SATA_disk1-part2
+
+Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
 
 The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
 
@@ -119,14 +121,14 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 4.1  Import the pool:
 
-	# zpool import -R /mnt rpool
+	# zpool import -d /dev/disk/by-id -R /mnt rpool
 
 This implicitly mounts the new filesystem hierarchy on `/mnt`.
 
 4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
 
 	# mkdir -p /mnt/boot/grub
-	# mount /dev/sda1 /mnt/boot/grub
+	# mount /dev/disk/by-id/scsi-SATA_disk1-part1 /mnt/boot/grub
 
 4.4  Install the minimal system:
 
@@ -144,7 +146,7 @@ The `debootstrap` command leaves the new system in an unconfigured state.  We wi
 
 5.2  The `/mnt/etc/fstab` file should be empty except for a comment.  Add this line to the `/mnt/etc/fstab` file:
 
-	/dev/sda1  /boot/grub  auto  defaults  0  1
+	/dev/disk/by-id/scsi-SATA_disk1-part1  /boot/grub  auto  defaults  0  1
 
 The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab` file, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
 
@@ -217,7 +219,7 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 
 6.5  Install the boot loader to the MBR like this:
 
-	# grub-install /dev/sda
+	# grub-install /dev/disk/by-id/scsi-SATA_disk1
 	Installation finished. No error reported.
 
 Do not reboot the computer until you get exactly that result message.
@@ -254,6 +256,19 @@ ZFS properties can be overridden on the the kernel command line with `rpool` and
 `linux /ROOT/ubuntu-1/@/boot/vmlinuz-2.6.35-27-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
+
+If the system randomly fails to import the root filesystem pool, then do this at the initramfs recovery prompt:
+
+	# zpool export rpool
+	## export all other pools too
+	# zpool import -d /dev/disk/by-id -f -N rpool
+	## import all other pools too
+	# mount -t zfs -o zfsutil rpool/ROOT/ubuntu-1 /root
+	## do not mount any other filesystem
+	# cp /etc/zfs/zpool.cache /root/etc/zfs/zpool.cache
+	# exit
+
+This refreshes the `/etc/zfs/zpool.cache` file.  The `zpool` command emits spurious error messages regarding missing or corrupt vdevs if the `zpool.cache` file is stale or otherwise incorrect.
 
 
 # Roadmap
