@@ -172,11 +172,12 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
+	# locale-gen en_US.UTF-8
 
 5.6  Install ZFS in the chroot environment for the new system:
 
-	# apt-add-repository ppa:zfs-native/stable
-	# apt-add-repository ppa:zfs-native/grub
+	# apt-add-repository --yes ppa:zfs-native/stable
+	# apt-add-repository --yes ppa:zfs-native/grub
 	# apt-get update
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs zfs-initramfs
