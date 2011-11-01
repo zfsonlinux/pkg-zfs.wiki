@@ -182,7 +182,13 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs zfs-initramfs
 
-This is the second time that you must wait for the SPL and ZFS modules to compile.  **Do not** try to skip this step by copying anything from the host environment into the chroot environment.  Don't combine the `apt-get install` commands.
+**Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.  *Do not* combine the `apt` commands.
+
+**Tip:** Use the `dkms mkdeb` command to create binary ZFS packages that can be reused for several installations like this:
+
+	: Optionally
+	# dkms mkdeb -m spl -v 0.6.0
+	# dkms mkdeb -m zfs -v 0.6.0
 
 5.7  Set a root password on a the new system:
 
