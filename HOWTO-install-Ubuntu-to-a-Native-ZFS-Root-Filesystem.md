@@ -170,9 +170,9 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 5.5 Install PPA support in the chroot environment like this:
 
+	# locale-gen en_US.UTF-8
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
-	# locale-gen en_US.UTF-8
 
 5.6  Install ZFS in the chroot environment for the new system:
 
