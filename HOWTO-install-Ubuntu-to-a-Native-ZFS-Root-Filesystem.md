@@ -10,11 +10,10 @@ These are instructions for recreating the Native ZFS Root Filesystem Demo virtua
 
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
 
-### Current Version
-* Ubuntu_Native_ZFS_Demo-5.ova 
-* Ubuntu 11.04 Natty Narwhal
-* spl-0.6.0.13 (upstream spl-0.6.0-rc4)
-* zfs-0.6.0.13 (upstream zfs-0.6.0-rc4)
+### Latest Tested Version
+* Ubuntu 11.10 Oneiric Ocelot
+* spl-0.6.0.34 (upstream spl-0.6.0-rc6)
+* zfs-0.6.0.34 (upstream zfs-0.6.0-rc6)
 
 ## Step 1: Prepare The Install Environment
 
