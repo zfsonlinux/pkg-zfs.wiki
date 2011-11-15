@@ -79,6 +79,8 @@ The partition table in the OVA example looks like this:
 
 Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
 
+**Hint:** `# ls -la /dev/disk/by-id` will list the aliases.
+
 The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
 
 **Remember:** Substitute `rpool` appropriately below if you choose a different name.
