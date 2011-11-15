@@ -191,6 +191,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# dkms mkdeb -m spl -v 0.6.0
 	# dkms mkdeb -m zfs -v 0.6.0
 
+**Remember:** Substitute `-v 0.6.0` for the versions that are actually installed.  Run `dkms status` for more information.
+
 5.7  Set a root password on a the new system:
 
 	# passwd root
