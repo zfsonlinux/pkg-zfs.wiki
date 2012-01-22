@@ -12,8 +12,8 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 ### Latest Tested Version
 * Ubuntu 11.10 Oneiric Ocelot
-* spl-0.6.0.34 (upstream spl-0.6.0-rc6)
-* zfs-0.6.0.34 (upstream zfs-0.6.0-rc6)
+* spl-0.6.0.48
+* zfs-0.6.0.48
 
 ## Step 1: Prepare The Install Environment
 
@@ -22,7 +22,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# apt-add-repository ppa:zfs-native/stable
+	# apt-add-repository ppa:zfs-native/daily
 	# apt-get update
 	# apt-get install debootstrap ubuntu-zfs
 
@@ -30,7 +30,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.0.5, ZFS pool version 28, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.0.48, ZFS pool version 28, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
@@ -177,7 +177,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 5.6  Install ZFS in the chroot environment for the new system:
 
-	# apt-add-repository --yes ppa:zfs-native/stable
+	# apt-add-repository --yes ppa:zfs-native/daily
 	# apt-add-repository --yes ppa:zfs-native/grub
 	# apt-get update
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
@@ -223,8 +223,8 @@ The grub-common and grub-pc packages from the zfs-grub repository should already
 
 	# update-grub
 	Generating grub.cfg ...
-	Found linux image: /boot/vmlinuz-2.6.35-22-generic
-	Found initrd image: /boot/initrd.img-2.6.35-22-generic
+	Found linux image: /boot/vmlinuz-3.0.0-15-generic
+	Found initrd image: /boot/initrd.img-3.0.0-15-generic
 	done
 
 6.5  Install the boot loader to the MBR like this:
@@ -263,18 +263,18 @@ The zfs-initramfs package requires that `boot=zfs` always be on the kernel comma
 
 ZFS properties can be overridden on the the kernel command line with `rpool` and `bootfs` arguments.  For example, at the GRUB prompt:
 
-`linux /ROOT/ubuntu-1/@/boot/vmlinuz-2.6.35-27-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
+`linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.0.0-15-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
 If the system randomly fails to import the root filesystem pool, then do this at the initramfs recovery prompt:
 
 	# zpool export rpool
-	## export all other pools too
+	: now export all other pools too
 	# zpool import -d /dev/disk/by-id -f -N rpool
-	## import all other pools too
+	: now import all other pools too
 	# mount -t zfs -o zfsutil rpool/ROOT/ubuntu-1 /root
-	## do not mount any other filesystem
+	: do not mount any other filesystem
 	# cp /etc/zfs/zpool.cache /root/etc/zfs/zpool.cache
 	# exit
 
