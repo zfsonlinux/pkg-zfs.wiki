@@ -43,11 +43,11 @@ All lines given in the example are required to start Linux from a native ZFS roo
 
 * **title**:  An arbitrary name for the stanza that appears in the boot menu.
 * **findroot**: Use the same value as the Solaris lines, which is almost always "(pool_rpool,0,a)".
-* **bootfs**: The root filesystem name. (This never begins with a '/' character.)
+* **bootfs**: The root filesystem name. (This never begins with a '`/`' character.)
 * **kernel**: The absolute path name of the kernel image with kernel parameters.
 * **initrd**: The absolute path name of the initramfs archive.
 
-NOTE: The `boot=zfs bootfs=rpool/ROOT/ubuntu-1` kernel parameters are correct if the Linux system is using the zfs-initramfs package, which is the default on most DEB and RPM systems.  Substitute `boot=zfs root:zfs:rpool/ROOT/ubuntu-1` if the Linux system is using the zfs-dracut package, like on Gentoo.
+NOTE: The `boot=zfs bootfs=rpool/ROOT/ubuntu-1` kernel parameters are correct if the Linux system is using the zfs-initramfs package, which is the default on most DEB and RPM systems.  Substitute `boot=zfs root=zfs:rpool/ROOT/other-1` or `root=ZFS=rpool/ROOT/other-1` if the Linux system is using the zfs-dracut package, or a variant of it, like on Gentoo.
 
 Always use the `kernel` and `initrd` directives for starting Linux.  The `kernel$` and `module$` directives, which do variable substitution, are incompatible with Linux.  
 
