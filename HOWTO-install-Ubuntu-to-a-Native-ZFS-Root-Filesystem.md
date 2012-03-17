@@ -259,6 +259,8 @@ The `zpool export` command must succeed without being forced or the new system w
 
 # Troubleshooting
 
+The /var hierarchy must be in an uncompressed ZFS instance or the SPL could panic.  If the system has a compressed root, then run `zfs set compression=off tank/ROOT/system-1`, or `zfs create -o compression=off tank/ROOT/system-1/var` and move /var into it. See [Bug 541](https://github.com/zfsonlinux/zfs/issues/541).
+
 The zfs-initramfs package requires that `boot=zfs` always be on the kernel command line.  If the `boot=zfs` parameter is not set, then the init process skips the ZFS routine entirely.  This behavior is for safety; it makes the casual installation of the zfs-initramfs package unlikely to break a working system.
 
 ZFS properties can be overridden on the the kernel command line with `rpool` and `bootfs` arguments.  For example, at the GRUB prompt:
