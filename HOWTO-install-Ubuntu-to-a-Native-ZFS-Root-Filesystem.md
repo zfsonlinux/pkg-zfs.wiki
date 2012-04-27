@@ -185,6 +185,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 **Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.  *Do not* combine the `apt` commands.
 
+**Warning:** The `--no-install-recommends-switch` matters.  The wrong GRUB package is installed if this switch is unset, and GRUB does not install or update its image except during initial installation.
+
 **Tip:** Use the `dkms mkdeb` command to create binary ZFS packages that can be reused for several installations like this:
 
 	: Optionally
