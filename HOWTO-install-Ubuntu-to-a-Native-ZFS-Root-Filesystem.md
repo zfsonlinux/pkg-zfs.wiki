@@ -182,7 +182,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get update
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs
-	# apt-get install zfs-initramfs
+	# apt-get install grub-pc zfs-initramfs
 
 **Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.  *Do not* combine the `apt` commands.
 
@@ -196,7 +196,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 **Remember:** Substitute `-v 0.6.0` for the versions that are actually installed.  Run `dkms status` for more information.
 
-5.7  Set a root password on a the new system:
+5.7  Set a root password on the new system:
 
 	# passwd root
 
@@ -205,42 +205,49 @@ Install the ubuntu-desktop package now or later if you want a full Ubuntu instal
 
 ## Step 6:  GRUB Installation
 
-The grub-common and grub-pc packages from the zfs-grub repository should already be installed, but automatic configuration may fail.  Manually install GRUB again to be certain that the system is bootable.
-
-6.1  Verify that the ZFS root filesystem is recognized:
+6.1  Verify that the ZFS root filesystem is recognized by GRUB:
 
 	# grub-probe /
 	zfs
 
-6.2  Verify that the ZFS modules are installed:
+And that the ZFS modules for GRUB are installed:
 
 	# ls /boot/grub/zfs*
 	/boot/grub/zfs.mod  /boot/grub/zfsinfo.mod
 
-6.3  Refresh the initrd files:
+Otherwise, check the troubleshooting notes for GRUB below.
+
+6.2  Refresh the initrd files:
 
 	# update-initramfs -c -k all
-	update-initramfs: Generating /boot/initrd.img-2.6.35-22-generic
+	update-initramfs: Generating /boot/initrd.img-3.2.0-23-generic
 
-6.4  Update the boot configuration:
+6.3  Update the boot configuration file:
 
 	# update-grub
 	Generating grub.cfg ...
-	Found linux image: /boot/vmlinuz-3.0.0-15-generic
-	Found initrd image: /boot/initrd.img-3.0.0-15-generic
+	Found linux image: /boot/vmlinuz-3.2.0-23-generic
+	Found initrd image: /boot/initrd.img-3.2.0-23-generic
 	done
 
-6.5  Install the boot loader to the MBR like this:
+Verify that `boot=zfs` appears in the boot configuration file:
 
-	# grub-install /dev/disk/by-id/scsi-SATA_disk1
+	# grep boot=zfs /boot/grub/grub.cfg
+	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-generic root=/dev/sda2 ro boot=zfs $bootfs quiet splash $vt_handoff
+
+6.4  Install the boot loader to the MBR like this:
+
+	# grub-install $(readlink -f /dev/disk/by-id/scsi-SATA_disk1)
 	Installation finished. No error reported.
 
 Do not reboot the computer until you get exactly that result message.
 
+**Note:** The readlink is required because recent GRUB releases do not dereference symlinks.
+
 
 ## Step 7:  Cleanup and First Reboot
 
-7.1  Exit from th `chroot` environment back to the LiveCD environment:
+7.1  Exit from the `chroot` environment back to the LiveCD environment:
 
 	# exit
 
@@ -262,15 +269,60 @@ The `zpool export` command must succeed without being forced or the new system w
 
 # Troubleshooting
 
-The /var hierarchy must be in an uncompressed ZFS instance or the SPL could panic.  If the system has a compressed root, then run `zfs set compression=off tank/ROOT/system-1`, or `zfs create -o compression=off tank/ROOT/system-1/var` and move /var into it. See [Bug 541](https://github.com/zfsonlinux/zfs/issues/541).
+## GRUB
 
-The zfs-initramfs package requires that `boot=zfs` always be on the kernel command line.  If the `boot=zfs` parameter is not set, then the init process skips the ZFS routine entirely.  This behavior is for safety; it makes the casual installation of the zfs-initramfs package unlikely to break a working system.
+Verify that the PPA for the ZFS enhanced GRUB is installed:
+
+	# apt-add-repository ppa:zfs-native/grub
+	# apt-get update
+
+Reinstall the `zfs-grub` package, which is an alias for a patched `grub-common` package:
+
+	# apt-get install --reinstall zfs-grub
+
+Afterwards, this should happen:
+
+	# apt-cache search zfs-grub
+	grub-common - GRand Unified Bootloader (common files)
+	
+	# apt-cache show zfs-grub
+	N: Can't select versions from package 'zfs-grub' as it is purely virtual
+	N: No packages found
+	
+	# apt-cache policy grub-common zfs-grub
+	grub-common:
+	 Installed: 1.99-21ubuntu3+zfs1
+	 Candidate: 1.99-21ubuntu3+zfs1
+	 Version table:
+	*** 1.99-21ubuntu3+zfs1 0
+	       900 http://ppa.launchpad.net/zfs-native/grub/ubuntu/precise/main amd64 Packages
+	       100 /var/lib/dpkg/status
+	    1.99-21ubuntu3 0
+	       500 http://us.archive.ubuntu.com/ubuntu/ precise/main amd64 Packages
+	zfs-grub:
+	 Installed: (none)
+	 Candidate: (none)
+	 Version table:
+
+If the problem persists, then open a bug report and attach the entire output of those `apt-get` commands.
+
+Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run the daily PPA may experience failures if the ZoL library interface changes.  (This kind of breakage has happened once since ZoL was initially published.)
+
+Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
+
+## ZFS Compression
+
+The `/var` hierarchy must be in an uncompressed ZFS instance or the SPL could panic.  If the system has a compressed root, then run `zfs set compression=off tank/ROOT/system-1`, or `zfs create -o compression=off tank/ROOT/system-1/var` and move `/var` into it. See [Bug 541](https://github.com/zfsonlinux/zfs/issues/541).
+
+## Kernel Parameters
+
+The `zfs-initramfs` package requires that `boot=zfs` always be on the kernel command line.  If the `boot=zfs` parameter is not set, then the init process skips the ZFS routine entirely.  This behavior is for safety; it makes the casual installation of the zfs-initramfs package unlikely to break a working system.
 
 ZFS properties can be overridden on the the kernel command line with `rpool` and `bootfs` arguments.  For example, at the GRUB prompt:
 
 `linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.0.0-15-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
 
-Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
+## System Recovery
 
 If the system randomly fails to import the root filesystem pool, then do this at the initramfs recovery prompt:
 
