@@ -1,4 +1,4 @@
-These are instructions for recreating the Native ZFS Root Filesystem Demo virtual machine (the "OVA example") that is available at [[http://www.vanadac.com/~dajhorn/projects/zfs/]].  The procedure for a Debian installation is similar but not identical.
+These instructions are for Ubuntu.  The procedure for Debian, Mint, or other distributions in the DEB family is similar but not identical.
 
 **Do not** use this procedure to dual-boot Linux on an existing ZFS filesystem if the boot loader was installed by Solaris because the `beadm` and `bootadm` utilities do not recognize grub2 installations.  See the [dual booting Linux and Solaris with ZFS aware GRUB 0.97](https://github.com/dajhorn/pkg-zfs/wiki/Dual-booting-Linux-and-Solaris-with-ZFS-aware-GRUB-0.97) page.
 
@@ -35,17 +35,17 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 ## Step 2: Disk Partitioning
 
-2.1 Run your favorite disk partitioner, like `gparted` or `cfdisk`.
+2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`.
 
-2.2 Create a small MBR primary partition of at least 8 megabytes.  This is `/dev/sda1` in the OVA example, `/dev/disk/by-id/scsi-SATA_disk1-part1` in this document.
+2.2 Create a small MBR primary partition of at least 8 megabytes.  This is `/dev/disk/by-id/scsi-SATA_disk1-part1` in this document.
 
 2.3 On this first small partition, set `type=BE` and enable the `bootable` flag.
 
-2.4 Create a large partition of at least 4 gigabytes.  This is `/dev/sda2` in the OVA example, and `/dev/disk/by-id/scsi-SATA_disk1-part2` in this document.
+2.4 Create a large partition of at least 4 gigabytes.  This is `/dev/disk/by-id/scsi-SATA_disk1-part2` in this document.
 
 2.5 On this second large partition, set `type=BF` and disable the `bootable` flag.
 
-The partition table in the OVA example looks like this:
+The partition table should look like this:
 
 	# fdisk -l /dev/sda
 	
@@ -69,7 +69,7 @@ The partition table in the OVA example looks like this:
 
 ## Step 3: Disk Formatting
 
-3.1  Format the small boot partition created by Step 2.2 as a filesystem that has stage1 GRUB support.  The OVA example was created like this:
+3.1  Format the small boot partition created by Step 2.2 as a filesystem that has stage1 GRUB support like this:
 
 	# mke2fs -m 0 -L /boot/grub -j /dev/disk/by-id/scsi-SATA_disk1-part1
 
