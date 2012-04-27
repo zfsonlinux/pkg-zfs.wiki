@@ -181,7 +181,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-add-repository --yes ppa:zfs-native/grub
 	# apt-get update
 	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
-	# apt-get install ubuntu-zfs zfs-initramfs
+	# apt-get install ubuntu-zfs
+	# apt-get install zfs-initramfs
 
 **Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.  *Do not* combine the `apt` commands.
 
