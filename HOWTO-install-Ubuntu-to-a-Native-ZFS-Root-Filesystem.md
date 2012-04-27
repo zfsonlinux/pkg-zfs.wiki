@@ -11,9 +11,9 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
 
 ### Latest Tested Version
-* Ubuntu 11.10 Oneiric Ocelot
-* spl-0.6.0.48
-* zfs-0.6.0.48
+* Ubuntu 12.04 Precise Pangolin
+* spl-0.6.0.56-rc8
+* zfs-0.6.0.56-rc8
 
 ## Step 1: Prepare The Install Environment
 
@@ -30,7 +30,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.0.48, ZFS pool version 28, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.0.56-rc8, ZFS pool version 28, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
