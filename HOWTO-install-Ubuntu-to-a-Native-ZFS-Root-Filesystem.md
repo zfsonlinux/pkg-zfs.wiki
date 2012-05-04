@@ -8,7 +8,7 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
   * 8GB disk storage available.
   * 2GB memory minimum.
 
-Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication or compression.
+Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication.
 
 ### Latest Tested Version
 * Ubuntu 12.04 Precise Pangolin
