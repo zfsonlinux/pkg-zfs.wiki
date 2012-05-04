@@ -35,19 +35,19 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 ## Step 2: Disk Partitioning
 
-2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`.
+2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`, on the primary storage device.  `/dev/disk/by-id/scsi-SATA_disk1` is the example device used in this document.
 
-2.2 Create a small MBR primary partition of at least 8 megabytes.  This is `/dev/disk/by-id/scsi-SATA_disk1-part1` in this document.
+2.2 Create a small MBR primary partition of at least 8 megabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part1` is the example boot partition used in this document.
 
 2.3 On this first small partition, set `type=BE` and enable the `bootable` flag.
 
-2.4 Create a large partition of at least 4 gigabytes.  This is `/dev/disk/by-id/scsi-SATA_disk1-part2` in this document.
+2.4 Create a large partition of at least 4 gigabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part2` is the example system partition used in this document.
 
 2.5 On this second large partition, set `type=BF` and disable the `bootable` flag.
 
 The partition table should look like this:
 
-	# fdisk -l /dev/sda
+	# fdisk -l /dev/disk/by-id/scsi-SATA_disk1
 	
 	Disk /dev/sda: 10.7 GB, 10737418240 bytes
 	255 heads, 63 sectors/track, 1305 cylinders
@@ -60,9 +60,9 @@ The partition table should look like this:
 	/dev/sda1    *          1           1        8001   be  Solaris boot
 	/dev/sda2               2        1305    10474380   bf  Solaris
 
-**Remember:**  Substitute `/dev/sda1` and `/dev/sda2` appropriately below.
+**Remember:**  Substitute `scsi-SATA_disk1-part1` and `scsi-SATA_disk1-part2` appropriately below.
 
-**Note:**  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules must be installed to a separate filesystem.
+**Note:**  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem.
 
 **Hint:** If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
 
