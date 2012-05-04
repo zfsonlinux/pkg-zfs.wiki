@@ -124,7 +124,7 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 	# zpool import -d /dev/disk/by-id -R /mnt rpool
 
-This implicitly mounts the new filesystem hierarchy on `/mnt`.
+This mounts the new filesystem hierarchy on `/mnt`.
 
 4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
 
