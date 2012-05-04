@@ -190,19 +190,21 @@ Choose `/dev/disk/by-id/scsi-SATA_disk1` if prompted to install the MBR loader.
 
 **Warning:** The `--no-install-recommends-switch` matters.  The wrong GRUB package is installed if this switch is unset, and GRUB does not install or update its image except during initial installation.
 
-**Tip:** Use the `dkms mkdeb` command to create binary ZFS packages that can be reused for several installations like this:
+5.7  Set a root password on the new system:
+
+	# passwd root
+
+Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.
+
+5.8  Optionally create binary packages for doing multiple installations.
+
+If you are doing several installations, then save time by using the `dkms mkdeb` command to create binary ZFS packages:
 
 	: Optionally
 	# dkms mkdeb -m spl -v 0.6.0
 	# dkms mkdeb -m zfs -v 0.6.0
 
 **Remember:** Substitute `-v 0.6.0` for the versions that are actually installed.  Run `dkms status` for more information.
-
-5.7  Set a root password on the new system:
-
-	# passwd root
-
-Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.
 
 
 ## Step 6:  GRUB Installation
