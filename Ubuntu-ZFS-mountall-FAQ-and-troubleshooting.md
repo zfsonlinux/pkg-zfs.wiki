@@ -48,15 +48,18 @@ NAME           PROPERTY    VALUE           SOURCE
 tank/home      mountpoint  /home           local
 ```
 
-Set the property to change the mount point:
+Set the `mountpoint` property to change the mount point:
 
 ```
 # zfs set mountpoint=/export/media tank/media
 ```
 
+Changes happen at reboot if the mount point is busy.
+
+
 ## 2.2 /etc/fstab
 
-Most systems should use the `mountpoint` filesystem property, but the `/etc/fstab` file can still be used as an alternative.  The `mountpoint` property must be set to `legacy` on each filesystem before it is added to the `/etc/fstab` file like this:
+Most systems should use the `mountpoint` filesystem property, but the `/etc/fstab` file can still be used as an alternative.  The `mountpoint` property must be set to `legacy` on each filesystem *before* it is added to the `/etc/fstab` file like this:
 
 ```
 # zfs set mountpoint=legacy tank/media
@@ -68,13 +71,13 @@ The filesystem name in the `/etc/fstab` must not have a leading slash character:
 tank/media  /export/media  zfs  defaults  0  0
 ```
 
-# 3.0  Mistakes
+# 3.0  Frequent Mistakes
 
 * **Do not** put the ZFS driver in the initrd.
 * **Do not** export pools at reboot or shutdown.
 * **Do not** set `ZFS_MOUNTALL=y` in the `/etc/default/zfs` file.
 * **Do not** install the `mountall` package on a vanilla Debian system.
-* **Do not** put a `zfs` line in the `/etc/modules` file or otherwise load it early.
+* **Do not** put a `zfs` line in the `/etc/modules` file or otherwise load it earlier than upstart calls the `mountall` part.
 * **Do not** delete the `/etc/hostid` file. It must exist.
 
 And
@@ -85,14 +88,57 @@ Things should *just work* if the `mountall` package for ZoL is installed from th
 
 # 4.0 Known Problems
 
-## 4.1  `/tmp` and other upstart overrides
+## 4.1  `/tmp` mount point
+
+The `mountall` utility fails if a `mountpoint` property for a ZFS filesystem is the same as any mount point described in the `/lib/init/fstab` override file.  On a default system, `/tmp` is the only likely collision.
+
+If `/tmp` must be a separate filesystem, then set `mountpoint=legacy` and put a line for it in the `/etc/fstab` file.  This bug does not happen if `/tmp` is in a ZFS root filesystem.
+
+Changing other mount points described in the `/lib/init/fstab` file are likely to cause general system failures, even on non-ZoL systems.
 
 ## 4.2  Read-only Mounts
 
+The "ro" mount flag is not always honored.
+
 ## 4.3  JBOD mode on hardware RAID implementations
+
+Some HBAs bring JBOD disks online asynchronously at power-on. Pool import fails if JBOD disks appear after the ZFS driver loads. The failure can be sporadic and happens most frequently on computers that use the mpt2sas driver.
+
+Try these fixes in order:
+
+* Upgrade the HBA firmware.
+* Disable JBOD and export each disk as a single-element RAID-1 volume.
+* Put a `sleep` command in the `/etc/init/mountall.conf` file.
+
+## 4.4  eSATA, USB, Firewire, Thunderbolt, etc
+
+ZoL does not automatically import pools on storage devices that are configured through hotplug events, particularly USB drives.  All storage devices must be "fixed disks" or otherwise fully configured during system start before the ZFS driver is loaded.
+
 
 # 5.0  Troubleshooting
 
-* `mountall --verbose`
+First, refresh the `/etc/zfs/zpool.cache` file:
 
-* `mountall --debug`
+* Export all pools.
+* Delete the `/etc/zfs/zpool.cache`. file.
+* Import all pools.
+
+Second, double-check that:
+
+* All mount points are empty in the underlying filesystem. This requirement is inherited from Solaris.
+* If the system has selinux or sudo customizations, then double check that the `/sbin/mountall` and `/sbin/zfs` commands are always invoked with full root privileges.
+* All filesystems in the `/etc/fstab` file have `mountpoint=legacy` set.
+
+Third, run `mountall --verbose` as the root user.  If this command succeeds, but automatic mounting fails during system start, then check for incompatibilities described in section 4.3 or 4.4 of this document.
+
+Also run `mountall --debug` as the root user.
+
+
+# 6.0  Bug Reporting
+
+Please include these things with a bug report:
+
+* The whole `mountall --verbose` transcript.
+* The unmodified `/var/log/kern.log` and `/etc/fstab` files.
+* The `zpool status` and `zfs get all` for affected filesystems.
+* The full raw output of the `dmesg` command.
