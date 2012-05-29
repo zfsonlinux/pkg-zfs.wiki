@@ -126,7 +126,7 @@ Some HBAs bring JBOD disks online asynchronously at power-on. Pool import fails 
 Try these fixes in order:
 
 1. Upgrade the HBA firmware.
-1. Disable JBOD and export each disk as a single-element RAID-1 volume.
+1. Disable JBOD and export each disk as a single-element RAID-0 or RAID-1 volume.
 1. Put a `sleep` command in the `/etc/init/mountall.conf` file like this:
 
 ```
