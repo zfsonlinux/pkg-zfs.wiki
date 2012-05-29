@@ -44,10 +44,6 @@ How is ZoL supposed to work at system start?
 1. The `/sbin/mountall` utility mounts all ZFS filesystems and all `/etc/fstab` entries during the same pass.
 1. The `/sbin/mountall` utility issues the `local-filesystems` event for Upstart.
 
-Most startup problems are caused by:
-
-* Storage devices coming online after the `/etc/zfs/zpool.cache` file is checked.
-* ZFS mounting after the `local-filesystems` upstart event is emitted.
 
 # 2.0 Usage
 
@@ -102,6 +98,12 @@ And
 * **Never** manually compile ZoL and run `make install` on a system that is using the PPA.  A local installation is incompatible with a managed installation.
 
 Things should *just work* if the `mountall` package for ZoL is installed from the PPA.  Please send a bug report otherwise.
+
+Most startup problems are caused by:
+
+* Storage devices coming online after the `/etc/zfs/zpool.cache` file is checked.
+* ZFS mounting after the `local-filesystems` upstart event is emitted.
+
 
 # 4.0 Known Problems
 
