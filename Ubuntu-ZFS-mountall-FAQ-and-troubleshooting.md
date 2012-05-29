@@ -121,13 +121,23 @@ The "ro" mount flag is not always honored.
 
 ## 4.3  JBOD mode on hardware RAID implementations
 
-Some HBAs bring JBOD disks online asynchronously at power-on. Pool import fails if JBOD disks appear after the ZFS driver loads. The failure can be sporadic and happens most frequently on computers that use the mpt2sas driver.
+Some HBAs bring JBOD disks online asynchronously at power-on. Pool import fails if JBOD disks appear after the ZFS driver loads and checks the `/etc/zfs/zpool.cache` for the list of zpool members. The failure can be sporadic and happens most frequently on computers that use the mpt2sas driver.
 
 Try these fixes in order:
 
-* Upgrade the HBA firmware.
-* Disable JBOD and export each disk as a single-element RAID-1 volume.
-* Put a `sleep` command in the `/etc/init/mountall.conf` file.
+1. Upgrade the HBA firmware.
+1. Disable JBOD and export each disk as a single-element RAID-1 volume.
+1. Put a `sleep` command in the `/etc/init/mountall.conf` file like this:
+
+```
+...
+sleep 60
+exec mountall --daemon $force_fsck $fsck_fix
+...
+```
+
+This means "wait sixty seconds before running mountall".  Tune the number up or down according to how much time it takes for the HBA to bring JBOD disks online.
+
 
 ## 4.4  eSATA, USB, Firewire, Thunderbolt, etc
 
