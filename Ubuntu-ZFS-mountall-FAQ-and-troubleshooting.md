@@ -32,6 +32,23 @@ $ grep parse_zfs_list /sbin/mountall
 Binary file /sbin/mountall matches
 ```
 
+## 1.3 Intended `mountall` operation
+
+How is ZoL supposed to work at system start?
+
+1. All storage pool devices come online and appear in `/dev/disk/by-id`.
+1. Upstart runs the `/etc/init/mountall.conf` part.
+1. The `/sbin/mountall` utility calls the `/sbin/zfs list` command.
+1. The `/sbin/zfs` utility inserts the `zfs.ko` kernel module.
+1. The ZFS driver reads the `/etc/zfs/zpool.cache` file, which contains a list of disks in each zpool.  Any disk that is not ready during this step faults out of the pool.
+1. The `/sbin/mountall` utility mounts all ZFS filesystems and all `/etc/fstab` entries during the same pass.
+1. The `/sbin/mountall` utility issues the `local-filesystems` event for Upstart.
+
+Most startup problems are caused by:
+
+* Storage devices coming online after the `/etc/zfs/zpool.cache` file is checked.
+* ZFS mounting after the `local-filesystems` upstart event is emitted.
+
 # 2.0 Usage
 
 ## 2.1 Mount Points
