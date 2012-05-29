@@ -131,6 +131,18 @@ Try these fixes in order:
 
 ZoL does not automatically import pools on storage devices that are configured through hotplug events, particularly USB drives.  All storage devices must be "fixed disks" or otherwise fully configured during system start before the ZFS driver is loaded.
 
+## 4.5  VMware
+
+* VMware ESX 5 issues late hotplug events on its mpt2sas implementation, which is incompatible with ZoL.  (Virtual Box had a nearly identical bug that was fixed upstream.)
+
+* If the `/dev/disk/by-id` aliases are missing in a VMware guest, then set this option in the VMX configuration file or at the vSphere configuration panel:
+
+```
+disk.EnableUUID = "TRUE"
+```
+
+Afterwards, export and import all pools to refresh the `/etc/zfs/zpool.cache` file.
+
 
 # 5.0  Troubleshooting
 
