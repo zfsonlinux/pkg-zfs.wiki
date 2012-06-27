@@ -133,7 +133,7 @@ This mounts the new filesystem hierarchy on `/mnt`.
 
 4.4  Install the minimal system:
 
-	# debootstrap oneiric /mnt
+	# debootstrap precise /mnt
 
 The `debootstrap` command leaves the new system in an unconfigured state.  We will only do the minimum amount of configuration necessary in Step 5 to make the new system runnable.  An alternative to using `debootstrap` is to copy the entirety of a working Ubuntu system into the new ZFS root.
 
