@@ -81,6 +81,8 @@ Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* devi
 
 **Hint:** `# ls -la /dev/disk/by-id` will list the aliases.
 
+**Hint:** The root pool can be a mirror.  For example, `zpool create rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`.
+
 The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
 
 **Remember:** Substitute `rpool` appropriately below if you choose a different name.
@@ -175,6 +177,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
 
+Even if you prefer a non-English system language, always ensure that en_US.UTF-8 is available.
+
 5.6  Install ZFS in the chroot environment for the new system:
 
 	# apt-add-repository --yes ppa:zfs-native/daily
@@ -194,7 +198,7 @@ Choose `/dev/disk/by-id/scsi-SATA_disk1` if prompted to install the MBR loader.
 
 	# passwd root
 
-Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.
+Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.  Note that installing the ubuntu-desktop package starts processes that must be stopped before dismounting the target.
 
 5.8  Optionally create binary packages for doing multiple installations.
 
@@ -273,7 +277,7 @@ The `zpool export` command must succeed without being forced or the new system w
 
 # Troubleshooting
 
-## GRUB
+## GRUB Installation
 
 Verify that the PPA for the ZFS enhanced GRUB is installed:
 
@@ -314,9 +318,23 @@ Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run 
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
+## GRUB Compression
+
+If the `/boot` hierarchy is in ZFS, then that pool should not be compressed.  The grub packages for Ubuntu are usually incapable of loading a kernel image or initrd from a compressed dataset.
+
 ## ZFS Compression
 
 The `/var` hierarchy must be in an uncompressed ZFS instance or the SPL could panic.  If the system has a compressed root, then run `zfs set compression=off tank/ROOT/system-1`, or `zfs create -o compression=off tank/ROOT/system-1/var` and move `/var` into it. See [Bug 541](https://github.com/zfsonlinux/zfs/issues/541).
+
+## VMware
+
+* Set `disk.EnableUUID = "TRUE"` in the vmx file or vsphere configuration.  Doing this ensures that `/dev/disk` aliases are created in the guest.
+
+## QEMU/KVM/XEN
+
+* In the `/etc/default/grub` file,  enable the `GRUB_TERMINAL=console` line and remove the `splash` option from the `GRUB_CMDLINE_LINUX_DEFAULT` line.  Plymouth can cause boot errors in these virtual environments that are difficult to diagnose.
+
+* Set a unique serial number on each virtual disk.  (eg: `-drive if=none,id=disk1,file=disk1.qcow2,serial=1234567890`)
 
 ## Kernel Parameters
 
