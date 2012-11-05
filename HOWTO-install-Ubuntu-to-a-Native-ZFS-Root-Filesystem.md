@@ -277,6 +277,12 @@ The `zpool export` command must succeed without being forced or the new system w
 
 # Troubleshooting
 
+## MPT2SAS
+
+Most problem reports for this tutorial involve hardware that uses the `mpt2sas` driver, like the IBM M1015 or OEM-branded cards that have been flashed to the reference LSI firmware.
+
+Please use different equipment for important workloads until the `mpt2sas` incompatibility is diagnosed and fixed.  The problem seems to caused by slow asynchronous drive initialization.  See https://github.com/zfsonlinux/zfs/issues/330.
+
 ## GRUB Installation
 
 Verify that the PPA for the ZFS enhanced GRUB is installed:
