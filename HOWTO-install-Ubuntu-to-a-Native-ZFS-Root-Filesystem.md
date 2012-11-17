@@ -324,13 +324,9 @@ Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run 
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
-## GRUB Compression
+## GRUB does not support ZFS Compression
 
 If the `/boot` hierarchy is in ZFS, then that pool should not be compressed.  The grub packages for Ubuntu are usually incapable of loading a kernel image or initrd from a compressed dataset.
-
-## ZFS Compression
-
-The `/var` hierarchy must be in an uncompressed ZFS instance or the SPL could panic.  If the system has a compressed root, then run `zfs set compression=off tank/ROOT/system-1`, or `zfs create -o compression=off tank/ROOT/system-1/var` and move `/var` into it. See [Bug 541](https://github.com/zfsonlinux/zfs/issues/541).
 
 ## VMware
 
