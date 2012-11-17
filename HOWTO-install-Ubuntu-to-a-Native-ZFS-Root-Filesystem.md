@@ -279,9 +279,12 @@ The `zpool export` command must succeed without being forced or the new system w
 
 ## MPT2SAS
 
-Most problem reports for this tutorial involve hardware that uses the `mpt2sas` driver, like the IBM M1015 or OEM-branded cards that have been flashed to the reference LSI firmware.
+Most problem reports for this tutorial involve `mpt2sas` hardware that does slow asynchronous drive initialization, like some IBM M1015 or OEM-branded cards that have been flashed to the reference LSI firmware.
 
-Please use different equipment for important workloads until the `mpt2sas` incompatibility is diagnosed and fixed.  The problem seems to caused by slow asynchronous drive initialization.  See https://github.com/zfsonlinux/zfs/issues/330.
+The basic problem is that disks on these controllers are not visible to the Linux kernel until after the regular system is started, and ZoL does not hotplug pool members.  See https://github.com/zfsonlinux/zfs/issues/330.
+
+Most LSI cards are perfectly compatible with ZoL, but there is no known fix if your card has this glitch.  Please use different equipment until the `mpt2sas` incompatibility is diagnosed and fixed, or donate an affected part if you want solution sooner.
+
 
 ## GRUB Installation
 
