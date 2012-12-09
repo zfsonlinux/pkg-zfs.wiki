@@ -4,16 +4,18 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 
 ### System Requirements
   * 64-bit Ubuntu Live CD.  (Not the alternate installer, and not the 32-bit installer!)
-  * AMD64 compatible computer. (ie: x86_64)
+  * AMD64 or EMT64 compatible computer. (ie: x86-64)
   * 8GB disk storage available.
   * 2GB memory minimum.
 
-Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is recommended if you wish to use advanced features like deduplication.
+Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.
 
 ### Latest Tested Version
-* Ubuntu 12.04 Precise Pangolin
-* spl-0.6.0.56-rc8
-* zfs-0.6.0.56-rc8
+* Ubuntu 12.04.1 Precise Pangolin
+* spl-0.6.0.89-rc12
+* zfs-0.6.0.89-rc12
+
+**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.
 
 ## Step 1: Prepare The Install Environment
 
@@ -22,7 +24,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# apt-add-repository ppa:zfs-native/daily
+	# apt-add-repository --yes ppa:zfs-native/daily
 	# apt-get update
 	# apt-get install debootstrap ubuntu-zfs
 
@@ -30,7 +32,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.0.56-rc8, ZFS pool version 28, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.0.89-rc12, ZFS pool version 28, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
@@ -61,6 +63,8 @@ The partition table should look like this:
 	/dev/sda2               2        1305    10474380   bf  Solaris
 
 **Remember:**  Substitute `scsi-SATA_disk1-part1` and `scsi-SATA_disk1-part2` appropriately below.
+
+**Hint:** Are you doing this in a virtual machine?  Is some something in `/dev/disk/by-id` is missing?  Go read the troubleshooting section.
 
 **Note:**  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem in a separate partition that is grub-writable.
 
@@ -184,15 +188,18 @@ Even if you prefer a non-English system language, always ensure that en_US.UTF-8
 	# apt-add-repository --yes ppa:zfs-native/daily
 	# apt-add-repository --yes ppa:zfs-native/grub
 	# apt-get update
-	# apt-get install --no-install-recommends linux-image linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs
-	# apt-get install grub-pc zfs-initramfs
+	# apt-get install zfs-initramfs
+	# apt-get dist-upgrade
 
 Choose `/dev/disk/by-id/scsi-SATA_disk1` if prompted to install the MBR loader.
 
-**Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.  *Do not* combine the `apt` commands.
+Ignore warnings that are caused by the chroot environment like:
 
-**Warning:** The `--no-install-recommends-switch` matters.  The wrong GRUB package is installed if this switch is unset, and GRUB does not install or update its image except during initial installation.
+* `Can not write log, openpty() failed (/dev/pts not mounted?)`
+* `df: Warning: cannot read table of mounted file systems`
+
+**Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.
 
 5.7  Set a root password on the new system:
 
@@ -212,6 +219,8 @@ If you are doing several installations, then save time by using the `dkms mkdeb`
 
 
 ## Step 6:  GRUB Installation
+
+**Remember:** All of Step 6 depends on Step 5.4 and must happen inside the chroot environment.
 
 6.1  Verify that the ZFS root filesystem is recognized by GRUB:
 
@@ -241,7 +250,9 @@ Otherwise, check the troubleshooting notes for GRUB below.
 Verify that `boot=zfs` appears in the boot configuration file:
 
 	# grep boot=zfs /boot/grub/grub.cfg
-	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-generic root=/dev/sda2 ro boot=zfs $bootfs quiet splash $vt_handoff
+	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-23-generic root=/dev/sda2 ro boot=zfs $bootfs quiet splash $vt_handoff
+	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-23-generic root=/dev/sda2 ro single nomodeset boot=zfs $bootfs
+
 
 6.4  Install the boot loader to the MBR like this:
 
