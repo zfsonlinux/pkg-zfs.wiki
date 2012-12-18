@@ -192,14 +192,16 @@ Even if you prefer a non-English system language, always ensure that en_US.UTF-8
 	# apt-get install zfs-initramfs
 	# apt-get dist-upgrade
 
+**Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.
+
+**Note:** This should install a kernel package and its headers, a patched mountall and dkms packages.  Double-check that you are getting these packages from the PPA if you are deviating from these instructions in any way.
+
 Choose `/dev/disk/by-id/scsi-SATA_disk1` if prompted to install the MBR loader.
 
 Ignore warnings that are caused by the chroot environment like:
 
 * `Can not write log, openpty() failed (/dev/pts not mounted?)`
 * `df: Warning: cannot read table of mounted file systems`
-
-**Warning:** This is the second time that you must wait for the SPL and ZFS modules to compile.  *Do not* try to skip this step by copying anything from the host environment into the chroot environment.
 
 5.7  Set a root password on the new system:
 
