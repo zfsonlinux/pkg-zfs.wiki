@@ -79,9 +79,11 @@ The partition table should look like this:
 
 3.2  Create the root pool on the larger partition:
 
-	# zpool create rpool /dev/disk/by-id/scsi-SATA_disk1-part2
+	# zpool create -o version=28 -o ashift=9 rpool /dev/disk/by-id/scsi-SATA_disk1-part2
 
 Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
+
+**Warning:** The version of GRUB for Precise does not recognize recent pool revisions or reliably handle 4k block sizes.
 
 **Hint:** `# ls -la /dev/disk/by-id` will list the aliases.
 
