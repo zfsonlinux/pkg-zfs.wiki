@@ -4,6 +4,7 @@ Current ZoL releases support swapping to a zvol.
 
 	# zfs create -V 4G rpool/swap
 	# zfs set com.sun:auto-snapshot=false rpool/swap
+	# zfs set sync=always rpool/swap
 
 ### Step 2: Format the swap device.
 
