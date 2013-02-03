@@ -62,11 +62,10 @@ The partition table should look like this:
 
 **Remember:**  Substitute `scsi-SATA_disk1-part1` and `scsi-SATA_disk1-part2` appropriately below.
 
-**Hint:** Are you doing this in a virtual machine?  Is some something in `/dev/disk/by-id` is missing?  Go read the troubleshooting section.
-
-**Note:**  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem in a separate partition that is grub-writable.
-
-**Hint:** If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
+**Hints:**
+* Are you doing this in a virtual machine?  Is some something in `/dev/disk/by-id` is missing?  Go read the troubleshooting section.
+*  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem in a separate partition that is grub-writable.
+* If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
 
 
 ## Step 3: Disk Formatting
@@ -83,13 +82,13 @@ Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* devi
 
 **Warning:** The version of GRUB for Precise does not recognize recent pool revisions or reliably handle 4k block sizes.
 
-**Hint:** `# ls -la /dev/disk/by-id` will list the aliases.
-
-**Hint:** The root pool can be a mirror.  For example, `zpool create rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`.
-
-The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
-
 **Remember:** Substitute `rpool` appropriately below if you choose a different name.
+
+**Hints:**
+* `# ls -la /dev/disk/by-id` will list the aliases.
+* The root pool can be a mirror.  For example, `zpool create rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`.
+* The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
+
 
 3.3  Create a "ROOT" filesystem in the root pool:
 
