@@ -6,7 +6,7 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
   * 8GB disk storage available.
   * 2GB memory minimum.
 
-Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.
+Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.  Enabling deduplication is a permanent change that cannot be easily reverted.
 
 ### Latest Tested Version
 * Ubuntu 12.04.1 Precise Pangolin
@@ -34,6 +34,8 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 
 ## Step 2: Disk Partitioning
+
+This tutorial intentionally recommends MBR partitioning.  GPT can be used instead, but beware of UEFI firmware bugs.
 
 2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`, on the primary storage device.  `/dev/disk/by-id/scsi-SATA_disk1` is the example device used in this document.
 
@@ -129,8 +131,6 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 	# zpool import -d /dev/disk/by-id -R /mnt rpool
 
-This mounts the new filesystem hierarchy on `/mnt`.
-
 4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
 
 	# mkdir -p /mnt/boot/grub
@@ -140,7 +140,7 @@ This mounts the new filesystem hierarchy on `/mnt`.
 
 	# debootstrap precise /mnt
 
-The `debootstrap` command leaves the new system in an unconfigured state.  We will only do the minimum amount of configuration necessary in Step 5 to make the new system runnable.  An alternative to using `debootstrap` is to copy the entirety of a working Ubuntu system into the new ZFS root.
+The `debootstrap` command leaves the new system in an unconfigured state.  We will only do the minimum amount of configuration necessary in Step 5 to make the new system runnable.
 
 
 ## Step 5:  System Configuration
@@ -154,7 +154,7 @@ The `debootstrap` command leaves the new system in an unconfigured state.  We wi
 
 	/dev/disk/by-id/scsi-SATA_disk1-part1  /boot/grub  auto  defaults  0  1
 
-The Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab` file, but such entries are not strictly necessary for a modern system.  Add them now if you want them.
+The regular Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` lines to the `/etc/fstab` file, but such entries are redundant on a system that has a `/lib/init/fstab` file.  Add them now if you want them.
 
 5.3  Edit the `/mnt/etc/network/interfaces` file so that it contains something like this:
 
@@ -206,17 +206,7 @@ Ignore warnings that are caused by the chroot environment like:
 
 	# passwd root
 
-Install the ubuntu-desktop package now or later if you want a full Ubuntu installation.  Note that installing the ubuntu-desktop package starts processes that must be stopped before dismounting the target.
-
-5.8  Optionally create binary packages for doing multiple installations.
-
-If you are doing several installations, then save time by using the `dkms mkdeb` command to create binary ZFS packages:
-
-	: Optionally
-	# dkms mkdeb -m spl -v 0.6.0
-	# dkms mkdeb -m zfs -v 0.6.0
-
-**Remember:** Substitute `-v 0.6.0` for the versions that are actually installed.  Run `dkms status` for more information.
+**Hint:** If you want the ubuntu-desktop package, then install it after the first reboot.  If you install it now, then it will start several process that must be manually stopped before dismount.
 
 
 ## Step 6:  GRUB Installation
