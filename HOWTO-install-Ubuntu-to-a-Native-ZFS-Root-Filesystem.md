@@ -1,7 +1,5 @@
 These instructions are for Ubuntu.  The procedure for Debian, Mint, or other distributions in the DEB family is similar but not identical.
 
-**Do not** use this procedure to dual-boot Linux on an existing ZFS filesystem if the boot loader was installed by Solaris because the `beadm` and `bootadm` utilities do not recognize grub2 installations.  See the [dual booting Linux and Solaris with ZFS aware GRUB 0.97](https://github.com/dajhorn/pkg-zfs/wiki/Dual-booting-Linux-and-Solaris-with-ZFS-aware-GRUB-0.97) page.
-
 ### System Requirements
   * 64-bit Ubuntu Live CD.  (Not the alternate installer, and not the 32-bit installer!)
   * AMD64 or EMT64 compatible computer. (ie: x86-64)
