@@ -2,7 +2,7 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 
 ### System Requirements
   * 64-bit Ubuntu Live CD.  (Not the alternate installer, and not the 32-bit installer!)
-  * AMD64 or EMT64 compatible computer. (ie: x86-64)
+  * AMD64 or EM64T compatible computer. (ie: x86-64)
   * 8GB disk storage available.
   * 2GB memory minimum.
 
