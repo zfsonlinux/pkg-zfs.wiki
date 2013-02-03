@@ -13,7 +13,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 * spl-0.6.0.89-rc12
 * zfs-0.6.0.89-rc12
 
-**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.
+**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.  Ubuntu systems are incompatible with the GRUB package from Solaris, Illumos, or elsewhere.
 
 ## Step 1: Prepare The Install Environment
 
