@@ -167,7 +167,7 @@ The regular Ubuntu desktop installer may add `dev`, `proc`, `sys`, or `tmp` line
 
 Customize this file if the new system is not a DHCP client on the LAN.
 
-5.4  Rebind the virtual filesystems from the LiveCD environment to the new system and `chroot` into it:
+5.4  Make virtual filesystems in the LiveCD environment visible to the new system and `chroot` into it:
 
 	# mount --bind /dev  /mnt/dev
 	# mount --bind /proc /mnt/proc
