@@ -82,13 +82,13 @@ The partition table should look like this:
 
 Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
 
-**Warning:** The version of GRUB for Precise does not recognize recent pool revisions or reliably handle 4k block sizes.
+**Warning:** The version of GRUB currently published in the PPA for Precise does not recognize recent pool revisions or reliably handle a 4k block size, which is `ashift=12`.
 
 **Remember:** Substitute `rpool` appropriately below if you choose a different name.
 
 **Hints:**
 * `# ls -la /dev/disk/by-id` will list the aliases.
-* The root pool can be a mirror.  For example, `zpool create rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`.
+* The root pool can be a mirror.  For example, `zpool create -o version=28 -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`. Remember that the version and ashift matter for any pool that GRUB must read, and that these things are difficult to change after pool creation.
 * The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
 
 
