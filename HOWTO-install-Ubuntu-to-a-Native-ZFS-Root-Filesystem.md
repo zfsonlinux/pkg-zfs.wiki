@@ -22,7 +22,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# apt-add-repository --yes ppa:zfs-native/daily
+	# apt-add-repository --yes ppa:zfs-native/stable
 	# apt-get update
 	# apt-get install debootstrap ubuntu-zfs
 
