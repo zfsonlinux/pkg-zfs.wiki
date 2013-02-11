@@ -10,10 +10,10 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 ### Latest Tested Version
 * Ubuntu 12.04.1 Precise Pangolin
-* spl-0.6.0.89-rc12
-* zfs-0.6.0.89-rc12
+* spl-0.6.0.97-rc14
+* zfs-0.6.0.97-rc14
 
-**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.  Ubuntu systems are incompatible with the GRUB package from Solaris, Illumos, or elsewhere.
+**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.
 
 ## Step 1: Prepare The Install Environment
 
@@ -30,7 +30,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.0.89-rc12, ZFS pool version 28, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.0.97-rc14, ZFS pool version 5000, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
@@ -78,18 +78,16 @@ The partition table should look like this:
 
 3.2  Create the root pool on the larger partition:
 
-	# zpool create -o version=28 -o ashift=9 rpool /dev/disk/by-id/scsi-SATA_disk1-part2
+	# zpool create -o ashift=9 rpool /dev/disk/by-id/scsi-SATA_disk1-part2
 
 Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
 
-**Warning:** The version of GRUB currently published in the PPA for Precise does not recognize recent pool revisions or reliably handle a 4k block size, which is `ashift=12`.
-
-**Remember:** Substitute `rpool` appropriately below if you choose a different name.
+**Warning:** The grub2-1.99 package currently published in the PPA for Precise does not reliably handle a 4k block size, which is `ashift=12`.
 
 **Hints:**
 * `# ls -la /dev/disk/by-id` will list the aliases.
-* The root pool can be a mirror.  For example, `zpool create -o version=28 -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`. Remember that the version and ashift matter for any pool that GRUB must read, and that these things are difficult to change after pool creation.
-* The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank" would be a good choice.
+* The root pool can be a mirror.  For example, `zpool create -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`. Remember that the version and ashift matter for any pool that GRUB must read, and that these things are difficult to change after pool creation.
+* The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank", like the hostname, would be a good choice.
 
 
 3.3  Create a "ROOT" filesystem in the root pool:
@@ -127,6 +125,8 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 ## Step 4:  System Installation
 
+**Remember:** Substitute "rpool" for the name chosen in Step 3.2.
+
 4.1  Import the pool:
 
 	# zpool import -d /dev/disk/by-id -R /mnt rpool
@@ -140,7 +140,7 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 	# debootstrap precise /mnt
 
-The `debootstrap` command leaves the new system in an unconfigured state.  We will only do the minimum amount of configuration necessary in Step 5 to make the new system runnable.
+The `debootstrap` command leaves the new system in an unconfigured state.  In Step 5, we will only do the minimum amount of configuration necessary to make the new system runnable.
 
 
 ## Step 5:  System Configuration
@@ -180,14 +180,16 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get update
 	# apt-get install ubuntu-minimal python-software-properties
 
-Even if you prefer a non-English system language, always ensure that en_US.UTF-8 is available.
+Even if you prefer a non-English system language, always ensure that en_US.UTF-8 is available.  The ubuntu-minimal package is required to use ZoL as packaged in the PPA.
 
 5.6  Install ZFS in the chroot environment for the new system:
 
-	# apt-add-repository --yes ppa:zfs-native/daily
+	# apt-add-repository --yes ppa:zfs-native/stable
 	# apt-add-repository --yes ppa:zfs-native/grub
 	# apt-get update
+	# apt-get install --no-install-recommends linux-image-generic linux-headers-generic
 	# apt-get install ubuntu-zfs
+	# apt-get install grub2-common grub-pc
 	# apt-get install zfs-initramfs
 	# apt-get dist-upgrade
 
@@ -250,7 +252,7 @@ Verify that `boot=zfs` appears in the boot configuration file:
 	# grub-install $(readlink -f /dev/disk/by-id/scsi-SATA_disk1)
 	Installation finished. No error reported.
 
-Do not reboot the computer until you get exactly that result message.
+Do not reboot the computer until you get exactly that result message. Note that you are installing the loader to the whole disk, not a partition.
 
 **Note:** The readlink is required because recent GRUB releases do not dereference symlinks.
 
@@ -316,22 +318,26 @@ Afterwards, this should happen:
 	
 	# apt-cache policy grub-common zfs-grub
 	grub-common:
-	 Installed: 1.99-21ubuntu3+zfs1
-	 Candidate: 1.99-21ubuntu3+zfs1
+	 Installed: 1.99-21ubuntu3.9+zfs1~precise1
+	 Candidate: 1.99-21ubuntu3.9+zfs1~precise1
 	 Version table:
-	*** 1.99-21ubuntu3+zfs1 0
-	       900 http://ppa.launchpad.net/zfs-native/grub/ubuntu/precise/main amd64 Packages
+	*** 1.99-21ubuntu3+zfs1~precise1 0
+	      1001 http://ppa.launchpad.net/zfs-native/grub/ubuntu/precise/main amd64 Packages
 	       100 /var/lib/dpkg/status
 	    1.99-21ubuntu3 0
-	       500 http://us.archive.ubuntu.com/ubuntu/ precise/main amd64 Packages
+	      1001 http://us.archive.ubuntu.com/ubuntu/ precise/main amd64 Packages
 	zfs-grub:
 	 Installed: (none)
 	 Candidate: (none)
 	 Version table:
 
+For safety, grub modules are never updated by the packaging system after initial installation. Manually refresh them by doing this:
+
+	# cp /usr/lib/grub/i386-pc/*.mod /boot/grub/
+
 If the problem persists, then open a bug report and attach the entire output of those `apt-get` commands.
 
-Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run the daily PPA may experience failures if the ZoL library interface changes.  (This kind of breakage has happened once since ZoL was initially published.)
+Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run the daily PPA may experience failures if the ZoL library interface changes.
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
