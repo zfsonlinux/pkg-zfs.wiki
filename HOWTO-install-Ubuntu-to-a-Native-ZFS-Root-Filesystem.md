@@ -289,14 +289,14 @@ The basic problem is that disks on these controllers are not visible to the Linu
 
 Most LSI cards are perfectly compatible with ZoL, but there is no known fix if your card has this glitch.  Please use different equipment until the `mpt2sas` incompatibility is diagnosed and fixed, or donate an affected part if you want solution sooner.
 
-## Areca
+## (i) Areca
 
 Systems that require the `arcsas` blob driver should add it to the `/etc/initramfs-tools/modules` file and run `update-initramfs -c -k all`.
 
 Upgrade or downgrade the Areca driver if something like `RIP: 0010:[<ffffffff8101b316>]  [<ffffffff8101b316>] native_read_tsc+0x6/0x20` appears anywhere in kernel log.  ZoL is unstable on systems that emit this error message.
 
 
-## GRUB Installation
+## (ii) GRUB Installation
 
 Verify that the PPA for the ZFS enhanced GRUB is installed:
 
@@ -341,21 +341,21 @@ Packages in the GRUB PPA are compiled against the stable PPA.  Systems that run 
 
 Note that GRUB does not currently dereference symbolic links in a ZFS filesystem, so you cannot use the  `/vmlinux` or `/initrd.img` symlinks as GRUB command arguments.
 
-## GRUB does not support ZFS Compression
+## (iii) GRUB does not support ZFS Compression
 
 If the `/boot` hierarchy is in ZFS, then that pool should not be compressed.  The grub packages for Ubuntu are usually incapable of loading a kernel image or initrd from a compressed dataset.
 
-## VMware
+## (iv) VMware
 
 * Set `disk.EnableUUID = "TRUE"` in the vmx file or vsphere configuration.  Doing this ensures that `/dev/disk` aliases are created in the guest.
 
-## QEMU/KVM/XEN
+## (v) QEMU/KVM/XEN
 
 * In the `/etc/default/grub` file,  enable the `GRUB_TERMINAL=console` line and remove the `splash` option from the `GRUB_CMDLINE_LINUX_DEFAULT` line.  Plymouth can cause boot errors in these virtual environments that are difficult to diagnose.
 
 * Set a unique serial number on each virtual disk.  (eg: `-drive if=none,id=disk1,file=disk1.qcow2,serial=1234567890`)
 
-## Kernel Parameters
+## (vi) Kernel Parameters
 
 The `zfs-initramfs` package requires that `boot=zfs` always be on the kernel command line.  If the `boot=zfs` parameter is not set, then the init process skips the ZFS routine entirely.  This behavior is for safety; it makes the casual installation of the zfs-initramfs package unlikely to break a working system.
 
@@ -363,7 +363,7 @@ ZFS properties can be overridden on the the kernel command line with `rpool` and
 
 `linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.0.0-15-generic boot=zfs rpool=AltPool bootfs=AltPool/ROOT/foobar-3`
 
-## System Recovery
+## (vii) System Recovery
 
 If the system randomly fails to import the root filesystem pool, then do this at the initramfs recovery prompt:
 
