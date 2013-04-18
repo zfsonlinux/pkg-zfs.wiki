@@ -9,9 +9,9 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.  Enabling deduplication is a permanent change that cannot be easily reverted.
 
 ### Latest Tested Version
-* Ubuntu 12.04.1 Precise Pangolin
-* spl-0.6.0.97-rc14
-* zfs-0.6.0.97-rc14
+* Ubuntu 12.04.2 Precise Pangolin
+* spl-0.6.1
+* zfs-0.6.1
 
 **Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.
 
@@ -30,7 +30,7 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.0.97-rc14, ZFS pool version 5000, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.1-rc14, ZFS pool version 5000, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
@@ -230,21 +230,21 @@ Otherwise, check the troubleshooting notes for GRUB below.
 6.2  Refresh the initrd files:
 
 	# update-initramfs -c -k all
-	update-initramfs: Generating /boot/initrd.img-3.2.0-23-generic
+	update-initramfs: Generating /boot/initrd.img-3.2.0-40-generic
 
 6.3  Update the boot configuration file:
 
 	# update-grub
 	Generating grub.cfg ...
-	Found linux image: /boot/vmlinuz-3.2.0-23-generic
-	Found initrd image: /boot/initrd.img-3.2.0-23-generic
+	Found linux image: /boot/vmlinuz-3.2.0-40-generic
+	Found initrd image: /boot/initrd.img-3.2.0-40-generic
 	done
 
 Verify that `boot=zfs` appears in the boot configuration file:
 
 	# grep boot=zfs /boot/grub/grub.cfg
-	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-23-generic root=/dev/sda2 ro boot=zfs $bootfs quiet splash $vt_handoff
-	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-23-generic root=/dev/sda2 ro single nomodeset boot=zfs $bootfs
+	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-40-generic root=/dev/sda2 ro boot=zfs $bootfs quiet splash $vt_handoff
+	linux /ROOT/ubuntu-1/@/boot/vmlinuz-3.2.0-40-generic root=/dev/sda2 ro single nomodeset boot=zfs $bootfs
 
 
 6.4  Install the boot loader to the MBR like this:
@@ -321,7 +321,7 @@ Afterwards, this should happen:
 	 Installed: 1.99-21ubuntu3.9+zfs1~precise1
 	 Candidate: 1.99-21ubuntu3.9+zfs1~precise1
 	 Version table:
-	*** 1.99-21ubuntu3+zfs1~precise1 0
+	*** 1.99-21ubuntu3.9+zfs1~precise1 0
 	      1001 http://ppa.launchpad.net/zfs-native/grub/ubuntu/precise/main amd64 Packages
 	       100 /var/lib/dpkg/status
 	    1.99-21ubuntu3 0
