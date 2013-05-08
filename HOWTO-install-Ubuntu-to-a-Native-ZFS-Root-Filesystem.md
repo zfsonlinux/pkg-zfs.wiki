@@ -277,6 +277,27 @@ The `zpool export` command must succeed without being forced or the new system w
 	# reboot
 
 
+## Caveats and Known Problems
+
+### This is an experimental system configuration.
+
+This document was first published in 2010 to demonstrate that the `lzfs` implementation made ZoL 0.5 feature complete.  Upstream integration efforts began in 2012, and it will be at least a few more years before this kind of configuration is even minimally supported.
+
+Gentoo, and its derivatives, are the only Linux distributions that are currently mainlining support for a ZoL root filesystem.
+
+### `zpool.cache` inconsistencies cause random pool import failures.
+
+The `/etc/zfs/zpool.cache` file embedded in the initrd for each kernel image must be the same as the `/etc/zfs/zpool.cache` file in the regular system.  Run `update-initrd -c -k all` after any `/sbin/zpool` command changes the `/etc/zfs/zpool.cache` file.
+
+This will be a recurring problem until issue [zfsonlinux/zfs#330](https://github.com/zfsonlinux/zfs/issues/330) is resolved.
+
+### Every upgrade can break the system.
+
+Ubuntu systems remove old dkms modules before installing new dkms modules.  If the system crashes or restarts during a ZoL module upgrade, which is a failure window of several minutes, then the system becomes unbootable and must be rescued.
+
+This will be a recurring problem until issue [zfsonlinux/pkg-zfs#12](https://github.com/zfsonlinux/pkg-zfs/issues/12) is resolved.
+
+
 # Troubleshooting
 
 ## (i) MPT2SAS
