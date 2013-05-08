@@ -8,12 +8,10 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.  Enabling deduplication is a permanent change that cannot be easily reverted.
 
-### Latest Tested Version
+### Latest Tested And Recommended Version
 * Ubuntu 12.04.2 Precise Pangolin
 * spl-0.6.1
 * zfs-0.6.1
-
-**Note:** The necessary GRUB package will not be published for Ubuntu 12.10 Quantal Quetzal. This issue will be revisited for the next release series.
 
 ## Step 1: Prepare The Install Environment
 
