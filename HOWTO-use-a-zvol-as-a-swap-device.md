@@ -2,9 +2,11 @@ Current ZoL releases support swapping to a zvol.
 
 ### Step 1: Create a zvol for use as a swap device.
 
-	# zfs create -V 4G rpool/swap
+	# zfs create -V 4G -b 4K rpool/swap
 	# zfs set com.sun:auto-snapshot=false rpool/swap
 	# zfs set sync=always rpool/swap
+
+The volume block size should match the system page size, which is usually 4 kilobytes.  Some people have reported that the sync setting reduces memory pressure in systems already low on memory.
 
 ### Step 2: Format the swap device.
 
