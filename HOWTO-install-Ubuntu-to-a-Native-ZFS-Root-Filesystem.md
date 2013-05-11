@@ -37,11 +37,11 @@ This tutorial intentionally recommends MBR partitioning.  GPT can be used instea
 
 2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`, on the primary storage device.  `/dev/disk/by-id/scsi-SATA_disk1` is the example device used in this document.
 
-2.2 Create a small MBR primary partition of at least 8 megabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part1` is the example boot partition used in this document.
+2.2 Create a small MBR primary partition of **at least** 8 megabytes.  256mb may be more realistic, unless space is tight.  `/dev/disk/by-id/scsi-SATA_disk1-part1` is the example boot partition used in this document.
 
 2.3 On this first small partition, set `type=BE` and enable the `bootable` flag.
 
-2.4 Create a large partition of at least 4 gigabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part2` is the example system partition used in this document.
+2.4 Create a large partition of **at least** 4 gigabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part2` is the example system partition used in this document.
 
 2.5 On this second large partition, set `type=BF` and disable the `bootable` flag.
 
@@ -176,7 +176,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 	# locale-gen en_US.UTF-8
 	# apt-get update
-	# apt-get install ubuntu-minimal python-software-properties
+	# apt-get install ubuntu-minimal python-software-properties software-properties-common
 
 Even if you prefer a non-English system language, always ensure that en_US.UTF-8 is available.  The ubuntu-minimal package is required to use ZoL as packaged in the PPA.
 
