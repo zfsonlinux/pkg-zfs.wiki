@@ -225,8 +225,8 @@ And that the ZFS modules for GRUB are installed:
 
 Note that after Ubuntu 13, these are now in /boot/grub/i386/pc/zfs*
 
-	# ls /boot/grub/i386/zfs*
-	/boot/grub/zfs.mod  /boot/grub/zfsinfo.mod
+	# ls /boot/grub/i386-pc/zfs*
+	/boot/grub/i386-pc/zfs.mod  /boot/grub/i386-pc/zfsinfo.mod
 
 Otherwise, check the troubleshooting notes for GRUB below.
 
