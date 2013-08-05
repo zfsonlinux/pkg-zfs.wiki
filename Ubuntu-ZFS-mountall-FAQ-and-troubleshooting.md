@@ -138,6 +138,48 @@ exec mountall --daemon $force_fsck $fsck_fix
 
 This means "wait sixty seconds before running mountall".  Tune the number up or down according to how much time it takes for the HBA to bring JBOD disks online.
 
+If a `sleep` command of sufficient length works, waiting for udev to create the devices may be a cleaner fix.  Save the following script as e.g. `/root/devicewait`:
+
+```
+#!/bin/sh
+
+waitavail() {
+        date +"%D %T Checking devices..."
+        count=0
+        while [ true ]; do
+                ls /dev/disk/by-id/scsi-* >/dev/null 2>&1 && break
+                for file in /sys/block/sd* /sys/block/sd*/sd*; do udevadm test $file; done >/dev/null 2>&1
+                printf "\r%s\r" "$(date +'%D %T Waiting on devices...')"
+                sleep 1
+                count=$((count+1))
+                [ "$count" -gt 60 ] && break
+        done
+        if [ "$count" -gt 60 ]; then
+                date +"%D %T Gave up checking devices."
+        else
+                date +"%D %T Done checking devices."
+        fi
+}
+
+failsafedbus() {
+        sleep 5
+        /sbin/start dbus
+        /sbin/start tty2
+}
+
+waitavail >/dev/tty1 2>&1
+failsafedbus &
+exit 0
+```
+Make sure to `chmod +x /root/devicewait`.
+Then modify `/etc/init/mountall.conf` like this:
+```
+...
+/root/devicewait # instead of fixed sleep 60
+exec mountall --daemon $force_fsck $fsck_fix
+...
+```
+This script causes the start of mountall to be delayed until the expected scsi-* devices have been created by udev (indicating the hardware is online).  (Modify the script as necessary if you have differing device names).
 
 ## 4.4  eSATA, USB, Firewire, Thunderbolt, etc
 
