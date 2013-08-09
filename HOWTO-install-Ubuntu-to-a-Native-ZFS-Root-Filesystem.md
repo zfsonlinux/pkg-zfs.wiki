@@ -86,6 +86,7 @@ Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* devi
 **Hints:**
 * `# ls -la /dev/disk/by-id` will list the aliases.
 * The root pool can be a mirror.  For example, `zpool create -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`. Remember that the version and ashift matter for any pool that GRUB must read, and that these things are difficult to change after pool creation.
+* If you are using a mirror with a separate boot partition as described above, don't forget to edit the grub.cfg file <b>on the second HD partition</b> so that the "root=" partition refers to that partition on the second HD also; otherwise, if you lose the first disk, you won't be able to boot from the second because the kernel will keep trying to mount the root partition from the first disk.
 * The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank", like the hostname, would be a good choice.
 
 
