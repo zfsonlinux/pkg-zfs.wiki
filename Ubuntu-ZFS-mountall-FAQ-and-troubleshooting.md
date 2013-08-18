@@ -187,7 +187,13 @@ ZoL does not automatically import pools on storage devices that are configured t
 
 ## 4.5  VMware
 
-* VMware ESX 5 issues late hotplug events on its mpt2sas implementation, which is incompatible with ZoL.  (Virtual Box had a nearly identical bug that was fixed upstream.)
+* Use virtio instead of an emulated HBA.  Set this option for each scsi adapter in the VMX configuration file or at the vSphere configuration panel:
+
+```
+scsi0.virtualDev = "pvscsi"
+```
+
+This option is compatible with VMware Workstation and VMware Player, even though these editions do not expose it in the configuration panel.  Note that pvscsi is generally faster than the buslogic or lsilogic emulations.
 
 * If the `/dev/disk/by-id` aliases are missing in a VMware guest, then set this option in the VMX configuration file or at the vSphere configuration panel:
 
