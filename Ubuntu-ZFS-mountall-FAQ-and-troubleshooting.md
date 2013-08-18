@@ -197,6 +197,12 @@ disk.EnableUUID = "TRUE"
 
 Afterwards, export and import all pools to refresh the `/etc/zfs/zpool.cache` file.
 
+## 4.6  LUKS
+
+Add encrypted LUKS devices to the `/etc/initramfs-tools/conf.d/cryptroot` configuration such that all pool members are unlocked and ready before the regular system starts.
+
+An alternative to running ZFS on LUKS is to run eCryptFS on ZFS.
+
 
 # 5.0  Troubleshooting
 
