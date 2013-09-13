@@ -294,7 +294,7 @@ Gentoo, and its derivatives, are the only Linux distributions that are currently
 
 ### `zpool.cache` inconsistencies cause random pool import failures.
 
-The `/etc/zfs/zpool.cache` file embedded in the initrd for each kernel image must be the same as the `/etc/zfs/zpool.cache` file in the regular system.  Run `update-initrd -c -k all` after any `/sbin/zpool` command changes the `/etc/zfs/zpool.cache` file.
+The `/etc/zfs/zpool.cache` file embedded in the initrd for each kernel image must be the same as the `/etc/zfs/zpool.cache` file in the regular system.  Run `update-initramfs -c -k all` after any `/sbin/zpool` command changes the `/etc/zfs/zpool.cache` file.
 
 This will be a recurring problem until issue [zfsonlinux/zfs#330](https://github.com/zfsonlinux/zfs/issues/330) is resolved.
 
