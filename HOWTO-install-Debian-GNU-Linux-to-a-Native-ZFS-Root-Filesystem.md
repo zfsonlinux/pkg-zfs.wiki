@@ -24,7 +24,9 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_2%7Ewheezy_all.deb
 	# dpkg -i zfsonlinux_2~wheezy_all.deb
 	# apt-get update
-	# apt-get install debian-zfs
+	# apt-get install linux-image-amd64 debian-zfs
+
+**Note:** Installing the image is just to make sure that you get a working kernel - ZoL won't compile on a RT kernel.
 
 1.3 Check that the ZFS filesystem is installed and available:
 
