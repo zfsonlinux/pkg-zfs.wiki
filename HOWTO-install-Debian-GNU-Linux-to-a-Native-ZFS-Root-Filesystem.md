@@ -187,7 +187,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_2%7Ewheezy_all.deb
 	# dpkg -i zfsonlinux_2~wheezy_all.deb
 	# apt-get update
-	# apt-get install debian-zfs
+	# apt-get install linux-image-amd64 debian-zfs
 
 	# apt-get install grub2-common grub-pc zfs-initramfs
 	# apt-get dist-upgrade
