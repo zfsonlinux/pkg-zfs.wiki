@@ -296,7 +296,7 @@ Gentoo, and its derivatives, are the only Linux distributions that are currently
 
 The `/etc/zfs/zpool.cache` file embedded in the initrd for each kernel image must be the same as the `/etc/zfs/zpool.cache` file in the regular system.  Run `update-initramfs -c -k all` after any `/sbin/zpool` command changes the `/etc/zfs/zpool.cache` file.
 
-Pool do not show up in `/etc/zfs/zpool.cache` when imported with the `-R` flag.
+Pools do not show up in `/etc/zfs/zpool.cache` when imported with the `-R` flag.
 
 This will be a recurring problem until issue [zfsonlinux/zfs#330](https://github.com/zfsonlinux/zfs/issues/330) is resolved.
 
