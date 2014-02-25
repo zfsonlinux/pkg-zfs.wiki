@@ -63,7 +63,7 @@ The partition table should look like this:
 **Remember:**  Substitute `scsi-SATA_disk1-part1` and `scsi-SATA_disk1-part2` appropriately below.
 
 **Hints:**
-* Are you doing this in a virtual machine?  Is some something in `/dev/disk/by-id` is missing?  Go read the troubleshooting section.
+* Are you doing this in a virtual machine?  Is something in `/dev/disk/by-id` is missing?  Go read the troubleshooting section.
 *  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem in a separate partition that is grub-writable.
 * If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
 * Alternatively, if `/boot/grub` is in the zfs filesystem you can comment each line with the text `save_env` in the file `/etc/grub.d/00_header` and run update-grub.  
