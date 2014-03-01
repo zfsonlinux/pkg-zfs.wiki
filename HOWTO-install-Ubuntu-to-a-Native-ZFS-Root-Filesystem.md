@@ -302,10 +302,11 @@ This will be a recurring problem until issue [zfsonlinux/zfs#330](https://github
 
 ### Every upgrade can break the system.
 
-Ubuntu systems remove old dkms modules before installing new dkms modules.  If the system crashes or restarts during a ZoL module upgrade, which is a failure window of several minutes, then the system becomes unbootable and must be rescued. When doing an upgrade remotely an extra precaution would be to use screen. If you get disconnected during that time your installation will not be interrupted.
+Ubuntu systems remove old dkms modules before installing new dkms modules.  If the system crashes or restarts during a ZoL module upgrade, which is a failure window of several minutes, then the system becomes unbootable and must be rescued. 
 
 This will be a recurring problem until issue [zfsonlinux/pkg-zfs#12](https://github.com/zfsonlinux/pkg-zfs/issues/12) is resolved.
 
+When doing an upgrade remotely an extra precaution would be to use screen, this way if you get disconnected your installation will not get interrupted.
 
 # Troubleshooting
 
