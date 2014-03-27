@@ -88,6 +88,25 @@ Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* devi
 * The root pool can be a mirror.  For example, `zpool create -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /dev/disk/by-id/scsi-SATA_disk2-part2`. Remember that the version and ashift matter for any pool that GRUB must read, and that these things are difficult to change after pool creation.
 * If you are using a mirror with a separate boot partition as described above, don't forget to edit the grub.cfg file <b>on the second HD partition</b> so that the "root=" partition refers to that partition on the second HD also; otherwise, if you lose the first disk, you won't be able to boot from the second because the kernel will keep trying to mount the root partition from the first disk.
 * The pool name is arbitrary.  On systems that can automatically install to ZFS, the root pool is named "rpool" by default.  Note that system recovery is easier if you choose a unique name instead of "rpool".  Anything except "rpool" or "tank", like the hostname, would be a good choice.
+* If you want to create a mirror but only have one disk available now you can create the mirror using a sparse file as the second member then immediately off-line it so the mirror is in degraded mode.  Later you can add another drive to the spool and ZFS will automatically sync them.  The sparse file won't take up more than a few KB so it can be bigger than your running system.  Just make sure to off-line the sparse file before writing to the pool.  
+
+3.2.1 Create a sparse file at least as big as the larger partition on your HDD:
+
+	# truncate -s 11g /tmp/sparsefile
+
+3.2.2 Instead of the command in section 3.2 use this to create the mirror:
+
+	# zpool create -o ashift=9 rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part2 /tmp/sparsefile
+
+3.2.3 Offline the sparse file.  You can delete it after this if you want.
+
+	# zpool offline rpool /tmp/sparsefile
+
+3.2.4 Verify that the pool was created and is now degraded.
+
+	# zpool list
+	NAME       SIZE  ALLOC   FREE    CAP  DEDUP  HEALTH  ALTROOT
+	rpool     10.5G   188K  10.5G     0%  1.00x  DEGRADED  -
 
 
 3.3  Create a "ROOT" filesystem in the root pool:
@@ -203,6 +222,7 @@ Ignore warnings that are caused by the chroot environment like:
 
 * `Can not write log, openpty() failed (/dev/pts not mounted?)`
 * `df: Warning: cannot read table of mounted file systems`
+* `mtab is not present at /etc/mtab.`
 
 5.7  Set a root password on the new system:
 
