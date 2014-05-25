@@ -7,6 +7,7 @@ Current ZoL releases support swapping to a zvol.
 	# zfs set sync=always rpool/swap
 
 The volume block size should match the system page size, which is usually 4 kilobytes.  Some people have reported that the sync setting reduces memory pressure in systems already low on memory.
+Question: is there any interest in deactivating checksumming, and/or activating compression?
 
 ### Step 2: Format the swap device.
 
