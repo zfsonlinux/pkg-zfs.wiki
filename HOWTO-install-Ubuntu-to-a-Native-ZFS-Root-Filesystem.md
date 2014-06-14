@@ -9,9 +9,9 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.  Enabling deduplication is a permanent change that cannot be easily reverted.
 
 ### Latest Tested And Recommended Version
-* Ubuntu 12.04.2 Precise Pangolin
-* spl-0.6.1
-* zfs-0.6.1
+* Ubuntu 14.04 Trusty Tahr
+* spl-0.6.3
+* zfs-0.6.3
 
 ## Step 1: Prepare The Install Environment
 
@@ -22,13 +22,13 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 	$ sudo -i
 	# apt-add-repository --yes ppa:zfs-native/stable
 	# apt-get update
-	# apt-get install debootstrap ubuntu-zfs
+	# apt-get install debootstrap spl-dkms zfs-dkms ubuntu-zfs
 
 1.3 Check that the ZFS filesystem is installed and available:
 
 	# modprobe zfs
 	# dmesg | grep ZFS:
-	ZFS: Loaded module v0.6.1-rc14, ZFS pool version 5000, ZFS filesystem version 5
+	ZFS: Loaded module v0.6.3-2~trusty, ZFS pool version 5000, ZFS filesystem version 5
 
 
 ## Step 2: Disk Partitioning
