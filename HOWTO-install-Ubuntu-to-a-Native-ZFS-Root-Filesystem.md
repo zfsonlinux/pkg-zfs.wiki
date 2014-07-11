@@ -150,6 +150,10 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 	# zpool import -d /dev/disk/by-id -R /mnt rpool
 
+If this fails with "cannot import 'rpool': no such pool available", you can try import the pool without the device name eg:
+
+        # zpool import -R /mnt rpool
+
 4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
 
 	# mkdir -p /mnt/boot/grub
