@@ -161,7 +161,7 @@ If this fails with "cannot import 'rpool': no such pool available", you can try 
 
 4.4  Install the minimal system:
 
-	# debootstrap precise /mnt
+	# debootstrap trusty /mnt
 
 The `debootstrap` command leaves the new system in an unconfigured state.  In Step 5, we will only do the minimum amount of configuration necessary to make the new system runnable.
 
