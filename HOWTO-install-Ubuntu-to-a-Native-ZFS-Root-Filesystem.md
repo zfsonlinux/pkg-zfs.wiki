@@ -31,56 +31,42 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 	ZFS: Loaded module v0.6.3-2~trusty, ZFS pool version 5000, ZFS filesystem version 5
 
 
-## Step 2: Customize zfs-initramfs
+## Step 2: Disk Partitioning
 
-Use this diff for reference
+This tutorial intentionally recommends MBR partitioning.  GPT can be used instead, but beware of UEFI firmware bugs.
 
-	--- zfs.zol     2014-05-20 12:40:11.000000000 +0700
-	+++ zfs 2014-08-07 13:03:58.011314553 +0700
-	@@ -243,41 +243,16 @@
-			if [ -z "$POOL_MOUNTED" ]
-			then
-					[ "$quiet" != "y" ] && $log_begin_msg "Importing ZFS root pool $ZFS_RPOOL"
-	-               # Attempt 1: Try the correct/proper way.
-	-               if [ "$ZFS_ERROR" != 0 -a -n "$ZPOOL_CACHE" ]
-	-               then
-	-                   ZFS_CMD="zpool import -c ${ZPOOL_CACHE} -N ${ZFS_RPOOL} ${ZPOOL_FORCE}"
-	-
-	-                   ZFS_STDERR=$($ZFS_CMD 2>&1)
-	-                   ZFS_ERROR=$?
-	-
-	-                   [ "$ZFS_ERROR" != 0 ] && echo "FAIL: $ZFS_CMD. Retrying..."
-	-               fi
-	-
-	-               # Attempt 2: Try using /dev/disk/by-id if it exists.
-	-               # NOTE: This should really be attempt 1!
-	-               [ -d /dev/disk/by-id ] && DISK_BY_ID="-d /dev/disk/by-id"
-	+               # Use only /dev
-					if [ "$ZFS_ERROR" != 0 -o -z "$ZPOOL_CACHE" ]
-					then
-	-                       ZFS_CMD="zpool import -N ${DISK_BY_ID} ${ZFS_RPOOL} ${ZPOOL_FORCE}"
-	-
-	-                       ZFS_STDERR=$($ZFS_CMD 2>&1)
-	-                       ZFS_ERROR=$?
-	-
-	-                       [ "$ZFS_ERROR" != 0 ] && echo "FAIL: $ZFS_CMD. Retrying..."
-	-               fi
-	-
-	-               # Attempt 3: Last ditch attempt. If DISK_BY_ID is set, we've already tried...
-	-               if [ "$ZFS_ERROR" != 0 -a -z "$DISK_BY_ID" ]
-	-               then
-	-                       ZFS_CMD="zpool import -N ${ZFS_RPOOL} ${ZPOOL_FORCE}"
-	+                       ZFS_CMD="zpool import -d /dev -N ${DISK_BY_ID} ${ZFS_RPOOL} ${ZPOOL_FORCE}"
-	 
-							ZFS_STDERR=$($ZFS_CMD 2>&1)
-							ZFS_ERROR=$?
-	 
-							[ "$ZFS_ERROR" != 0 ] && echo "FAIL: $ZFS_CMD. Retrying..."
-					fi
-	-               [ "$quiet" != "y" ] && $log_end_msg
-	 
-					if [ "$ZFS_ERROR" != 0 ]
-					then
+2.1 Run your favorite disk partitioner, like `parted` or `cfdisk`, on the primary storage device.  `/dev/disk/by-id/scsi-SATA_disk1` is the example device used in this document.
+
+2.2 Create a small MBR primary partition of **at least** 8 megabytes.  256mb may be more realistic, unless space is tight.  `/dev/disk/by-id/scsi-SATA_disk1-part1` is the example boot partition used in this document.
+
+2.3 On this first small partition, set `type=BE` and enable the `bootable` flag.
+
+2.4 Create a large partition of **at least** 4 gigabytes.  `/dev/disk/by-id/scsi-SATA_disk1-part2` is the example system partition used in this document.
+
+2.5 On this second large partition, set `type=BF` and disable the `bootable` flag.
+
+The partition table should look like this:
+
+	# fdisk -l /dev/disk/by-id/scsi-SATA_disk1
+	
+	Disk /dev/sda: 10.7 GB, 10737418240 bytes
+	255 heads, 63 sectors/track, 1305 cylinders
+	Units = cylinders of 16065 * 512 = 8225280 bytes
+	Sector size (logical/physical): 512 bytes / 512 bytes
+	I/O size (minimum/optimal): 512 bytes / 512 bytes
+	Disk identifier: 0x00000000
+	
+	Device    Boot      Start         End      Blocks   Id  System
+	/dev/sda1    *          1           1        8001   be  Solaris boot
+	/dev/sda2               2        1305    10474380   bf  Solaris
+
+**Remember:**  Substitute `scsi-SATA_disk1-part1` and `scsi-SATA_disk1-part2` appropriately below.
+
+**Hints:**
+* Are you doing this in a virtual machine?  Is something in `/dev/disk/by-id` missing?  Go read the troubleshooting section.
+*  Recent GRUB releases assume that the `/boot/grub/grubenv` file is writable by the stage2 module.  Until GRUB gets a ZFS write enhancement, the GRUB modules should be installed to a separate filesystem in a separate partition that is grub-writable.
+* If `/boot/grub` is in the ZFS filesystem, then GRUB will fail to boot with this message:  `error: sparse file not allowed`.  If you absolutely want only one filesystem, then remove the call to `recordfail()` in each `grub.cfg` menu stanza, and edit the `/etc/grub.d/10_linux` file to make the change permanent.
+* Alternatively, if `/boot/grub` is in the ZFS filesystem you can comment each line with the text `save_env` in the file `/etc/grub.d/00_header` and run update-grub.  
 
 
 ## Step 3: Disk Formatting
