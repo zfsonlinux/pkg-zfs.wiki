@@ -134,20 +134,25 @@ Try these fixes in order:
 sleep 60
 exec mountall --daemon $force_fsck $fsck_fix
 ...
-```
+Please note that the 
+exec mountall --daemon $force_fsck $fsck_fix 
+line should be present in the unmodified /etc/init/mountall.conf file
 
 This means "wait sixty seconds before running mountall".  Tune the number up or down according to how much time it takes for the HBA to bring JBOD disks online.
 
 If a `sleep` command of sufficient length works, waiting for udev to create the devices may be a cleaner fix.  Save the following script as e.g. `/root/devicewait`:
 
-```
+####################################################################################
 #!/bin/sh
 
 waitavail() {
         date +"%D %T Checking devices..."
         count=0
         while [ true ]; do
-                ls /dev/disk/by-id/scsi-* >/dev/null 2>&1 && break
+               if [ -e ${diskdevdir}xxx1-part1 ] && [ -e ${xxx1-part9 ] && [ -e ${diskdevdir}xxx2-part1 ] && [ -e ${diskdevdir}xxx2-part9 ] && [ -e ${diskdevdir}xxx3-part1 ] && [ -e ${diskdevdir}xxx3-part9 ] && [ -e ${diskdevdir}xxx4-part1 ] && [ -e ${diskdevdir}xxx4-part9 ]
+                then break;
+                echo "loop"
+                fi
                 for file in /sys/block/sd* /sys/block/sd*/sd*; do udevadm test $file; done >/dev/null 2>&1
                 printf "\r%s\r" "$(date +'%D %T Waiting on devices...')"
                 sleep 1
@@ -170,7 +175,8 @@ failsafedbus() {
 waitavail >/dev/tty1 2>&1
 failsafedbus &
 exit 0
-```
+############################################################################################
+
 Make sure to `chmod +x /root/devicewait`.
 Then modify `/etc/init/mountall.conf` like this:
 ```
@@ -180,6 +186,20 @@ exec mountall --daemon $force_fsck $fsck_fix
 ...
 ```
 This script causes the start of mountall to be delayed until the expected scsi-* devices have been created by udev (indicating the hardware is online).  (Modify the script as necessary if you have differing device names).
+
+So ultimately please notice that in the above /root/devicewait script, one MUST modify the values in the if statement of /root/devicewait as:
+change xxx1 to your 1st ZFS drive's ID
+change xxx2 to your 2nd ZFS drive's ID
+change xxx3 to your 3rd ZFS drive's ID
+change xxx3 to your 4th ZFS drive's ID
+.......
+change xxxn to your nth ZFS drive's ID
+
+and so on for all your ZFS drives in the pool you want to automount on boot. You must include ALL the drive ID filenames associated with ALL the drives in your ZFS arrays that you want to mount on boot. Note that in this example, I am including both partitions of each disk ID in the if statement. Since I had two partitions (part1 and part9) per ZFS disk this gave a total of eight disk IDs in the if statement of /root/deviceswait, for my four ZFS drives. Now this might be redundant and one might be able to just specify the disk IDs without partitions.
+In any case, the if statement of /root/deviceswait MUST test for the existence of ALL drives' IDs associated with the ZFS pool one would like to mount on boot. Note that one will have to modify the if statement of /root/deviceswait whenever disks are changed.
+
+While I haven't tried ZIL drives, I also suggest you include them in the if statement too.
+The drives' IDs are obtained by looking in your /dev/disk/by-id directory when your system is booted. You may wish to use disk utilities or other tools to positively obtain the disk IDs of the disks in your ZFS array(s). This is important if you want the script to reliably protect you from mis-mounting your ZFS arrays on boot.
 
 ## 4.4  eSATA, USB, Firewire, Thunderbolt, etc
 
