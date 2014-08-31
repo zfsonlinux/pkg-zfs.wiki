@@ -201,6 +201,9 @@ In any case, the if statement of /root/deviceswait MUST test for the existence o
 While I haven't tried ZIL drives, I also suggest you include them in the if statement too.
 The drives' IDs are obtained by looking in your /dev/disk/by-id directory when your system is booted. You may wish to use disk utilities or other tools to positively obtain the disk IDs of the disks in your ZFS array(s). This is important if you want the script to reliably protect you from mis-mounting your ZFS arrays on boot.
 
+In case of a REAL disk failure, one should note that the if statement will fail to break the loop and the loop will continue for 60 tries (one can set this in the [ "$count" -gt 60 ] && break in /root/devicewait).
+Therefore, a true disk failure should be expected to result in a significant delay on boot when running the above (/root/devicewait).
+
 ## 4.4  eSATA, USB, Firewire, Thunderbolt, etc
 
 ZoL does not automatically import pools on storage devices that are configured through hotplug events, particularly USB drives.  All storage devices must be "fixed disks" or otherwise fully configured during system start before the ZFS driver is loaded.
