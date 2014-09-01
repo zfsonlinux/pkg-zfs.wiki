@@ -182,6 +182,7 @@ Then modify `/etc/init/mountall.conf` like this:
 ```
 ...
 /root/devicewait # instead of fixed sleep 60
+
 exec mountall --daemon $force_fsck $fsck_fix
 ...
 ```
