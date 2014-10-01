@@ -102,9 +102,7 @@ community. Whirlpool seems like a decent option until Keccak is
 more widely supported.
 
 Mount the container in the TrueCrypt GUI and select the checkbox to not
-mount any filesystem in the container:
-
-<img src="images/truecrypt.png">
+mount any filesystem in the container.
 
 Create the zpool and root filesystem (replace /dev/disk2 with whatever
 device number the TrueCrypt container was assigned):
