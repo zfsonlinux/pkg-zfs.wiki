@@ -120,6 +120,8 @@ Note how you can use advanced, OpenZFS-specific features like lz4
 compression on the Mac just as you would on Linux thanks to OpenZFS'
 awesome cross-platform support.
 
+Click "Dismount" in the TrueCrypt GUI to close the container.
+
 ## Step 4: Install Debian Jessie
 
 This is loosely modeled after [HOWTO install Debian GNU Linux to a Native ZFS Root Filesystem](HOWTO-install-Debian-GNU-Linux-to-a-Native-ZFS-Root-Filesystem), I'll skip over details that are thoroughly explained there.
