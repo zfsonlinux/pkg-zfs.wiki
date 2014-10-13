@@ -36,6 +36,8 @@ Binary file /sbin/mountall matches
 
 How is ZoL supposed to work at system start?
 
+### 1.3.1 Ubuntu 14.04 LTS (Trusty Tahr) and earlier.
+
 1. All storage pool devices come online and appear in `/dev/disk/by-id`.
 1. Upstart runs the `/etc/init/mountall.conf` part.
 1. The `/sbin/mountall` utility calls the `/sbin/zfs list` command.
@@ -44,6 +46,12 @@ How is ZoL supposed to work at system start?
 1. The `/sbin/mountall` utility mounts all ZFS filesystems and all `/etc/fstab` entries during the same pass.
 1. The `/sbin/mountall` utility issues the `local-filesystems` event for Upstart.
 
+### 1.3.2 Ubuntu 14.10 (Utopic Unicorn) in testing.
+
+1. Upstart runs the `/etc/init/mountall.conf` job, which is blocked by the `/etc/init/zpool-import.conf` task.
+1. The `zpool-import` script reads the `/etc/zfs/zpool.cache` file through `/sbin/zdb`, waits for all pool member devices to appear, and invokes `zpool import`. This is a "non-automatic" import for the `zfs_autoimport_disable=1` module option that is likely to become the ZoL 0.6.4 default.
+1. The `/sbin/mountall` utility calls `/sbin/zfs list` and mounts all ZFS filesystems and all `/etc/fstab` entries during the same pass.
+1. The `/sbin/mountall` utility issues the `local-filesystems` event for Upstart.
 
 # 2.0 Usage
 
