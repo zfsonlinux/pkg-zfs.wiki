@@ -123,9 +123,11 @@ If `/tmp` must be a separate filesystem, then set `mountpoint=legacy` and put a 
 
 Changing other mount points described in the `/lib/init/fstab` file are likely to cause general system failures, even on non-ZoL systems.
 
-## 4.2  Read-only Mounts
+## ~~4.2  Read-only Mounts~~
 
-The "ro" mount flag is not always honored.
+~~The "ro" mount flag is not always honored.~~
+
+(Seems fixed in the latest release.)
 
 ## 4.3  JBOD mode on hardware RAID implementations
 
