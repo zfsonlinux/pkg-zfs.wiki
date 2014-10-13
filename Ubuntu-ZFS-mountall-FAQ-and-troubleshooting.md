@@ -96,7 +96,7 @@ tank/media  /export/media  zfs  defaults  0  0
 
 * **Do not** put the ZFS driver in the initrd.
 * **Do not** export pools at reboot or shutdown.
-* **Do not** set `ZFS_MOUNTALL=y` in the `/etc/default/zfs` file.
+* ~~**Do not** set `ZFS_MOUNT=y` in the `/etc/default/zfs` file.~~ (This option is deprecated. The `/etc/init.d/zfs-mount` script will not be installed for new installations.)
 * **Do not** install the `mountall` package on a vanilla Debian system.
 * **Do not** put a `zfs` line in the `/etc/modules` file or otherwise load it earlier than upstart calls the `mountall` part.
 * **Do not** delete the `/etc/hostid` file. It must exist.
