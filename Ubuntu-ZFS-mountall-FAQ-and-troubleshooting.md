@@ -129,6 +129,8 @@ The "ro" mount flag is not always honored.
 
 ## 4.3  JBOD mode on hardware RAID implementations
 
+_The latest Ubuntu packages for Ubuntu 14.10 should fix these problems. Please try them if anything here affects you._
+
 Some HBAs bring JBOD disks online asynchronously at power-on. Pool import fails if JBOD disks appear after the ZFS driver loads and checks the `/etc/zfs/zpool.cache` for the list of zpool members. The failure can be sporadic and happens most frequently on computers that use the mpt2sas driver.
 
 Try these fixes in order:
@@ -184,7 +186,7 @@ waitavail >/dev/tty1 2>&1
 failsafedbus &
 exit 0
 ############################################################################################
-
+```
 Make sure to `chmod +x /root/devicewait`.
 Then modify `/etc/init/mountall.conf` like this:
 ```
