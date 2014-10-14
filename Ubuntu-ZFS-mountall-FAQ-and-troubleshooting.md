@@ -127,7 +127,7 @@ Changing other mount points described in the `/lib/init/fstab` file are likely t
 
 ~~The "ro" mount flag is not always honored.~~
 
-(Seems fixed in the latest release.)
+(Fixed in mountall-2.49 in Ubuntu 14.04, Trusty Tahr.)
 
 ## 4.3  JBOD mode on hardware RAID implementations
 
