@@ -115,19 +115,21 @@ Most startup problems are caused by:
 
 # 4.0 Known Problems
 
-## 4.1  `/tmp` mount point
+## ~~4.1  `/tmp` mount point~~
 
-The `mountall` utility fails if a `mountpoint` property for a ZFS filesystem is the same as any mount point described in the `/lib/init/fstab` override file.  On a default system, `/tmp` is the only likely collision.
+_(Resolved by mountall-2.49 in Ubuntu 14.04, Trusty Tahr.)_
 
-If `/tmp` must be a separate filesystem, then set `mountpoint=legacy` and put a line for it in the `/etc/fstab` file.  This bug does not happen if `/tmp` is in a ZFS root filesystem.
+~~The `mountall` utility fails if a `mountpoint` property for a ZFS filesystem is the same as any mount point described in the `/lib/init/fstab` override file.  On a default system, `/tmp` is the only likely collision.~~
 
-Changing other mount points described in the `/lib/init/fstab` file are likely to cause general system failures, even on non-ZoL systems.
+~~If `/tmp` must be a separate filesystem, then set `mountpoint=legacy` and put a line for it in the `/etc/fstab` file.  This bug does not happen if `/tmp` is in a ZFS root filesystem.~~
+
+~~Changing other mount points described in the `/lib/init/fstab` file are likely to cause general system failures, even on non-ZoL systems.~~
 
 ## ~~4.2  Read-only Mounts~~
 
-~~The "ro" mount flag is not always honored.~~
+_(Resolved by mountall-2.49 in Ubuntu 14.04, Trusty Tahr.)_
 
-(Fixed in mountall-2.49 in Ubuntu 14.04, Trusty Tahr.)
+~~The "ro" mount flag is not always honored.~~
 
 ## 4.3  JBOD mode on hardware RAID implementations
 
