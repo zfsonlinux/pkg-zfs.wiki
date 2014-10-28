@@ -21,8 +21,8 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_2%7Ewheezy_all.deb
-	# dpkg -i zfsonlinux_2~wheezy_all.deb
+	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_3%7Ewheezy_all.deb
+	# dpkg -i zfsonlinux_3~wheezy_all.deb
 	# apt-get update
 	# apt-get install linux-image-amd64 debian-zfs
 
