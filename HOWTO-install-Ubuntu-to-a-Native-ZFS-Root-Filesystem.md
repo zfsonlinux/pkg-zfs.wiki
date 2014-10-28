@@ -201,7 +201,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 
 	# locale-gen en_US.UTF-8
 	# apt-get update
-	# apt-get install ubuntu-minimal python-software-properties software-properties-common
+	# apt-get install ubuntu-minimal software-properties-common
 
 Even if you prefer a non-English system language, always ensure that en_US.UTF-8 is available.  The ubuntu-minimal package is required to use ZoL as packaged in the PPA.
 
