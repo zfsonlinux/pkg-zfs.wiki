@@ -184,8 +184,8 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get install locales
 	# locale-gen en_US.UTF-8
 
-	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_2%7Ewheezy_all.deb
-	# dpkg -i zfsonlinux_2~wheezy_all.deb
+	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_3%7Ewheezy_all.deb
+	# dpkg -i zfsonlinux_3~wheezy_all.deb
 	# apt-get update
 	# apt-get install linux-image-amd64 debian-zfs
 
@@ -281,8 +281,8 @@ Verify that the ZoL repository for the ZFS enhanced GRUB is installed:
 
 If not, install the ZoL repository trust package like you did in point 1.2 and 5.5:
 
-	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_2%7Ewheezy_all.deb
-	# dpkg -i zfsonlinux_2~wheezy_all.deb
+	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_3%7Ewheezy_all.deb
+	# dpkg -i zfsonlinux_3~wheezy_all.deb
 	# apt-get update
 
 Reinstall the `zfs-grub` package, which is an alias for a patched `grub-common` package:
