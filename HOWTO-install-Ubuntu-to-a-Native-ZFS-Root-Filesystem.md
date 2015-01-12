@@ -1,5 +1,7 @@
 These instructions are for Ubuntu.  The procedure for Debian, Mint, or other distributions in the DEB family is similar but not identical.
 
+If you use Ubuntu 14.04 or newer, see also [this page](https://github.com/fajarnugraha/pkg-zfs/wiki/HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) for instructions where /boot/grub is also on zfs. 
+
 ### System Requirements
   * 64-bit Ubuntu Live CD.  (Not the alternate installer, and not the 32-bit installer!)
   * AMD64 or EM64T compatible computer. (ie: x86-64)
