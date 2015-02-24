@@ -481,9 +481,7 @@ menuentry "--- Auto-generated zfs root entries ---" {
 lua /grub/@/zfsroot.lua
 ```
 
-zfsroot.lua: ``https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93``
-
-Grub Lua ppa: ``https://launchpad.net/~grub-lua/+archive/ubuntu/grub``
+See also [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
 Resulting boot menu:
 
