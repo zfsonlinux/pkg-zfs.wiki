@@ -24,7 +24,7 @@ All commands must be run as root.
 
 ### Tested Versions
 * Ubuntu 14.04 (LTS), 14.10
-* grub-pc 2.02~beta2-9ubuntu1
+* grub-pc 2.02~beta2-9ubuntu1 or 2.02~beta2-15
 * spl-dkms 0.6.3-7~wheezy or 0.6.3-1~trusty
 * zfs-dkms 0.6.3-1~wheezy or 0.6.3-2~trusty
 * zfs-initramfs 0.6.3-1~wheezy or 0.6.3-2~trusty
@@ -59,7 +59,7 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 
 1.2 Install zfs:
 
-**Warning:** At this point daily snapshot of zfs (post-0.63) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
+**Warning:** Currently daily snapshot of zfs (post-0.63) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
 
 * If you choose to use ZOL's debian repo
 
@@ -92,7 +92,7 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 
 ## Step 2: Add udev rule
 
-We need to add a new udev rule due to the way upstream grub (grub-probe, to be exact) fail to resolve device names when using ``/dev/disk/by-id/*`` for vdev. This workaround is possibly not needed in the future, but it won't do harm leaving it active. It adds the same link that exists in ``/dev/disk/by-id`` to ``/dev``, but only for partitions used by zfs. Create ``/etc/udev/rules.d/90-zfs-vdev.rules`` with this content:
+We need to add a new udev rule due to the way upstream grub (grub-probe, to be exact) fail to resolve device names when using ``/dev/disk/by-id/*`` for vdev. This workaround is possibly not needed in the future, but it won't do harm leaving it active. It adds the links that exists in ``/dev/disk/by-id`` to ``/dev``, but only for partitions used by zfs. Create ``/etc/udev/rules.d/90-zfs-vdev.rules`` with this content:
 ```
 # Create by-id links in /dev as well for zfs vdev. Needed by grub
 # Force ata_id for USB disks
@@ -103,7 +103,7 @@ KERNEL=="sd*[!0-9]", ENV{ID_VENDOR}=="ATA", IMPORT{program}="ata_id --export $de
 KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", ENV{ID_FS_TYPE}=="zfs_member", SYMLINK+="$env{ID_BUS}-$env{ID_SERIAL}-part%n"
 ```
 
-If you use L2ARC or whole-disk pool (not covered in this howto), udev will need to add links for all disk and partitions, not just zfs_member, so use this udev rule instead. It will create many symlinks in /dev, but otherwise should be harmless.
+If you use L2ARC or whole-disk pool (not covered in this howto), udev will need to add links for all disk and partitions, not just zfs_member, so use this udev rule instead.
 ```
 # Create by-id links in /dev as well for zfs vdev. Needed by grub
 # Force ata_id for USB disks
@@ -120,13 +120,11 @@ KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", SYMLINK+="$env{ID_BUS}-$env{ID_SERIA
 
 3.1 Create the root pool, enabling lz4 compression and ashift=12 if needed
 
-You should use /dev/disk/by-id links to create the pool. As an alternative, you could also create it using /dev/sd*, export it, and import it again using ``-d /dev/disk/by-id``.
+You should use ``/dev/disk/by-id`` links to create the pool. As an alternative, you could also create it using ``/dev/sd*``, export it, and import it again using ``-d /dev/disk/by-id``.
 
 Run ``udevadm trigger`` afterwards to make sure that the new udev rule is run.
 
 3.1.1  Example for pool with single vdev
-
-In this example ``/dev/sda3`` is the vdev.
 
 ```
 # zpool create -o ashift=12 -O compression=lz4 rpool /dev/sda3
@@ -245,7 +243,7 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 
 3.3  Edit new fstab, comment out the old root entry
 
-If you still have swap on the same partition, you can leave swap entry enabled
+If you still have swap on the same partition, you can leave swap entry enabled. If you use no-swap setup, use an empty fstab.
 
 ```
 # cat /rpool/ROOT/ubuntu/etc/fstab
@@ -253,11 +251,9 @@ If you still have swap on the same partition, you can leave swap entry enabled
 /dev/sda1 none            swap    sw              0       0
 ```
 
-If you use no-swap setup, use an empty fstab.
-
 3.3  Edit new grub config on ``/rpool/ROOT/ubuntu/etc/default/grub ``
 
-You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu during boot. This is needed if you want to boot to rescue environment.
+You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu during boot. This is needed to be able to select other boot entries.
 
 ```
 #GRUB_HIDDEN_TIMEOUT=0
@@ -396,9 +392,9 @@ Found Ubuntu 14.04.1 LTS (14.04) on /dev/sda2
 done
 ```
 
-## Step 6: create a snapshot for this working setup. 
+## (Optional) Step 6: create a snapshot for this working setup. 
 
-The snapshot can be used as rescue environment later on
+The snapshot can be used as rescue environment
 
 ```
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
@@ -418,7 +414,7 @@ rpool/ROOT/ubuntu@zfsroot  2.04M      -   740M  -
 rpool/ROOT/utopic           853M  18.0G   873M  /rpool/ROOT/utopic
 ```
 
-grub on each zfs root will only update its own list of kernels. To be able to switch between distro versions easily, you need to create a separate grub chooser. This example creates such menu on ``/rpool/grub``.
+grub on each zfs dataset will only update its own list of kernels. To be able to switch between distro versions easily, you need to create a separate grub chooser. This example creates such menu on ``/rpool/grub``.
 * Create the dataset
 	```
 # zfs create rpool/grub
