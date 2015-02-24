@@ -465,6 +465,26 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
 
 ## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
 
+grub.cfg:
+```
+# cat /rpool/grub/grub.cfg
+set timeout=5
+
+menuentry 'Ubuntu Trusty boot menu' {
+        configfile /ROOT/ubuntu/@/boot/grub/grub.cfg
+}
+
+menuentry "--- Auto-generated zfs root entries ---" {
+        insmod zfs
+}
+
+lua /grub/@/zfsroot.lua
+```
+
+zfsroot.lua: ``https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93``
+Grub Lua ppa: ``https://launchpad.net/~grub-lua/+archive/ubuntu/grub``
+Resulting boot menu:
+
 ![Grub with auto generated zfs boot menu](https://drive.google.com/uc?id=0BzJrniucvUn3UHdxOEI4SGJldWM)
 
 ## Troubleshooting
