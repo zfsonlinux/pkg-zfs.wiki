@@ -1,4 +1,4 @@
-These instructions were adapted from [the original HOWTO](wiki/HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) with the following difference:
+These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) with the following difference:
 
 * Focus on Ubuntu 14.04 (latest LTS)
 * Use an installed Ubuntu environment as base instead of Live CD
