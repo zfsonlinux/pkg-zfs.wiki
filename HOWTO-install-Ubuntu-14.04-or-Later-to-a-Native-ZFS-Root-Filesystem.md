@@ -1,6 +1,6 @@
 These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) with the following difference:
 
-* Focus on Ubuntu 14.04 (latest LTS)
+* Focus on Ubuntu 14.04 (LTS) and later
 * Use an installed Ubuntu environment as base instead of Live CD
     - this can be used later for troubleshooting and rescue purposes
 * Use Ubuntu's bundled grub. For both root and /boot, it supports:
@@ -18,7 +18,7 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
 All commands must be run as root.
 
 ### System Requirements
-* 64-bit Ubuntu 14.04 installed
+* 64-bit Ubuntu 14.04 or 14.10 installed
 * 8GB free disk/partition available
 * 4GB memory recommended
 
