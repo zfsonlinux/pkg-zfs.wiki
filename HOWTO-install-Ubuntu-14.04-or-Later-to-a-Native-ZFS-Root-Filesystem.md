@@ -22,8 +22,8 @@ All commands must be run as root.
 * 8GB free disk/partition available
 * 4GB memory recommended
 
-### Latest Tested And Recommended Version
-* Ubuntu 14.04.1 LTS
+### Tested Versions
+* Ubuntu 14.04 (LTS), 14.10
 * grub-pc 2.02~beta2-9ubuntu1
 * spl-dkms 0.6.3-7~wheezy or 0.6.3-1~trusty
 * zfs-dkms 0.6.3-1~wheezy or 0.6.3-2~trusty
