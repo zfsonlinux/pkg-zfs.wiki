@@ -463,6 +463,10 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
  ┃ Advanced options for Ubuntu                                ┃
 	```
 
+## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
+
+![Grub with auto generated zfs boot menu](https://drive.google.com/uc?id=0BzJrniucvUn3UHdxOEI4SGJldWM)
+
 ## Troubleshooting
 
 ### Boot from snapshot (ZOL's repo only)
