@@ -482,7 +482,9 @@ lua /grub/@/zfsroot.lua
 ```
 
 zfsroot.lua: ``https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93``
+
 Grub Lua ppa: ``https://launchpad.net/~grub-lua/+archive/ubuntu/grub``
+
 Resulting boot menu:
 
 ![Grub with auto generated zfs boot menu](https://drive.google.com/uc?id=0BzJrniucvUn3UHdxOEI4SGJldWM)
