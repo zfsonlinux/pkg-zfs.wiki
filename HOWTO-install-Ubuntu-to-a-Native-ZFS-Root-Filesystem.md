@@ -1,6 +1,10 @@
-These instructions are for Ubuntu.  The procedure for Debian, Mint, or other distributions in the DEB family is similar but not identical.
+---
 
-**Note:** These instructions were originally created for older version of Ubuntu (12.04). Some required resource (e.g. grub ppa) is not available on newer versions, thus can lead to errors. If you use Ubuntu 14.04 or newer, see [this page](https://github.com/fajarnugraha/pkg-zfs/wiki/HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) instead. These newer systems are easier to install, and don't need separate /boot/grub. 
+**Note:** These instructions were originally created for older version of Ubuntu (12.04). Some required resource (e.g. grub ppa) is not available on newer versions, thus can lead to errors. If you use Ubuntu 14.04 or newer, see [this page](HOWTO-install-Ubuntu-14.04-or-Later-to-a-Native-ZFS-Root-Filesystem) instead, which also allows things like raidz root, boot from snapshot, zfs-only setup (no need for separate /boot/grub), and lz4 compression.
+
+---
+
+These instructions are for Ubuntu.  The procedure for Debian, Mint, or other distributions in the DEB family is similar but not identical.
 
 ### System Requirements
   * 64-bit Ubuntu Live CD.  (Not the alternate installer, and not the 32-bit installer!)
@@ -10,8 +14,8 @@ These instructions are for Ubuntu.  The procedure for Debian, Mint, or other dis
 
 Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is recommended for normal performance in basic workloads.  16GB of memory is the recommended minimum for deduplication.  Enabling deduplication is a permanent change that cannot be easily reverted.
 
-### Latest Tested And Recommended Version
-* Ubuntu 14.04 Trusty Tahr
+### Recommended Version
+* Ubuntu 12.04 Precise Pangolin
 * spl-0.6.3
 * zfs-0.6.3
 
