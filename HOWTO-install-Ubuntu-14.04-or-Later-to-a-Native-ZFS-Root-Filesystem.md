@@ -498,8 +498,8 @@ To boot from snapshot, you have several methods
 	* Remove extra parameters (e.g. ``quiet``) if necessary. For example, using the snapshot we created earlier (``@zfsroot``), the edited entry would be like this:
 
 		```
-linux   /ROOT/ubuntu@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
-initrd  /ROOT/ubuntu@zfsroot/boot/initrd.img-3.13.0-32-generic
+linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
+initrd  /ROOT/ubuntu/@zfsroot/boot/initrd.img-3.13.0-32-generic
 		```
 
 	* Press ``F10`` to boot. 
