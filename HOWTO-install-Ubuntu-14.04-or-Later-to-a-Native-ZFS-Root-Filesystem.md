@@ -328,7 +328,7 @@ grub> configfile (hd1,gpt1)/ROOT/ubuntu@/boot/grub/grub.cfg
 
 * It will display new grub menu, press ``Enter`` to boot the first entry
 * See **Step 4: verify you're on zfs root** to verify that it actually works
-* Proceed to Step 3.6.
+* Reboot, then proceed to Step 3.6.
 
 3.6  Install the new grub
 
@@ -472,7 +472,7 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
 
 ## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
 
-See also [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
+See [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
 Resulting boot menu:
 
