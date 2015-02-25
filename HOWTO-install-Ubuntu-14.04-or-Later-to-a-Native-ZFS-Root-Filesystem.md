@@ -504,7 +504,7 @@ initrd  /ROOT/ubuntu/@zfsroot/boot/initrd.img-3.13.0-32-generic
 
 	* Press ``F10`` to boot. 
 
-The zfs-initramfs script will automatically clone that snapshot and boot from it, replacing ``@`` from the snapshot name with ``_``
+zfs-initramfs script will automatically clone that snapshot and boot from it, replacing ``@`` from the snapshot name with ``_``
 
 ```
 # df -h /
