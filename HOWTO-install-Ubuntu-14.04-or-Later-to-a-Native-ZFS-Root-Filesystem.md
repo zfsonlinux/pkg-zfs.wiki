@@ -59,14 +59,14 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 
 1.2 Install zfs
 
-**Recommended:** Due to the way zfs uses memory, I recommend you limit the ammount of memory it can use. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2GB:
+**Recommended:** Due to the way zfs uses memory, I recommend you limit the ammount of memory it can use. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2 GB:
 
 ```
 # cat /etc/modprobe.d/zfs-arc-max.conf 
 options zfs zfs_arc_max=1073741824
 ```
 
-**Warning:** Currently daily snapshot of zfs (post-0.63) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
+**Warning:** Currently daily snapshot of zfs (post-0.6.3) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
 
 * If you choose to use ZOL's debian repo
 
@@ -399,7 +399,7 @@ Found Ubuntu 14.04.1 LTS (14.04) on /dev/sda2
 done
 ```
 
-## (Optional) Step 6: create a snapshot for this working setup. 
+## (Recommended) Step 6: create a snapshot for this working setup. 
 
 The snapshot can be used as rescue environment
 
@@ -407,7 +407,7 @@ The snapshot can be used as rescue environment
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
 ```
 
-## (Optional) Step 7: create a chooser menu for multiple zfs root
+## (Recommended) Step 7: create a chooser menu for multiple zfs root
 
 This step is useful if you have multiple distro versions on the same server, or if you want to easily access recovery snapshot (more info on **Troubleshooting** section). For example, consider this setup
 
@@ -436,8 +436,8 @@ menuentry 'Ubuntu Trusty boot menu' {
 }
 
 menuentry 'Ubuntu Trusty (snapshot)' {
-	linux   /ROOT/ubuntu@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
-	initrd  /ROOT/ubuntu@zfsroot/boot/initrd.img-3.13.0-32-generic
+	linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
+	initrd  /ROOT/ubuntu/@zfsroot/boot/initrd.img-3.13.0-32-generic
 }
 
 menuentry 'Ubuntu Utopic (dev) boot menu' {
@@ -472,23 +472,7 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
 
 ## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
 
-grub.cfg:
-```
-# cat /rpool/grub/grub.cfg
-set timeout=5
-
-menuentry 'Ubuntu Trusty boot menu' {
-        configfile /ROOT/ubuntu/@/boot/grub/grub.cfg
-}
-
-menuentry "--- Auto-generated zfs root entries ---" {
-        insmod zfs
-}
-
-lua /grub/@/zfsroot.lua
-```
-
-See also [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
+See also [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
 Resulting boot menu:
 
