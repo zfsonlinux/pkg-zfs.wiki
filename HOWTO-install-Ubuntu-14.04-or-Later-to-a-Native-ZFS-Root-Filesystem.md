@@ -482,26 +482,35 @@ Resulting boot menu:
 
 ### Boot from snapshot (ZOL's repo only)
 
-This should be your primary means of rescue environment. If you follow **Step 6** and **7**, you already have a rescue menu (the one with ``snapshot``). If you follow **Step 8**, you can select one of the ``Boot vmlinuz ... on ...@...`` entries.
+This should be your primary means of rescue environment. The prequisites are:
 
-If you don't follow those steps, you can edit a "normal" grub menu manually:
+* use ZOL's repo
+* follow **Step 6** to have a snapshot of your working setup
 
-* On grub boot menu, press ``e`` to edit
-* Add the snapshot name to kernel, initrd, and root part
-* Remove extra parameters (e.g. ``quiet``) if necessary. For example, using the snapshot we created earlier (``@zfsroot``), the edited entry would be like this:
+To boot from snapshot, you have several methods
 
-	```
+* If you follow **Step 7** and **8**, you can select one of the ``Boot vmlinuz... on ...@...`` boot entries.
+* If you follow **Step 7** only, you can select the boot entry with ``snapshot``. 
+* If you don't follow those steps, you can edit a "normal" grub entry manually:
+
+	* On grub boot menu, press ``e`` to edit
+	* Add the snapshot name to kernel, initrd, and root part
+	* Remove extra parameters (e.g. ``quiet``) if necessary. For example, using the snapshot we created earlier (``@zfsroot``), the edited entry would be like this:
+
+		```
 linux   /ROOT/ubuntu@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
 initrd  /ROOT/ubuntu@zfsroot/boot/initrd.img-3.13.0-32-generic
-	```
+		```
 
-* Press ``F10`` to boot. The zfs-initramfs script will automatically clone that snapshot and boot from it, replacing ``@`` from the snapshot name with ``_``
+	* Press ``F10`` to boot. 
 
-	```
+The zfs-initramfs script will automatically clone that snapshot and boot from it, replacing ``@`` from the snapshot name with ``_``
+
+```
 # df -h /
 Filesystem                  Size  Used Avail Use% Mounted on
 rpool/ROOT/ubuntu_zfsroot  7.5G  823M  6.7G  11% /
-	```
+```
 
 Note that if the cloned dataset (in this case ``rpool/ROOT/ubuntu_zfsroot``) already exists, the script will destroy and recreate it.
 
