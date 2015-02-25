@@ -482,7 +482,9 @@ Resulting boot menu:
 
 ### Boot from snapshot (ZOL's repo only)
 
-This should be your primary means of rescue environment. If you follow **Step 6** and **7**, you already have a rescue menu ``(snapshot)``. You could also edit a "normal" grub menu manually:
+This should be your primary means of rescue environment. If you follow **Step 6** and **7**, you already have a rescue menu (the one with ``snapshot``). If you follow **Step 8**, you can select one of the ``Boot vmlinuz ... on ...@...`` entries.
+
+If you don't follow those steps, you can edit a "normal" grub menu manually:
 
 * On grub boot menu, press ``e`` to edit
 * Add the snapshot name to kernel, initrd, and root part
