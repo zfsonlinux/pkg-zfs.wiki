@@ -31,7 +31,7 @@ All commands must be run as root.
 
 ## Step 1: Install Ubuntu and zfs
 
-1.1 Install Ubuntu on hard disk/USB disk, leaving free space for zfs root. 
+1.1 Install Ubuntu on hard disk/USB disk, leaving free space for zfs root
 
 Ubuntu installation process is not covered here, and should be pretty straight forward. Just remember to leave free partition for zfs. For a single vdev pool layout, my partition looks like this
 
@@ -57,7 +57,7 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 * If you use MBR, leave extra space before the first partition (parted should already do this automatically, creating first partition starting at sector 2048).
 * If you use GPT, create a small partition on the end for bios grub partition (see raidz2 example later in this howto)
 
-1.2 Install zfs:
+1.2 Install zfs
 
 **Recommended:** Due to the way zfs uses memory, I recommend you limit the ammount of memory it can use. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2GB:
 
