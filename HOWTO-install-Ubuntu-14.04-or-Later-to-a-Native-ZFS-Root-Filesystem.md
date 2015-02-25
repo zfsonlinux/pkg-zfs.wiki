@@ -472,7 +472,7 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
 
 ## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
 
-See [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93) and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
+See [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93), and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
 Resulting boot menu:
 
