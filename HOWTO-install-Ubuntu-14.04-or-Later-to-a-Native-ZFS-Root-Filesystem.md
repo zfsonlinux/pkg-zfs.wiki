@@ -59,6 +59,12 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 
 1.2 Install zfs:
 
+**Recommended** Due to the way zfs uses memory, I recommend you limit the ammount of memory it can use. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2GB:
+	```
+# cat /etc/modprobe.d/zfs-arc-max.conf 
+options zfs zfs_arc_max=1073741824
+	```
+
 **Warning:** Currently daily snapshot of zfs (post-0.63) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
 
 * If you choose to use ZOL's debian repo
