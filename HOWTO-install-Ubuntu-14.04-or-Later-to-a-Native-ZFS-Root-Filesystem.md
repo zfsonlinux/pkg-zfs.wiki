@@ -348,13 +348,22 @@ Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will 
 # for d in /dev/sd[b-f];do grub-install --boot-directory=/rpool/ROOT/ubuntu/boot $d;done
 ```
 
-3.7  Reboot
+3.7  Remove zpool.cache from ext4 root
+
+The presence of zpool.cache can speed up pool import, but it can also cause problems when the pool layout has changed. 
+
+```
+# rm /etc/zfs/zpool.cache
+# update-initramfs -u
+```
+
+3.8  Reboot
 
 ```
 # init 6
 ```
 
-3.8  (Optional) Choose which disk to boot
+3.9  (Optional) Choose which disk to boot
 
 If you previously use USB disk for ext4 installation, or following the raidz2 example, at this point you need to configure BIOS to boot from the zfs disk. On some systems you can choose which disk to boot during the boot process (e.g. pressing ``F12`` on virtualbox).
 
@@ -398,6 +407,14 @@ Found initrd image: /boot/initrd.img-3.13.0-32-generic
 Found Ubuntu 14.04.1 LTS (14.04) on /dev/sda2
 done
 ```
+
+At this point you should also remove zpool.cache from ubuntu root. The presence of zpool.cache can speed up pool import, but it can also cause problems when the pool layout has changed. 
+
+```
+# rm /etc/zfs/zpool.cache
+# update-initramfs -u
+```
+
 
 ## (Recommended) Step 6: create a snapshot for this working setup. 
 
@@ -547,3 +564,13 @@ grub> boot
 ```
 
 From the booted environment you can then check and fix grub on your disk (e.g. recheck steps **3.4** & **3.5**)
+
+
+### Grub doesn't display boot menu, or it shows error "unknown filesystem"
+
+Most likely grub can't read the zfs pool. One possible cause is that you previously offline some vdev (``zpool offline ...``). Possible fixes:
+
+* Remove/disconnect the offline disks
+* Boot from your ext4 installation, and either
+	* online the disks, or
+	* remove the offline disk, and add them again
