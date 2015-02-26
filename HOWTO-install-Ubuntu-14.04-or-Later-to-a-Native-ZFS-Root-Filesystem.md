@@ -506,7 +506,7 @@ This should be your primary means of rescue environment. The prequisites are:
 
 To boot from snapshot, you have several methods
 
-* If you follow **Step 7** and **8**, you can select one of the ``Boot linux... on ...@...`` boot entries.
+* If you follow **Step 7** and **8**, you can select one of the ``Boot linux ... on ...@...`` boot entries.
 * If you follow **Step 7** only, you can select the boot entry with ``snapshot``. 
 * If you don't follow those steps, you can edit a "normal" grub entry manually:
 
