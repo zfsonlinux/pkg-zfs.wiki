@@ -571,6 +571,6 @@ From the booted environment you can then check and fix grub on your disk (e.g. r
 Most likely grub can't read the zfs pool. One possible cause is that you previously offline some vdev (``zpool offline ...``). Possible fixes:
 
 * Remove/disconnect the offline disks
-* Boot from your ext4 installation, and either
+* Using **Live CD** method above, boot from your ext4 installation, and either
 	* online the disks, or
 	* remove the offline disk, and add them again
