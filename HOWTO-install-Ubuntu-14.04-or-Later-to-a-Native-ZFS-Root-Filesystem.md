@@ -309,7 +309,7 @@ This is to make sure that your root fs, initrd, and grub config file is already 
 * Load the grub config file on the zfs root.
     - Note that:
         * Pool name does not matter in this case, only vdev name and dataset name matters
-        * You can use "Tab" for file name completion if you don't remember the partition numbers or file names
+        * You can use ``Tab`` for file name completion if you don't remember the partition numbers or file names
     - Example for single vdev pool, mbr, zfs on ``/dev/sda3``
 
 		```
