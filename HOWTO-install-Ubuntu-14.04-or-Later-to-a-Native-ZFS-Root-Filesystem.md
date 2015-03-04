@@ -201,13 +201,18 @@ Number  Start   End     Size    File system  Name  Flags
  2      10.7GB  10.7GB  8372kB               grub  bios_grub
 ```
 
-For example, if your zfs disks are ``sdb-sdf``, this command should do the trick
+For a GPT example, if your zfs disks are ``sdb-sdf``, this command should do the trick
 
 ```
 # for d in /dev/sd[b-f];do parted -- $d mklabel gpt Y mkpart zfs zfs 1MiB -8MiB mkpart grub zfs -8MiB -0MiB toggle 2 bios_grub;done
 ```
 
+For an MBR example, if your zfs disks are ``sdb-sdf``, this command should do the trick
+
+for d in /dev/sd[b-e];do parted -- $d mklabel msdos mkpart primary ext3 1MiB 8MiB set 1 boot on mkpart primary ext3 8MiB -0MiB; done
+
 Next, create the raidz2 pool
+Take note, use /dev/sd[b-f]1 for GPT based on the above GPT example, or /dev/sd[b-f]2 for MBR based on the above MBR example
 
 ```
 # zpool create -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
