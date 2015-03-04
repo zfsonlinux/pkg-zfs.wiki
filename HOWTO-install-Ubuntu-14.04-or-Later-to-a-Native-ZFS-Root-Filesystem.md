@@ -209,7 +209,9 @@ For a GPT example, if your zfs disks are ``sdb-sdf``, this command should do the
 
 For an MBR example, if your zfs disks are ``sdb-sdf``, this command should do the trick
 
-for d in /dev/sd[b-e];do parted -- $d mklabel msdos mkpart primary ext3 1MiB 8MiB set 1 boot on mkpart primary ext3 8MiB -0MiB; done
+```
+for d in /dev/sd[b-f];do parted -- $d mklabel msdos mkpart primary ext3 1MiB 8MiB set 1 boot on mkpart primary ext3 8MiB -0MiB; done
+```
 
 Next, create the raidz2 pool
 Take note, use /dev/sd[b-f]1 for GPT based on the above GPT example, or /dev/sd[b-f]2 for MBR based on the above MBR example
