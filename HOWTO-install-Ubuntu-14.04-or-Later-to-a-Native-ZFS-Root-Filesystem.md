@@ -187,7 +187,11 @@ This is due to zfs incorrectly decide to use full disk instead of the partition.
 
 3.1.2  Example for pool with raidz2
 
-In this example, 5 disks (``/dev/sd[b-f]``) is the vdev. We need to create the partition table manually since grub-probe does not support whole-disk pools. This example uses GPT. On each disk, the first partition will be used by zfs, while the second small partition at the end of disk will be used by grub. Setup your disk so it looks like this
+3.1.2.1  Create the partition table
+
+In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``3.1.2.2``.
+
+We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs, while the second small partition at the end of disk will be used by grub. Setup your disk so it looks like this
 
 ```
 # parted /dev/sdb p
@@ -201,20 +205,23 @@ Number  Start   End     Size    File system  Name  Flags
  2      10.7GB  10.7GB  8372kB               grub  bios_grub
 ```
 
-For a GPT example, if your zfs disks are ``sdb-sdf``, this command should do the trick
+If you want to use GPT label, and your zfs disks are ``sdb-sdf``, this script should create the partition layout above for all the disks.
 
 ```
 # for d in /dev/sd[b-f];do parted -- $d mklabel gpt Y mkpart zfs zfs 1MiB -8MiB mkpart grub zfs -8MiB -0MiB toggle 2 bios_grub;done
 ```
 
-For an MBR example, if your zfs disks are ``sdb-sdf``, this command should do the trick
+If you want to use MBR label, use this script instead.
 
 ```
-for d in /dev/sd[b-f];do parted --script $d mklabel msdos mkpart primary ext3 1MiB 32MiB set 1 boot on mkpart primary ext3 32MiB 100%;done
+for d in /dev/sd[b-f];do parted --script $d mklabel msdos Y mkpart primary ext3 1MiB -8MiB mkpart primary ext3 -8MiB -0MiB;done
 ```
 
-Next, create the raidz2 pool
-Take note, use /dev/sd[b-f]1 for GPT based on the above GPT example, or /dev/sd[b-f]2 for MBR based on the above MBR example
+Again, you could always create the partitions manually for each disk if you want, not using the script above.
+
+3.1.2.2 Create the raidz2 pool
+
+From the example above, the vdevs are /dev/sd[b-f]1. Adjust as appropriate if you create your own partitions.
 
 ```
 # zpool create -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
