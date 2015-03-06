@@ -189,7 +189,7 @@ This is due to zfs incorrectly decide to use full disk instead of the partition.
 
 3.1.2.1  Create the partition table
 
-In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``3.1.2.2``.
+In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will not be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``3.1.2.2``.
 
 We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs, while the second small partition at the end of disk will be used by grub. Setup your disk so it looks like this
 
