@@ -221,7 +221,7 @@ Again, you could always create the partitions manually for each disk if you want
 
 3.1.2.2 Create the raidz2 pool
 
-From the example above, the vdevs are /dev/sd[b-f]1. Adjust as appropriate if you create your own partitions.
+From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions.
 
 ```
 # zpool create -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
