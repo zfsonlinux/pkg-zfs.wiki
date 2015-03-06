@@ -191,7 +191,7 @@ This is due to zfs incorrectly decide to use full disk instead of the partition.
 
 In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will not be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``3.1.2.2``.
 
-We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs, while the second small partition at the end of disk will be used by grub. Setup your disk so it looks like this
+We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as vdev. On GPT setup, it will also be used by grub. Setup your disk so it looks like this:
 
 ```
 # parted /dev/sdb p
@@ -205,13 +205,13 @@ Number  Start   End     Size    File system  Name  Flags
  2      10.7GB  10.7GB  8372kB               grub  bios_grub
 ```
 
-If you want to use GPT label, and your zfs disks are ``sdb-sdf``, this script should create the partition layout above for all the disks.
+If you want to use GPT label, and your zfs disks are ``sdb-sdf``, this script should create the partition layout above for all the disks. Grub will be installed on the second partition, with bios_grub flag.
 
 ```
 # for d in /dev/sd[b-f];do parted -- $d mklabel gpt Y mkpart zfs zfs 1MiB -8MiB mkpart grub zfs -8MiB -0MiB toggle 2 bios_grub;done
 ```
 
-If you want to use MBR label, use this script instead.
+If you want to use MBR label, use this script instead. Grub will then be installed on free space before the first partition.
 
 ```
 for d in /dev/sd[b-f];do parted --script $d mklabel msdos Y mkpart primary ext3 1MiB -8MiB mkpart primary ext3 -8MiB -0MiB;done
