@@ -354,6 +354,10 @@ Following the previous single vdev example, ``/dev/sda3`` is the vdev, and grub 
 # grub-install --boot-directory=/rpool/ROOT/ubuntu/boot /dev/sda
 ```
 
+grub-install in this example is done from **outside** of chroot. ``--boot-directory=/rpool/ROOT/ubuntu/boot`` is **mandatory**, as it is used by grub to determine ``$prefix`` during boot. Not specifying ``--boot-directory``, or specifying ``--boot-directory=/boot`` will use your current ext4 installation for grub prefix, which is not what you want.
+
+There are other methods to install grub, which includes doing it from **inside** of chroot. Those methods are not covered in this howto.
+
 3.6.2  Example for pool with raidz2
 
 Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will be installed on on all disks (/dev/sd[b-f]).
