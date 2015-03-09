@@ -351,7 +351,7 @@ grub> configfile (hd1,gpt1)/ROOT/ubuntu@/boot/grub/grub.cfg
 Following the previous single vdev example, ``/dev/sda3`` is the vdev, and grub will be installed on ``/dev/sda``.
 
 ```
-# grub-install --boot-directory=/rpool/ROOT/ubuntu/boot /dev/sda
+# grub-install --boot-directory=/boot /dev/sda
 ```
 
 3.6.2  Example for pool with raidz2
@@ -359,7 +359,7 @@ Following the previous single vdev example, ``/dev/sda3`` is the vdev, and grub 
 Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will be installed on on all disks (/dev/sd[b-f]).
 
 ```
-# for d in /dev/sd[b-f];do grub-install --boot-directory=/rpool/ROOT/ubuntu/boot $d;done
+# for d in /dev/sd[b-f];do grub-install --boot-directory=/boot $d;done
 ```
 
 3.7  Remove ``zpool.cache`` from ext4 root
