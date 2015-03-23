@@ -258,7 +258,7 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 # zfs create rpool/ROOT/ubuntu
 # mkdir /mnt/tmp
 # mount --bind / /mnt/tmp
-# rsync -avP /mnt/tmp/. /rpool/ROOT/ubuntu/.
+# rsync -avPX /mnt/tmp/. /rpool/ROOT/ubuntu/.
 # umount /mnt/tmp
 ```
 
