@@ -17,6 +17,9 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
 
 All commands must be run as root.
 
+**NOTE**: Using the ZoL repository (which was made for Debian GNU/Linux Wheezy and Jessie) on _any_ Ubuntu version might work, but it is in no way supported. It _can_ lead to issues that would be hard to discover and debug. So please only do that if you know exactly what you're doing!!
+/ Turbo Fredriksson - Debian GNU/Linux maintainer for ZoL.
+
 ### System Requirements
 * 64-bit Ubuntu 14.04 or 14.10 installed
 * 8GB free disk/partition available
