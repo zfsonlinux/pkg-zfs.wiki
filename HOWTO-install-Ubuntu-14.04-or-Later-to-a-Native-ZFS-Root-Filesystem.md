@@ -17,8 +17,20 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
 
 All commands must be run as root.
 
-**NOTE**: Using the ZoL repository (which was made for Debian GNU/Linux Wheezy and Jessie) on _any_ Ubuntu version might work, but it is in no way supported. It _can_ lead to issues that would be hard to discover and debug. So please only do that if you know exactly what you're doing!!
-/ Turbo Fredriksson - Debian GNU/Linux maintainer for ZoL.
+---
+
+**Note:** I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you:
+- follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo
+- do NOT upgrade to ``0.6.4``. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps.
+
+---
+
+---
+
+**NOTE from Turbo Fredriksson - Debian GNU/Linux maintainer for ZoL**: Using the ZoL repository (which was made for Debian GNU/Linux Wheezy and Jessie) on _any_ Ubuntu version might work, but it is in no way supported. It _can_ lead to issues that would be hard to discover and debug. So please only do that if you know exactly what you're doing!!
+
+---
+
 
 ### System Requirements
 * 64-bit Ubuntu 14.04 or 14.10 installed
