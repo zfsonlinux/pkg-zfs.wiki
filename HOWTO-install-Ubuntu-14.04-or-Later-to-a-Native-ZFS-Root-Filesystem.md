@@ -19,11 +19,16 @@ All commands must be run as root.
 
 ---
 
-**Note:** I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you:
-- follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo
-- do NOT upgrade to ``0.6.4``. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps.
+**Note #1:** 
+
+- Current daily snapshot of zfs (post-0.6.3) contain features NOT compatible with grub. Stick with 0.6.3 for now.
+- Do NOT upgrade to ``0.6.4``. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps.
+- If you HAVE updated to ``0.6.4`` or daily snapshots, do NOT run ``zpool upgrade rpool`` as it could prevent the system from booting.
+- This howto will be updated after ``0.6.4`` is released
 
 ---
+
+**Note #2:** I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo.
 
 ---
 
@@ -80,8 +85,6 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 # cat /etc/modprobe.d/zfs-arc-max.conf 
 options zfs zfs_arc_max=1073741824
 ```
-
-**Warning:** Currently daily snapshot of zfs (post-0.6.3) is not compatible with grub. Stick with 0.6.3 for initial root-on-zfs installation.
 
 * If you choose to use ZOL's debian repo
 
