@@ -1,3 +1,15 @@
+---
+
+**Warning** 
+
+zfs repositories has been upgraded to ``0.6.4`` which has known incompatibilites with zfs root setup.
+- If you're a new user, please do NOT create a new root on zfs installation until this howto until it is updated with necessary steps for ``0.6.4``.
+- If have existing zfs root installation, do NOT update to ``0.6.4``, and do NOT run ``zpool upgrade rpool`` as it could cause unbootable system
+- This howto will be updated in a few days, thank you for your patience
+
+---
+
+
 These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-to-a-Native-ZFS-Root-Filesystem) with the following difference:
 
 * Focus on Ubuntu 14.04 (LTS) and later
@@ -21,14 +33,13 @@ All commands must be run as root.
 
 **Note #1:** 
 
-- Current daily snapshot of zfs contain features NOT compatible with grub. Stick with ``0.6.3`` for now.
-- Do NOT upgrade to ``0.6.4`` or daily/git snapshot. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps
-- If you HAVE updated to ``0.6.4`` or daily/git snapshot, do NOT run ``zpool upgrade rpool`` as it could cause unbootable system
-- This howto will be updated after ``0.6.4`` is released
+Current daily snapshot of zfs contain features NOT compatible with grub. Stick with ``0.6.3`` for now.
 
 ---
 
-**Note #2:** I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo.
+**Note #2:** 
+
+I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo.
 
 ---
 
