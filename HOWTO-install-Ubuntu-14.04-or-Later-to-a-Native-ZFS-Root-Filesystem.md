@@ -21,9 +21,9 @@ All commands must be run as root.
 
 **Note #1:** 
 
-- Current daily snapshot of zfs (post-0.6.3) contain features NOT compatible with grub. Stick with 0.6.3 for now.
-- Do NOT upgrade to ``0.6.4``. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps.
-- If you HAVE updated to ``0.6.4`` or daily snapshots, do NOT run ``zpool upgrade rpool`` as it could prevent the system from booting.
+- Current daily snapshot of zfs contain features NOT compatible with grub. Stick with ``0.6.3`` for now.
+- Do NOT upgrade to ``0.6.4``. Some additional steps are needed. This howto will be updated after ``0.6.4`` is released to include the steps
+- If you HAVE updated to ``0.6.4`` or daily snapshots, do NOT run ``zpool upgrade rpool`` as it could cause unbootable system
 - This howto will be updated after ``0.6.4`` is released
 
 ---
