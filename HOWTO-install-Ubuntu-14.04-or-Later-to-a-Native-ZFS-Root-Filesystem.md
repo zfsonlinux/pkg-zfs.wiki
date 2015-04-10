@@ -1,11 +1,8 @@
 ---
 
-**Warning** 
-
-zfs repositories has been upgraded to ``0.6.4`` which has known incompatibilites with zfs root setup.
-- If you're a new user, please do NOT create a new root on zfs installation until this howto until it is updated with necessary steps for ``0.6.4``.
-- If have existing zfs root installation, do NOT update to ``0.6.4``, and do NOT run ``zpool upgrade rpool`` as it could cause unbootable system
-- This howto will be updated in a few days, thank you for your patience
+**Note** 
+- zfs repositories has been upgraded to ``0.6.4`` which has known incompatibilites with upstream grub. Do **NOT** run ``zpool upgrade rpool`` as it could cause unbootable system
+- if you previously use wheezy ZOL repo, see **Upgrading** section
 
 ---
 
@@ -19,34 +16,8 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
     - latest pool version
     - compression
     - stripe, mirror, and raidzX
-* Can use either ZOL's debian repo or Ubuntu ppa
-    - ZOL's repo:
-        * is more compatible with Ubuntu's bundled grub
-        * has additional feature (i.e. boot from snapshot)
-    - Ubuntu ppa:
-        * is better integrated with Ubuntu
-        * has additional package (mountall)
 
 All commands must be run as root.
-
----
-
-**Note #1:** 
-
-Current daily snapshot of zfs contain features NOT compatible with grub. Stick with ``0.6.3`` for now.
-
----
-
-**Note #2:** 
-
-I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot capability. It is especially helpful when combined with grub-lua (see step 8). However, in general you should NOT use Debian packages on Ubuntu and vice-versa (see note from ZoL maintainter below). If you choose to use Zol Debian repo, make sure that you follow this howto **EXACTLY**. This includes using ONLY ``wheezy`` repo, and **NOT** ``wheezy-daily`` repo.
-
----
-
-**NOTE from Turbo Fredriksson - Debian GNU/Linux maintainer for ZoL**: Using the ZoL repository (which was made for Debian GNU/Linux Wheezy and Jessie) on _any_ Ubuntu version might work, but it is in no way supported. It _can_ lead to issues that would be hard to discover and debug. So please only do that if you know exactly what you're doing!!
-
----
-
 
 ### System Requirements
 * 64-bit Ubuntu 14.04 or 14.10 installed
@@ -56,9 +27,9 @@ I use ZoL Debian repo on my Ubuntu system, as it provides boot from snapshot cap
 ### Tested Versions
 * Ubuntu 14.04 (LTS), 14.10
 * grub-pc 2.02~beta2-9ubuntu1 or 2.02~beta2-15
-* spl-dkms 0.6.3-7~wheezy or 0.6.3-1~trusty
-* zfs-dkms 0.6.3-1~wheezy or 0.6.3-2~trusty
-* zfs-initramfs 0.6.3-1~wheezy or 0.6.3-2~trusty
+* spl-dkms 0.6.4-2~utopic
+* zfs-dkms 0.6.4-3~utopic
+* zfs-initramfs 0.6.4-3~utopic
 
 ## Step 1: Install Ubuntu and zfs
 
@@ -97,33 +68,22 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 options zfs zfs_arc_max=1073741824
 ```
 
-* If you choose to use ZOL's debian repo
-
-	```
-# echo 'deb [arch=amd64] http://archive.zfsonlinux.org/debian wheezy main' > /etc/apt/sources.list.d/zol-wheezy.list
-# apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 8E234FB17DFFA34D
-# apt-get update
-# apt-get install build-essential spl-dkms zfs-dkms
-# apt-get install zfs-initramfs
-	```
-
-* If you choose to use Ubuntu ppa
-
-	```
+Install zfs from ppa
+```
 # apt-get install software-properties-common
 # add-apt-repository ppa:zfs-native/stable
 # apt-get update
 # apt-get install ubuntu-zfs
 # apt-get install zfs-initramfs
-	```
+```
 
 1.3 Load and check the presence of ZFS module
 
 ```
 # modprobe zfs
 # dmesg | egrep "SPL|ZFS"
-[  777.953621] SPL: Loaded module v0.6.3-295_ga9d5f15
-[  778.016728] ZFS: Loaded module v0.6.3-763_ge883253, ZFS pool version 5000, ZFS filesystem version 5
+[    5.155874] SPL: Loaded module v0.6.4-2~utopic
+[    5.182728] ZFS: Loaded module v0.6.4-3~utopic, ZFS pool version 5000, ZFS filesystem version 5
 ```
 
 ## Step 2: Add udev rule
@@ -162,8 +122,10 @@ Run ``udevadm trigger`` afterwards to make sure that the new udev rule is run.
 
 3.1.1  Example for pool with single vdev
 
+Create zpool with only grub-supported features enabled
+
 ```
-# zpool create -o ashift=12 -O compression=lz4 rpool /dev/sda3
+# zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 rpool /dev/sda3
 # zpool export rpool
 # zpool import -d /dev/disk/by-id rpool
 # zpool status -v rpool
@@ -250,10 +212,10 @@ Again, you could always create the partitions manually for each disk if you want
 
 3.1.2.2 Create the raidz2 pool
 
-From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions.
+From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions. The zpool must be created with only grub-supported features enabled
 
 ```
-# zpool create -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
+# zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
 # zpool export rpool
 # zpool import -d /dev/disk/by-id rpool
 # zpool status -v rpool
@@ -467,6 +429,8 @@ At this point you should also remove ``zpool.cache`` from ubuntu root. The prese
 
 The snapshot can be used as rescue environment
 
+**Note**: boot from snapshot feature is currently unavailable ini Ubuntu ppa. I'm working to port this capability from ZOL's debian zfs-initramfs
+
 ```
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
 ```
@@ -621,3 +585,28 @@ Most likely grub can't read the zfs pool. One possible cause is that you previou
 * Using **Live CD** method above, boot from your ext4 installation, and either
 	* online the disks, or
 	* remove the offline disk, and add them again
+
+## Upgrading
+
+If you previously run ``0.6.3`` from ZOL debian repo, use these steps to upgrade to ``0.6.4`` from ubuntu ppa
+
+Disable old ZOL repository, and enable ppa
+```
+# rm /etc/apt/sources.list.d/zol-wheezy.list
+# add-apt-repository ppa:zfs-native/stable
+# apt-get update
+```
+
+Install new versions
+```
+# apt-get install ubuntu-zfs zfs-dkms zfsutils spl spl-dkms libnvpair1 libuutil1 libzfs2 libzpool2
+# apt-get install zfs-initramfs 
+```
+
+Check that all modules are compiled successfully
+```
+# dkms status
+spl, 0.6.4, 3.16.0-33-generic, x86_64: installed
+zfs, 0.6.4, 3.16.0-33-generic, x86_64: installed
+```
+
