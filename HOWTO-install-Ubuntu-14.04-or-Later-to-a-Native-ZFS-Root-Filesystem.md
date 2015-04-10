@@ -288,17 +288,9 @@ You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu durin
 
 Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``
 
-* If you use ZOL's repo
-
-	```
-GRUB_CMDLINE_LINUX="boot=zfs"
-	```
-
-* If you use Ubuntu ppa, you need to also add ``rpool`` (mandatory when the root pool name is not ``rpool``, optional otherwise) and ``bootfs`` (mandatory when you don't use bootfs pool property, optional otherwise)
-
-	```
+```
 GRUB_CMDLINE_LINUX="boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu"
-	```
+```
 
 3.4  Generate new grub config, and verify it has the correct root entry
 
@@ -610,6 +602,11 @@ Disable old ZOL repository, and enable ppa
 # rm /etc/apt/sources.list.d/zol-wheezy.list
 # add-apt-repository ppa:zfs-native/stable
 # apt-get update
+```
+
+Adjust ``/etc/default/grub``, adding ``rpool`` and ``bootfs`` parameter
+```
+GRUB_CMDLINE_LINUX="boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu"
 ```
 
 Install new versions
