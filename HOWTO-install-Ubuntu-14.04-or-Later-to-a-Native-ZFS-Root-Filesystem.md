@@ -35,11 +35,11 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
 - [Step 1: Install Ubuntu and zfs](#step-1-install-ubuntu-and-zfs)
 - [Step 2: Add udev rule](#step-2-add-udev-rule)
 - [Step 3: Create the root pool](#step-3-create-the-root-pool)
-- [Step 4: verify you're on zfs root](#step-4-verify-youre-on-zfs-root)
-- [Step 5: create grub entry for the old ext4 root](#step-5-create-grub-entry-for-the-old-ext4-root)
-- [(Recommended) Step 6: create snapshot](#recommended-step-6-create-snapshot)
-- [(Recommended) Step 7: create chooser menu for multiple zfs root](#recommended-step-7-create-chooser-menu-for-multiple-zfs-root)
-- [(Optional) Step 8: update grub to allow auto-generated zfs boot menu](#optional-step-8-update-grub-to-allow-auto-generated-zfs-boot-menu)
+- [Step 4: Verify you're on zfs root](#step-4-verify-youre-on-zfs-root)
+- [Step 5: Create grub entry for the old ext4 root](#step-5-create-grub-entry-for-the-old-ext4-root)
+- [(Recommended) Step 6: Create snapshot](#recommended-step-6-create-snapshot)
+- [(Recommended) Step 7: Create chooser menu for multiple zfs root](#recommended-step-7-create-chooser-menu-for-multiple-zfs-root)
+- [(Optional) Step 8: Update grub to allow auto-generated zfs boot menu](#optional-step-8-update-grub-to-allow-auto-generated-zfs-boot-menu)
 - [Troubleshooting](#troubleshooting)
 - [Upgrading](#upgrading)
 
@@ -127,7 +127,7 @@ KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", SYMLINK+="$env{ID_BUS}-$env{ID_SERIA
 
 ```
  
-## Step 3: Create the zfs root
+## Step 3: Create the root pool
 
 3.1 Create the root pool, enabling lz4 compression and ashift=12 if needed
 
@@ -391,7 +391,7 @@ The presence of ``zpool.cache`` can speed up pool import, but it can also cause 
 
 If you previously use USB disk for ext4 installation, or following the raidz2 example, at this point you need to configure BIOS to boot from the zfs disk. On some systems you can choose which disk to boot during the boot process (e.g. pressing ``F12`` on virtualbox).
 
-## Step 4: verify you're on zfs root
+## Step 4: Verify you're on zfs root
 
 Make sure the loaded kernel is from zfs, and root parameter also points to zfs
 
@@ -419,7 +419,7 @@ rpool/ROOT/ubuntu  used           824M      -
 rpool/ROOT/ubuntu  logicalused    1.17G     -
 ```
 
-## Step 5: create grub entry for the old ext4 root
+## Step 5: Create grub entry for the old ext4 root
 
 Previous update-grub inside chroot does not create grub entry for the ext4 environment, so run update-grub again after you boot to zfs root
 
@@ -440,7 +440,7 @@ At this point you should also remove ``zpool.cache`` from ubuntu root. The prese
 ```
 
 
-## (Recommended) Step 6: create snapshot
+## (Recommended) Step 6: Create snapshot
 
 The snapshot can be used as rescue environment
 
@@ -450,7 +450,7 @@ The snapshot can be used as rescue environment
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
 ```
 
-## (Recommended) Step 7: create chooser menu for multiple zfs root
+## (Recommended) Step 7: Create chooser menu for multiple zfs root
 
 This step is useful if you have multiple distro versions on the same server, or if you want to easily access recovery snapshot (more info on **Troubleshooting** section). For example, consider this setup
 
@@ -513,7 +513,7 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
  ┃ Advanced options for Ubuntu                                ┃
 	```
 
-## (Optional) Step 8: update grub to allow auto-generated zfs boot menu
+## (Optional) Step 8: Update grub to allow auto-generated zfs boot menu
 
 See [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93), and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
