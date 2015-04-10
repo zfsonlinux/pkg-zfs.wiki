@@ -2,7 +2,7 @@
 
 **Note** 
 - zfs repositories has been upgraded to ``0.6.4`` which has known incompatibilites with upstream grub. Do **NOT** run ``zpool upgrade rpool`` as it could cause unbootable system
-- if you previously use wheezy ZOL repo, see **Upgrading** section
+- if you previously use wheezy ZOL repo, see **[Upgrading](#upgrading)**
 
 ---
 
@@ -609,4 +609,3 @@ Check that all modules are compiled successfully
 spl, 0.6.4, 3.16.0-33-generic, x86_64: installed
 zfs, 0.6.4, 3.16.0-33-generic, x86_64: installed
 ```
-
