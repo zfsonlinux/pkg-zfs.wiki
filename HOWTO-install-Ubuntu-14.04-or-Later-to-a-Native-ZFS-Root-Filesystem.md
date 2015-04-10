@@ -17,7 +17,6 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-t
     - compression
     - stripe, mirror, and raidzX
 
-All commands must be run as root.
 
 ### System Requirements
 * 64-bit Ubuntu 14.04 or 14.10 installed
@@ -31,7 +30,23 @@ All commands must be run as root.
 * zfs-dkms 0.6.4-3~utopic
 * zfs-initramfs 0.6.4-3~utopic
 
+## Contents
+
+- [Step 1: Install Ubuntu and zfs](#step-1-install-ubuntu-and-zfs)
+- [Step 2: Add udev rule](#step-2-add-udev-rule)
+- [Step 3: Create the root pool](#step-3-create-the-root-pool)
+- [Step 4: verify you're on zfs root](#step-4-verify-youre-on-zfs-root)
+- [Step 5: create grub entry for the old ext4 root](#step-5-create-grub-entry-for-the-old-ext4-root)
+- [(Recommended) Step 6: create snapshot](#recommended-step-6-create-snapshot)
+- [(Recommended) Step 7: create chooser menu for multiple zfs root](#recommended-step-7-create-chooser-menu-for-multiple-zfs-root)
+- [(Optional) Step 8: update grub to allow auto-generated zfs boot menu](#optional-step-8-update-grub-to-allow-auto-generated-zfs-boot-menu)
+- [Troubleshooting](#troubleshooting)
+- [Upgrading](#upgrading)
+
+
 ## Step 1: Install Ubuntu and zfs
+
+All commands must be run as root.
 
 1.1 Install Ubuntu on hard disk/USB disk, leaving free space for zfs root
 
@@ -425,7 +440,7 @@ At this point you should also remove ``zpool.cache`` from ubuntu root. The prese
 ```
 
 
-## (Recommended) Step 6: create a snapshot for this working setup. 
+## (Recommended) Step 6: create snapshot
 
 The snapshot can be used as rescue environment
 
@@ -435,7 +450,7 @@ The snapshot can be used as rescue environment
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
 ```
 
-## (Recommended) Step 7: create a chooser menu for multiple zfs root
+## (Recommended) Step 7: create chooser menu for multiple zfs root
 
 This step is useful if you have multiple distro versions on the same server, or if you want to easily access recovery snapshot (more info on **Troubleshooting** section). For example, consider this setup
 
