@@ -6,9 +6,11 @@ The initrd will, if the variable <code>USE_DISK_BY_ID</code> is set in the file 
 2. /dev/disk/by-\*
 3. /dev
 
-* If all of these imports fail (or if <code>USE_DISK_BY_ID</code> is unset), it will then try to import using the cache file.
+## Import using cache file
+If all of these imports fail (or if <code>USE_DISK_BY_ID</code> is unset), it will then try to import using the cache file.
 
-* If that ALSO fails, it will try one more time, without any <code>-d</code> or <code>-c</code> options.
+## Last ditch attempt at importing
+If that ALSO fails, it will try one more time, without any <code>-d</code> or <code>-c</code> options.
 
 # Booting
 ## Booting from snapshot:
