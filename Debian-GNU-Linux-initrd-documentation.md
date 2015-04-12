@@ -1,3 +1,18 @@
+# Supported boot parameters
+* rollback=\<on|yes|1\> Do a rollback of specified snapshot.
+* zfs_debug=\<on|yes|1\> Debug the initrd script
+* zfs_force=\<on|yes|1\> Force importing the pool. Should not be necessary.
+* rpool=\<pool\> Use this pool for root pool.
+* bootfs=\<pool\>/\<dataset\> Use this dataset for root filesystem.
+* root=\<pool\>/\<dataset\> Use this dataset for root filesystem.
+* root=ZFS=\<pool\>/\<dataset\> Use this dataset for root filesystem.
+* root=zfs:\<pool\>/\<dataset\> Use this dataset for root filesystem.
+* root=zfs:AUTO Try to detect both pool and rootfs
+
+In all these cases, \<dataset\> could also be \<dataset\>@\<snapshot\>.
+
+The reason there are so many supported boot options to get the root filesystem, is that there are a lot of different ways too boot ZFS out there, and I wanted to make sure I supported them all.
+
 # Pool imports
 ## Import using /dev/disk/by-*
 The initrd will, if the variable <code>USE_DISK_BY_ID</code> is set in the file <code>/etc/default/zfs</code>, to import using the /dev/disk/by-* links. It will try to import in this order:
@@ -59,18 +74,3 @@ rpool/ROOT/var
 This, however, require the setting of the <code>ZFS_INITRD_ADDITIONAL_DATASETS</code> variable in the <code>/etc/default/zfs</code> file. They are mounted in the order of appearance in this variable, so take care not to enter a child before it's mother.
 
 This layout does however not allow for automatic snapshot cloning and mounting.
-
-## Supported boot parameters
-* rollback=\<on|yes|1\> Do a rollback of specified snapshot.
-* zfs_debug=\<on|yes|1\> Debug the initrd script
-* zfs_force=\<on|yes|1\> Force importing the pool. Should not be necessary.
-* rpool=\<pool\> Use this pool for root pool.
-* bootfs=\<pool\>/\<dataset\> Use this dataset for root filesystem.
-* root=\<pool\>/\<dataset\> Use this dataset for root filesystem.
-* root=ZFS=\<pool\>/\<dataset\> Use this dataset for root filesystem.
-* root=zfs:\<pool\>/\<dataset\> Use this dataset for root filesystem.
-* root=zfs:AUTO Try to detect both pool and rootfs
-
-In all these cases, \<dataset\> could also be \<dataset\>@\<snapshot\>.
-
-The reason there are so many supported boot options to get the root filesystem, is that there are a lot of different ways too boot ZFS out there, and I wanted to make sure I supported them all.
