@@ -300,11 +300,11 @@ GRUB_CMDLINE_LINUX="boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu"
 # update-grub
 # grep ROOT /boot/grub/grub.cfg
 	font="/ROOT/ubuntu@/usr/share/grub/unicode.pf2"
-		linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs splash quiet $vt_handoff
+		linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu splash quiet $vt_handoff
 		initrd  /ROOT/ubuntu@/boot/initrd.img-3.13.0-32-generic
-				linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs splash quiet $vt_handoff
+				linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu splash quiet $vt_handoff
 				initrd  /ROOT/ubuntu@/boot/initrd.img-3.13.0-32-generic
-				linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro recovery nomodeset boot=zfs
+				linux   /ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro recovery nomodeset boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu
 				initrd  /ROOT/ubuntu@/boot/initrd.img-3.13.0-32-generic
 # exit
 # for d in proc sys dev;do umount /rpool/ROOT/ubuntu/$d;done
@@ -389,7 +389,7 @@ Make sure the loaded kernel is from zfs, and root parameter also points to zfs
 
 ```
 # cat /proc/cmdline 
-BOOT_IMAGE=/ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs splash quiet vt.handoff=7
+BOOT_IMAGE=/ROOT/ubuntu@/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu ro boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu splash quiet vt.handoff=7
 ```
 
 Make sure current root is on zfs
@@ -471,7 +471,7 @@ menuentry 'Ubuntu Trusty boot menu' {
 }
 
 menuentry 'Ubuntu Trusty (snapshot)' {
-	linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
+	linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu
 	initrd  /ROOT/ubuntu/@zfsroot/boot/initrd.img-3.13.0-32-generic
 }
 
@@ -533,7 +533,7 @@ To boot from snapshot, you have several methods
 	* Remove extra parameters (e.g. ``quiet``) if necessary. For example, using the snapshot we created earlier (``@zfsroot``), the edited entry would be like this:
 
 		```
-linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs
+linux   /ROOT/ubuntu/@zfsroot/boot/vmlinuz-3.13.0-32-generic root=ZFS=rpool/ROOT/ubuntu@zfsroot ro boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu
 initrd  /ROOT/ubuntu/@zfsroot/boot/initrd.img-3.13.0-32-generic
 		```
 
