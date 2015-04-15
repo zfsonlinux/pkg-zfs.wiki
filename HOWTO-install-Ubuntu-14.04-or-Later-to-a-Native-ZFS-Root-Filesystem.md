@@ -495,7 +495,7 @@ Resulting boot menu:
 
 ## Troubleshooting
 
-### Boot from snapshot (ZOL's repo only)
+### Boot from snapshot (currently only applicable for users of 0.6.3 with ZOL's repo)
 
 This should be your primary means of rescue environment. The prequisites are:
 
