@@ -489,6 +489,8 @@ menuentry 'Ubuntu Utopic (dev) boot menu' {
 
 See [grub.cfg](https://gist.github.com/fajarnugraha/12be8a2a7aa37184cf80), [zfsroot.lua](https://gist.github.com/fajarnugraha/5d46109250ed3bf16c93), and [Grub Lua ppa](https://launchpad.net/~grub-lua/+archive/ubuntu/grub)
 
+By default, during package installation from ppa grub will automatically install to your boot drive, using your current ``/boot/grub`` directory. You'll need -to re-run ``grub-install --boot-directory=/rpool /dev/sda`` to get it to use ``/rpool/grub`` directory again.
+
 Resulting boot menu:
 
 ![Grub with auto generated zfs boot menu](https://drive.google.com/uc?id=0BzJrniucvUn3UHdxOEI4SGJldWM)
