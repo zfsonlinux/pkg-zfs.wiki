@@ -97,8 +97,8 @@ Install zfs from ppa
 ```
 # modprobe zfs
 # dmesg | egrep "SPL|ZFS"
-[    5.155874] SPL: Loaded module v0.6.4-2~utopic
-[    5.182728] ZFS: Loaded module v0.6.4-3~utopic, ZFS pool version 5000, ZFS filesystem version 5
+[ 1570.790748] SPL: Loaded module v0.6.4-2~trusty
+[ 1570.804042] ZFS: Loaded module v0.6.4-3~trusty, ZFS pool version 5000, ZFS filesystem version 5
 ```
 
 ## Step 2: Add udev rule
@@ -146,49 +146,23 @@ Create zpool with only grub-supported features enabled
 # zpool status -v rpool
   pool: rpool
  state: ONLINE
+status: Some supported features are not enabled on the pool. The pool can
+        still be used, but some features are unavailable.
+action: Enable all features using 'zpool upgrade'. Once this is done,
+        the pool may no longer be accessible by software that does not support
+        the features. See zpool-features(5) for details.
   scan: none requested
 config:
 
         NAME                                           STATE     READ WRITE CKSUM
         rpool                                          ONLINE       0     0     0
-          ata-VBOX_HARDDISK_VB09294796-b627e028-part3  ONLINE       0     0     0
+          ata-VBOX_HARDDISK_VB82d42f66-76355b71-part3  ONLINE       0     0     0
 
 errors: No known data errors
 
 # udevadm trigger
 # ls -la /dev/*part* | grep sda
-lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VB09294796-b627e028-part3 -> sda3
-```
-
-
-You might get an error like this
-
-```
-# zpool import -d /dev/disk/by-id rpool
-cannot import 'rpool': one or more devices are already in use
-```
-
-... and when you ommit the pool name
-
-```
-# zpool import -d /dev/disk/by-id
-   pool: rpool
-     id: 11788274927089526975
-  state: UNAVAIL
- status: One or more devices contains corrupted data.
- action: The pool cannot be imported due to damaged devices or data.
-   see: http://zfsonlinux.org/msg/ZFS-8000-5E
- config:
-
-        rpool                                    UNAVAIL  insufficient replicas
-          ata-VBOX_HARDDISK_VB09294796-b627e028  UNAVAIL
-```
-
-This is due to zfs incorrectly decide to use full disk instead of the partition. The workaround is to delete the link for the full disk, and try again
-
-```
-# rm /dev/disk/by-id/ata-VBOX_HARDDISK_VB09294796-b627e028
-# zpool import -d /dev/disk/by-id rpool
+lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VB82d42f66-76355b71-part3 -> sda3
 ```
 
 3.1.2  Example for pool with raidz2
@@ -236,6 +210,11 @@ From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate i
 # zpool status -v rpool
   pool: rpool
  state: ONLINE
+status: Some supported features are not enabled on the pool. The pool can
+        still be used, but some features are unavailable.
+action: Enable all features using 'zpool upgrade'. Once this is done,
+        the pool may no longer be accessible by software that does not support
+        the features. See zpool-features(5) for details.
   scan: none requested
 config:
 
@@ -278,7 +257,7 @@ If you still have swap on the same partition, you can leave swap entry enabled. 
 /dev/sda1 none            swap    sw              0       0
 ```
 
-3.3  Edit new grub config on ``/rpool/ROOT/ubuntu/etc/default/grub ``
+3.3  Edit new grub config on ``/rpool/ROOT/ubuntu/etc/default/grub``
 
 You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu during boot. This is needed to be able to select other boot entries.
 
@@ -439,6 +418,7 @@ The snapshot can be used as rescue environment
 **Note**: boot from snapshot feature is currently unavailable ini Ubuntu ppa. I'm working to port this capability from ZOL's debian zfs-initramfs
 
 ```
+# apt-get clean
 # zfs snapshot rpool/ROOT/ubuntu@zfsroot
 ```
 
