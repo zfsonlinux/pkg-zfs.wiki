@@ -87,3 +87,5 @@ This, however, require the setting of the <code>ZFS_INITRD_ADDITIONAL_DATASETS</
 This layout does however not allow for automatic snapshot cloning and mounting.
 
 Also, here the <code>mountpoint</code> property is **required** to know where to mount the dataset.
+
+It does not matter (in both variants, _decedent_ or _equal_ filesystems if they're 'native' ZFS filesystems or legacy. The code will figure this out automatically. There is also no need for an entry in <code>/etc/fstab</code> for these filesystems.
