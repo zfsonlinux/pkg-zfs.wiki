@@ -185,6 +185,7 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# locale-gen en_US.UTF-8
 
 	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_5_all.deb
+	# apt-get install lsb-release
 	# dpkg -i zfsonlinux_5_all.deb
 	# apt-get update
 	# apt-get install linux-image-amd64 debian-zfs
