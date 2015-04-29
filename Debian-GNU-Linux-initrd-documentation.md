@@ -2,6 +2,7 @@
 * rollback=\<on|yes|1\> Do a rollback of specified snapshot.
 * zfs_debug=\<on|yes|1\> Debug the initrd script
 * zfs_force=\<on|yes|1\> Force importing the pool. Should not be necessary.
+* zfs=\<off|no|0\> Don't try to import ANY pool, mount ANY filesystem or even load the module.
 * rpool=\<pool\> Use this pool for root pool.
 * bootfs=\<pool\>/\<dataset\> Use this dataset for root filesystem.
 * root=\<pool\>/\<dataset\> Use this dataset for root filesystem.
