@@ -21,8 +21,8 @@ Computers that have less than 2GB of memory run ZFS slowly.  4GB of memory is re
 1.2 Input these commands at the terminal prompt:
 
 	$ sudo -i
-	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_5_all.deb
-	# dpkg -i zfsonlinux_5_all.deb
+	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_6_all.deb
+	# dpkg -i zfsonlinux_6_all.deb
 	# apt-get update
 	# apt-get install linux-image-amd64 debian-zfs
 
@@ -82,7 +82,8 @@ The partition table should look like this:
 
 3.3  Create the root pool on the second device:
 
-	# zpool create -o ashift=12 rpool /dev/disk/by-id/scsi-SATA_disk2
+	# zpool create -o ashift=12 -o altroot=/mnt -m none rpool /dev/disk/by-id/scsi-SATA_disk2
+	# zfs set atime=off rpool
 
 Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* device nodes directly can cause sporadic import failures, especially on systems that have more than one storage pool.
 
@@ -98,31 +99,23 @@ Always use the long /dev/disk/by-id/* aliases with ZFS.  Using the /dev/sd* devi
 
 3.4  Create a "ROOT" filesystem in the root pool:
 
-	# zfs create rpool/ROOT
+	# zfs create -o mountpoint=none rpool/ROOT
 
 3.5  Create a descendant filesystem for the Debian GNU/Linux system:
 
-	# zfs create rpool/ROOT/debian-1
+	# zfs create -o mountpoint=/ rpool/ROOT/debian-1
 
 On Solaris systems, the root filesystem is cloned and the suffix is incremented for major system changes through `pkg image-update` or `beadm`.  Similar functionality for APT is possible but currently unimplemented.
 
 **NOTE:** if you prefer, you can name the root filesystem you like. Just use the appropriate grub boot option `bootfs`. For example: `zfs create zfspool/hostname`. This would need the following grub boot commandline: `rpool=zfspool bootfs=zfspool/hostname` (replace `hostname` with the actual hostname of the machine).
 
-3.6  Dismount all ZFS filesystems.
-
-	# zfs umount -a
-
-3.7  Set the `mountpoint` property on the root filesystem:
-
-	# zfs set mountpoint=/ rpool/ROOT/debian-1
-
-3.8  Set the `bootfs` property on the root pool.
+3.6   Set the `bootfs` property on the root pool.
 
 	# zpool set bootfs=rpool/ROOT/debian-1 rpool
 
 The boot loader uses these two properties to find and start the operating system.  These property names are *not* arbitrary, although their values are (as long as they corresponds with the reality).
 
-3.9  Export the pool:
+3.7  Export the pool:
 
 	# zpool export rpool
 
@@ -136,13 +129,30 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 4.1  Import the pool:
 
 	# zpool import -d /dev/disk/by-id -R /mnt rpool
+	# ## alternative
+	# zpool import -o altroot=/mnt rpool
 
-4.2  Mount the small boot filesystem for GRUB that was created in step 3.1: 
+4.2  Place cache pool configuration:
+
+	# mkdir -p /mnt/etc/zfs/
+	# zpool set cachefile=/mnt/etc/zfs/zpool.cache rpool
+
+4.3  Mount the small boot filesystem for GRUB that was created in step 3.1: 
 
 	# mkdir -p /mnt/boot/grub
 	# mount /dev/disk/by-id/scsi-SATA_disk1-part1 /mnt/boot/grub
 
-4.4  Install the minimal system:
+4.4  Creating File Systems (not necessary):
+
+	# zfs create zroot/home
+	# zfs create -o mountpoint=/usr -o canmount=off zroot/usr
+	# zfs create -o mountpoint=/var zroot/var
+	# zfs create -o compression=lz4 -o atime=on zroot/var/mail
+	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/log
+	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/tmp
+	# zfs create -o mountpoint=/tmp -o compression=lz4 -o setuid=off -o exec=off rpool/tmp
+
+4.5  Install the minimal system (read more https://www.debian.org/releases/jessie/amd64/apds03.html.en):
 
 	# apt-get install debootstrap
 	# debootstrap wheezy /mnt
@@ -184,9 +194,9 @@ Customize this file if the new system is not a DHCP client on the LAN.
 	# apt-get install locales
 	# locale-gen en_US.UTF-8
 
-	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_5_all.deb
+	# wget http://archive.zfsonlinux.org/debian/pool/main/z/zfsonlinux/zfsonlinux_6_all.deb
 	# apt-get install lsb-release
-	# dpkg -i zfsonlinux_5_all.deb
+	# dpkg -i zfsonlinux_6_all.deb
 	# apt-get update
 	# apt-get install linux-image-amd64 debian-zfs
 
