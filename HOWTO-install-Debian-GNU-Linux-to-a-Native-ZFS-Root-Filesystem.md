@@ -115,7 +115,17 @@ On Solaris systems, the root filesystem is cloned and the suffix is incremented 
 
 The boot loader uses these two properties to find and start the operating system.  These property names are *not* arbitrary, although their values are (as long as they corresponds with the reality).
 
-3.7  Export the pool:
+3.7  Creating File Systems (not necessary):
+
+	# zfs create -o mountpoint=/home zroot/home
+	# zfs create -o mountpoint=/usr -o canmount=off zroot/usr
+	# zfs create -o mountpoint=/var zroot/var
+	# zfs create -o compression=lz4 -o atime=on zroot/var/mail
+	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/log
+	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/tmp
+	# zfs create -o mountpoint=/tmp -o compression=lz4 -o setuid=off -o exec=off rpool/tmp
+
+3.8  Export the pool:
 
 	# zpool export rpool
 
@@ -141,16 +151,6 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 	# mkdir -p /mnt/boot/grub
 	# mount /dev/disk/by-id/scsi-SATA_disk1-part1 /mnt/boot/grub
-
-4.4  Creating File Systems (not necessary):
-
-	# zfs create -o mountpoint=/home zroot/home
-	# zfs create -o mountpoint=/usr -o canmount=off zroot/usr
-	# zfs create -o mountpoint=/var zroot/var
-	# zfs create -o compression=lz4 -o atime=on zroot/var/mail
-	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/log
-	# zfs create -o compression=lz4 -o setuid=off -o exec=off zroot/var/tmp
-	# zfs create -o mountpoint=/tmp -o compression=lz4 -o setuid=off -o exec=off rpool/tmp
 
 4.5  Install the minimal system (read more https://www.debian.org/releases/jessie/amd64/apds03.html.en):
 
