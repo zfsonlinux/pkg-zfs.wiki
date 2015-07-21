@@ -144,7 +144,7 @@ Don't skip this step.  The system is put into an inconsistent state if this comm
 
 4.4  Creating File Systems (not necessary):
 
-	# zfs create zroot/home
+	# zfs create -o mountpoint=/home zroot/home
 	# zfs create -o mountpoint=/usr -o canmount=off zroot/usr
 	# zfs create -o mountpoint=/var zroot/var
 	# zfs create -o compression=lz4 -o atime=on zroot/var/mail
