@@ -115,7 +115,7 @@ KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", ENV{ID_FS_TYPE}=="zfs_member", SYMLI
 ```
 
 If you follow this howto, then the above is the only udev rule you'll need. However, if you modify your setup to use L2ARC or whole disk setup (not currently recommended, and not covered in this howto), you can use one of these udev rules instead:
-- If you use L2ARC or whole-disk pool (not covered in this howto), udev will need to add links for all disk and partitions, not just zfs_member, so use this udev rule instead.
+- If you use L2ARC, it won't be identified as zfs_member. Use this udev rule instead to add links for all disk and partitions.
 ```
 # Create by-id links in /dev as well for zfs vdev. Needed by grub
 # Force ata_id for USB disks
