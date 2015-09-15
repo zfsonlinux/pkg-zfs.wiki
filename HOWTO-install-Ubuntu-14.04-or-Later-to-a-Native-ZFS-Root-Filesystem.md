@@ -114,18 +114,30 @@ KERNEL=="sd*[!0-9]", ENV{ID_VENDOR}=="ATA", IMPORT{program}="ata_id --export $de
 KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", ENV{ID_FS_TYPE}=="zfs_member", SYMLINK+="$env{ID_BUS}-$env{ID_SERIAL}-part%n"
 ```
 
-If you use L2ARC or whole-disk pool (not covered in this howto), udev will need to add links for all disk and partitions, not just zfs_member, so use this udev rule instead.
+If you follow this howto, then the above is the only udev rule you'll need. However, if you modify your setup to use L2ARC or whole disk setup (not currently recommended, and not covered in this howto), you can use one of these udev rules instead:
+- If you use L2ARC or whole-disk pool (not covered in this howto), udev will need to add links for all disk and partitions, not just zfs_member, so use this udev rule instead.
 ```
 # Create by-id links in /dev as well for zfs vdev. Needed by grub
 # Force ata_id for USB disks
 KERNEL=="sd*[!0-9]", SUBSYSTEMS=="usb", IMPORT{program}="ata_id --export $devnode"
 # Force ata_id when ID_VENDOR=ATA
 KERNEL=="sd*[!0-9]", ENV{ID_VENDOR}=="ATA", IMPORT{program}="ata_id --export $devnode"
-# Create links for all disk and partitions. Needed for L2ARC or whole-disk setup
+# Create links for all disk and partitions. Needed for L2ARC (not covered in this howto)
 KERNEL=="sd*[!0-9]", IMPORT{parent}=="ID_*", SYMLINK+="$env{ID_BUS}-$env{ID_SERIAL}"
 KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", SYMLINK+="$env{ID_BUS}-$env{ID_SERIAL}-part%n"
-
 ```
+
+- If you use whole-disk pool (not covered in this howto), zfs will list the disk, but grub will need the partition. So we need to compensate by creating a "fake" disk link pointing to the partition instead.
+```
+# Create by-id links in /dev as well for zfs vdev. Needed by grub
+# Force ata_id for USB disks
+KERNEL=="sd*[!0-9]", SUBSYSTEMS=="usb", IMPORT{program}="ata_id --export $devnode"
+# Force ata_id when ID_VENDOR=ATA
+KERNEL=="sd*[!0-9]", ENV{ID_VENDOR}=="ATA", IMPORT{program}="ata_id --export $devnode"
+# Create links for zfs member partition to the disk. Needed for whole-disk setup
+KERNEL=="sd*[0-9]", IMPORT{parent}=="ID_*", ENV{ID_FS_TYPE}=="zfs_member", SYMLINK+="$env{ID_BUS}-$env{ID_SERIAL}"
+```
+
  
 ## Step 3: Create the root pool
 
