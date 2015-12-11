@@ -85,7 +85,7 @@ options zfs zfs_arc_max=1073741824
 
 Install zfs from ppa
 ```
-# apt-get install software-properties-common
+# apt-get install python-software-properties
 # add-apt-repository ppa:zfs-native/stable
 # apt-get update
 # apt-get install ubuntu-zfs
