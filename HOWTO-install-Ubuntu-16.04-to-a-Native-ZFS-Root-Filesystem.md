@@ -25,14 +25,14 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 
 ## Install ZFS packages and activate kernel module.
 
-`$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms`
+`$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms`    
 `$ sudo modprobe zfs`
 
 ## Optionally limit RAM use
 
 **Recommended:** Due to the aggresive way zfs uses memory, I recommend you limit the amount of memory it can claim. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2 GB:
 
-`# cat /etc/modprobe.d/zfs-arc-max.conf `
+`# cat /etc/modprobe.d/zfs-arc-max.conf `    
 `options zfs zfs_arc_max=1073741824`
 
 ## Create disk labels and partitions
