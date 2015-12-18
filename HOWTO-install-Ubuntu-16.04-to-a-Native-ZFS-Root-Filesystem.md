@@ -63,7 +63,7 @@ Do that again for other disks you want to erase and join the ZFS pool.
 
 ## Create the pool
 
-We'll assume a pool name of "alexandria", after the famous library, in the example below, but you can use anything you wish. It's a proper name, and you get to decide what to call this group of storage devices.
+Hereafter we'll assume a pool name of "alexandria", after the famous library, in the examples, but you can use anything you wish. It's a proper name, and you get to decide what to call this group of storage devices.
 
 Also, this uses the "raidz" organizing type for its new virtual device. Read the "zpool" man page for what the different virtual device types are. **This is up to you.** Don't just follow this example. Know what organization you want to have with your devices and fill in the pieces here. You can also add devices later.
 
@@ -99,6 +99,39 @@ config:
 	    ata-ST9999999999_02000000-part1  ONLINE       0     0     0
 
 errors: No known data errors
+```
 
+## Create the root filesystem
 
+Assuming pool name "alexandria"...
+
+`$ sudo zfs create alexandria/root`
+
+## Copy data from old root to new
+
+Assuming pool name "alexandria"...
+
+```
+$ sudo mkdir /tmp/oldroot
+$ sudo mount --bind / !$
+$ sudo rsync -avPX /tmp/oldroot/. /alexandria/root/.
+```
+
+## Clean up fstab and prepare grub
+
+Assuming pool name "alexandria"...
+
+Remove the root mount lines from /alexandria/root/etc/fstab
+
+In /alexandria/root/etc/default/grub, add "boot" "rpool" and "bootfs" variables to GRUB_CMDLINE_LINUX .
+
+`GRUB_CMDLINE_LINUX="boot=zfs rpool=alexandria bootfs=alexandria/root"`
+
+Then, install grub.
+
+```
+$ for d in proc sys dev; do sudo mount --bind /$d /alexandria/root/$d; done
+$ sudo chroot /alexandria/root/
+# update-grub
+# grep ROOT /boot/grub/grub.cfg
 ```
