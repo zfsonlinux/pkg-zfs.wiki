@@ -1,6 +1,6 @@
 ---
 
-**Note:** These instructions were originally created for older version of Ubuntu (12.04). Some required resource (e.g. grub ppa) is not available on newer versions, thus can lead to errors. If you use Ubuntu 14.04 or newer, see [this page](HOWTO-install-Ubuntu-14.04-or-Later-to-a-Native-ZFS-Root-Filesystem) instead, which also allows things like raidz root, boot from snapshot, zfs-only setup (no need for separate /boot/grub), and lz4 compression.
+**Note:** These instructions were originally created for older version of Ubuntu (12.04). Some required resource (e.g. grub ppa) is not available on newer versions, thus can lead to errors. There are more recent instructions for [14.04 and 14.10](HOWTO-install-Ubuntu-14.04---15.04-to-a-Native-ZFS-Root-Filesystem) (which add support for  raidz root, boot from snapshot, zfs-only setup (no need for separate /boot/grub), and lz4 compression) and [16.04](HOWTO-install-Ubuntu-16.04-to-a-Native-ZFS-Root-Filesystem) (in which ZFS tools are included by default in the distro!).
 
 ---
 
