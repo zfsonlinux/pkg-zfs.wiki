@@ -25,26 +25,77 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 
 ## Install ZFS packages and activate kernel module.
 
-`$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms`    
-`$ sudo modprobe zfs`
+```
+$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms  
+$ sudo modprobe zfs
+```
 
 ## Optionally limit RAM use
 
 **Recommended:** Due to the aggresive way zfs uses memory, I recommend you limit the amount of memory it can claim. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2 GB:
 
-`# cat /etc/modprobe.d/zfs-arc-max.conf `    
-`options zfs zfs_arc_max=1073741824`
+```
+# cat /etc/modprobe.d/zfs-arc-max.conf    
+options zfs zfs_arc_max=1073741824
+```
 
 ## Create disk labels and partitions
 
-grub-probe doesn't support whole-disk device pools, so the disks we use in zfs pools must hold a disk label, and partitions in it are the pool devices. [TODO: Check these facts]
+This section is for disks you want to erase completely and make into ZFS pool members.
 
-AND, a single large partition can be mis-interpreted as whole-disk, so add a little partition at the end to keep the device scanner from finding it. We might as well use that as space to install grub files. [FIXME: Grub files? Sounds fishy.]
+grub-probe doesn't support whole-disk device pools [TODO: Check these facts], so the disks we use in zfs pools must hold a disk label, and the partitions in it are pool devices instead. 
 
-As an example, to initialize disk
+AND, a single large partition can be mis-interpreted as whole-disk [TODO: Check these facts], so add a little partition at the end to keep the device scanner from finding it. We might as well use that as an [EFI system partition](https://en.wikipedia.org/wiki/EFI_System_partition). [TODO: Does ZFS handle EFI system data already, without this?]
 
-`$ sudo parted -- /dev/disk/by-id/ata-ST9999999999_10000000 \`    
-`mklabel gpt Y \`    
-`mkpart zfs zfs 1MiB -8MiB \`    
-`mkpart grub zfs -8MiB -0MiB \`    
-`toggle 2 bios_grub`
+As an example, to initialize a disk (using disk id because it's safer to use descriptions than arbitrary floating letters like sd-a, b, c):
+
+```
+$ sudo parted -- /dev/disk/by-id/ata-ST9999999999_10000000 \
+mklabel gpt Y \
+mkpart zfs zfs 0% -512MB \ 
+mkpart efi fat32 -512MB 100% \
+set 2 boot on
+```
+
+That's "set the partition format to be GPT, make partition 1 take all but the last 512MB of the disk, and use the last part to keep grub probe from doing the wrong thing and as a place EFI system files can be stored on UEFI machines". 
+
+Do that again for other disks you want to erase and join the ZFS pool.
+
+## Create the raidz2 pool
+
+
+```
+$ sudo zpool create -d \
+-o feature@async_destroy=enabled \
+-o feature@empty_bpobj=enabled \
+-o feature@lz4_compress=enabled \
+-o ashift=12 \
+-O compression=lz4 _rpool_ raidz2 \
+/dev/disk/by-id/ata-ST9999999999_10000000-part1 \
+/dev/disk/by-id/ata-ST9999999999_02000000-part1
+
+$ sudo zpool export _rpool_ 
+
+$ sudo zpool import -d /dev/disk/by-id _rpool_
+
+$ sudo zpool status -v _rpool_
+  pool: _rpool_
+ state: ONLINE
+status: Some supported features are not enabled on the pool. The pool can
+	still be used, but some features are unavailable.
+action: Enable all features using 'zpool upgrade'. Once this is done,
+	the pool may no longer be accessible by software that does not support
+	the features. See zpool-features(5) for details.
+  scan: none requested
+config:
+
+	NAME                                 STATE     READ WRITE CKSUM
+	rpool                                ONLINE       0     0     0
+	  raidz2-0                           ONLINE       0     0     0
+	    ata-ST9999999999_10000000-part1  ONLINE       0     0     0
+	    ata-ST9999999999_02000000-part1  ONLINE       0     0     0
+
+errors: No known data errors
+
+
+```
