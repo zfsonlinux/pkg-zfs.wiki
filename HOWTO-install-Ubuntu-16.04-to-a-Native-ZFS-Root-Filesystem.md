@@ -61,9 +61,11 @@ That's "set the partition format to be GPT, make partition 1 take all but the la
 
 Do that again for other disks you want to erase and join the ZFS pool.
 
-## Create the raidz2 pool
+## Create the pool
 
-We'll assume a pool name of "rpool" in the example below.
+We'll assume a pool name of "alexandria", after the famous library, in the example below, but you can use anything you wish. It's a proper name, and you get to decide what to call this group of storage devices.
+
+Also, this uses the "raidz" organizing type for its new virtual device. Read the "zpool" man page for what the different virtual device types are. **This is up to you.** Don't just follow this example. Know what organization you want to have with your devices and fill in the pieces here. You can also add devices later.
 
 ```
 $ sudo zpool create -d \
@@ -71,16 +73,16 @@ $ sudo zpool create -d \
 -o feature@empty_bpobj=enabled \
 -o feature@lz4_compress=enabled \
 -o ashift=12 \
--O compression=lz4 rpool raidz2 \
-/dev/disk/by-id/ata-ST9999999999_10000000-part1 \
-/dev/disk/by-id/ata-ST9999999999_02000000-part1
+-O compression=lz4 \
+alexandria \
+raidz /dev/disk/by-id/ata-ST9999999999_10000000-part1 /dev/disk/by-id/ata-ST9999999999_02000000-part1
 
-$ sudo zpool export rpool 
+$ sudo zpool export alexandria     # important step!
 
-$ sudo zpool import -d /dev/disk/by-id rpool
+$ sudo zpool import -d /dev/disk/by-id alexandria
 
-$ sudo zpool status -v rpool
-  pool: rpool
+$ sudo zpool status -v alexandria
+  pool: alexandria
  state: ONLINE
 status: Some supported features are not enabled on the pool. The pool can
 	still be used, but some features are unavailable.
@@ -91,7 +93,7 @@ action: Enable all features using 'zpool upgrade'. Once this is done,
 config:
 
 	NAME                                 STATE     READ WRITE CKSUM
-	rpool                                ONLINE       0     0     0
+	alexandria                           ONLINE       0     0     0
 	  raidz2-0                           ONLINE       0     0     0
 	    ata-ST9999999999_10000000-part1  ONLINE       0     0     0
 	    ata-ST9999999999_02000000-part1  ONLINE       0     0     0
