@@ -63,6 +63,7 @@ Do that again for other disks you want to erase and join the ZFS pool.
 
 ## Create the raidz2 pool
 
+We'll assume a pool name of "rpool" in the example below.
 
 ```
 $ sudo zpool create -d \
@@ -70,16 +71,16 @@ $ sudo zpool create -d \
 -o feature@empty_bpobj=enabled \
 -o feature@lz4_compress=enabled \
 -o ashift=12 \
--O compression=lz4 _rpool_ raidz2 \
+-O compression=lz4 rpool raidz2 \
 /dev/disk/by-id/ata-ST9999999999_10000000-part1 \
 /dev/disk/by-id/ata-ST9999999999_02000000-part1
 
-$ sudo zpool export _rpool_ 
+$ sudo zpool export rpool 
 
-$ sudo zpool import -d /dev/disk/by-id _rpool_
+$ sudo zpool import -d /dev/disk/by-id rpool
 
-$ sudo zpool status -v _rpool_
-  pool: _rpool_
+$ sudo zpool status -v rpool
+  pool: rpool
  state: ONLINE
 status: Some supported features are not enabled on the pool. The pool can
 	still be used, but some features are unavailable.
