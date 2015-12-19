@@ -2,7 +2,6 @@
 
 **Note** 
 - zfs repositories have been upgraded to ``0.6.5.2`` which has known incompatibilities with upstream grub. Do **NOT** run ``zpool upgrade rpool`` as it could cause unbootable system
-- if you previously use wheezy ZOL repo, see **[Upgrading](#upgrading)**
 
 ---
 
