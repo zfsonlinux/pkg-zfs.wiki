@@ -1,3 +1,12 @@
+---
+
+**Note** 
+- zfs repositories have been upgraded to ``0.6.5.2`` which has known incompatibilities with upstream grub. Do **NOT** run ``zpool upgrade rpool`` as it could cause unbootable system
+- if you previously use wheezy ZOL repo, see **[Upgrading](#upgrading)**
+
+---
+
+
 These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-14.04-or-Later-to-a-Native-ZFS-Root-Filesystem) with the following difference:
 
 * Focus on EL7
