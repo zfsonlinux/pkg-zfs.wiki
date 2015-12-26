@@ -1,6 +1,6 @@
 **in progress**
 
-Ubuntu 14.04 (xenial) has ZFS utilities natively, in "universe" repository.
+Ubuntu 16.04 (xenial) has ZFS utilities natively, in "universe" repository.
 
 This should document several strategies. Installing from scratch, installing and then adding devices to be a new root and copying self, ...
 
