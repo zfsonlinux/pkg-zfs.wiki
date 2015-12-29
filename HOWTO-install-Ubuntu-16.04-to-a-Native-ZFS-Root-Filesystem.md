@@ -2,8 +2,6 @@
 
 Ubuntu 16.04 (xenial) has ZFS utilities natively, in "universe" repository.
 
-This should document several strategies. Installing from scratch, installing and then adding devices to be a new root and copying self, ...
-
 # System Requirements
 
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD
@@ -12,13 +10,13 @@ This should document several strategies. Installing from scratch, installing and
 
 # Strategy
 
-I can imagine two possible users here: People who wish to migrate existing disks to ZFS and installs on new machines.
+I can imagine two possible users here: People who wish to migrate existing disks to ZFS; and installs on new machines. We'll call them the migrating path and the fresh-install path.
 
 In both, you'll need to have blank devices you will want to use.
 
 In the fresh install path, you will start the installer, get to the point you are asked to prepare your disks, and hop out to a shell to get things ready.
 
-In the migrating path, you'll need to keep something holding your data while you prepare disks. That might mean adding disks and getting them ready and then copying, or it might mean making a backup, trashing everything and restoring onto the new filesystem.
+In the migrating path, you'll need to keep something holding your data while you prepare disks. That might mean adding disks and formatting them to be ZFS and then copying old data onto it, or it might mean making a backup, trashing everything and restoring onto the new filesystem.
 
 To be safe, when describing devices using filenames, you should use /dev/by-id/Protocol-Devicemodelname-Deviceserialnumber names. Inventory what you have and write the names down. In the examples below, we'll use an example disk "ata-ST9999999999_10000000" and another disk ""ata-ST9999999999_02000000"
 
