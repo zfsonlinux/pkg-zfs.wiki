@@ -1,12 +1,12 @@
 **in progress**
 
-Ubuntu 16.04 (xenial) has ZFS utilities natively, in "universe" repository.
-
 # System Requirements
 
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD
 * 8GB free disk/partition available
 * 4GB memory recommended
+
+Ubuntu 16.04 (xenial) has ZFS utilities natively, in "universe" repository.
 
 # Strategy
 
