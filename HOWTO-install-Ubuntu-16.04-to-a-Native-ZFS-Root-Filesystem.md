@@ -10,33 +10,25 @@ This should document several strategies. Installing from scratch, installing and
 * 8GB free disk/partition available
 * 4GB memory recommended
 
+# Strategy
 
+I can imagine two possible users here: People who wish to migrate existing disks to ZFS and installs on new machines.
 
-# Installing ZFS on new machine
+In both, you'll need to have blank devices you will want to use.
 
-Installing zfs first time, from install disk, is not yet documented.
+In the fresh install path, you will start the installer, get to the point you are asked to prepare your disks, and hop out to a shell to get things ready.
 
+In the migrating path, you'll need to keep something holding your data while you prepare disks. That might mean adding disks and getting them ready and then copying, or it might mean making a backup, trashing everything and restoring onto the new filesystem.
 
-# Post-install device adding, root switch
-
-For this, you'll need Ubuntu 16.04 already installed and running, and new blank devices you want to switch to be root.
-
-To be safe, when describing devices using filenames, you should use /dev/by-id/Protocol-Devicemodelname-Deviceserialnumber names. Inventory what you have and write the names down. In the examples below, we'll use an example disk "ata-ST9999999999_10000000" or ""ata-ST9999999999_02000000"
+To be safe, when describing devices using filenames, you should use /dev/by-id/Protocol-Devicemodelname-Deviceserialnumber names. Inventory what you have and write the names down. In the examples below, we'll use an example disk "ata-ST9999999999_10000000" and another disk ""ata-ST9999999999_02000000"
 
 ## Install ZFS packages and activate kernel module.
+
+If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section.
 
 ```
 $ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms  
 $ sudo modprobe zfs
-```
-
-## Optionally limit RAM use
-
-**Recommended:** Due to the aggresive way zfs uses memory, I recommend you limit the amount of memory it can claim. This example limits zfs arc size to 1 GB, which in practice should limit overall memory used by zfs between 1-2 GB:
-
-```
-# cat /etc/modprobe.d/zfs-arc-max.conf    
-options zfs zfs_arc_max=1073741824
 ```
 
 ## Create disk labels and partitions
@@ -66,6 +58,8 @@ Do that again for other disks you want to erase and join the ZFS pool.
 Hereafter we'll assume a pool name of "alexandria", after the famous library, in the examples, but you can use anything you wish. It's a proper name, and you get to decide what to call this group of storage devices.
 
 Also, this uses the "raidz" organizing type for its new virtual device. Read the "zpool" man page for what the different virtual device types are. **This is up to you.** Don't just follow this example. Know what organization you want to have with your devices and fill in the pieces here. You can also add devices later.
+
+The bootloader grub doesn't support all of ZFS feature settings so we have to limit the ones we use when creating our pool. Note the "-o" options below.
 
 ```
 $ sudo zpool create -d \
@@ -109,6 +103,8 @@ Assuming pool name "alexandria"...
 
 ## Copy data from old root to new
 
+If you're installing fresh, you can skip this section.
+
 Assuming pool name "alexandria"...
 
 ```
@@ -133,5 +129,12 @@ Then, install grub.
 $ for d in proc sys dev; do sudo mount --bind /$d /alexandria/root/$d; done
 $ sudo chroot /alexandria/root/
 # update-grub
-# grep ROOT /boot/grub/grub.cfg
 ```
+
+# Finish installation
+
+Migrating path users, skip this section.
+
+If you're in the install-fresh path, you will need to signal the advanced settings where you will be mounting the zfs device. Don't format it. ZFS carries its own formatting and you should leave it alone. [TODO: verify ubiquity will recognize zfs devices as mountable and ready for install]
+
+Then, continue the install.
