@@ -56,6 +56,8 @@ As a final step, install the zfs-dracut package:
 [ 1570.790748] SPL: Loaded module v0.6.5.2
 [ 1570.804042] ZFS: Loaded module v0.6.45.2, ZFS pool version 5000, ZFS filesystem version 5
 ```
+ * Troubleshooting:
+   * If zfs module fails to load you may need to update your system packages. Check to ensure that the "kernel", "kernel-core", and "kernel-devel" are the same version. Subsequently check "uname -a" to ensure you're running the matching version. If not, run "dnf update ..." and then "shutdown -r now" to load the latest kernel.
 
 ## Step 2: Create the root pool
 
