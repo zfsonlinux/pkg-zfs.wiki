@@ -240,6 +240,8 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 
 2.2  Create the root dataset and copy the original root
 
+**_QUERY_**: in the Ubuntu 14.04 instructions, we utilize a sub-dataset called rpool/ROOT/ubuntu, why would we not (or should we not?) do similar for Fedora here? e.g. go with rpool/ROOT/fedora
+
 ```
 # zfs create rpool/ROOT
 # mkdir /mnt/tmp
@@ -272,6 +274,8 @@ Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``
 GRUB_CMDLINE_LINUX="boot=zfs root=ZFS=rpool/ROOT
 ```
 
+**_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for Fedora here?. no rpool, and instead of "bootfs" we have "root"?
+
 Add part_gpt and zfs grub modules to ``GRUB_PRELOAD_MODULES``
 
 ```
@@ -294,6 +298,34 @@ GRUB_PRELOAD_MODULES="part_gpt zfs"
 # exit
 # for dir in proc sys dev;do umount /rpool/ROOT/$dir;done
 ```
+
+2.5  (Optional) Test boot from existing grub installation
+
+This is to make sure that your root fs, initrd, and grub config file is already setup. In case something goes wrong in this stage, you will still boot Fedora on ext4 by default.
+
+* Reboot
+* Press ``c`` on grub menu for a command line
+* Load gpt/mbr grub module. This is only necessary if your current partition label is of different type from your pool (e.g. your ext4 is on MBR disk while your pool is on GPT disk)
+* Load zfs module
+* Load the grub config file on the zfs root.
+    - Note that:
+        * Pool name does not matter in this case, only vdev name and dataset name matters
+        * You can use ``Tab`` for file name completion if you don't remember the partition numbers or file names
+    - Example for single vdev pool, mbr, zfs on ``/dev/sda3``
+
+		```
+grub> insmod part_msdos
+grub> insmod zfs
+grub> configfile (hd0,msdos3)/ROOT/fedora@/boot/grub/grub.cfg
+		```
+
+    - Example for raidz2 pool, gpt, with ``/dev/sdb1`` as one of the vdevs
+
+		```
+grub> insmod part_gpt
+grub> insmod zfs
+grub> configfile (hd1,gpt1)/ROOT/fedora@/boot/grub/grub.cfg
+		```
 
 * It will display new grub menu, press ``Enter`` to boot the first entry
 * See **Step 4: verify you're on zfs root** to verify that it actually works
