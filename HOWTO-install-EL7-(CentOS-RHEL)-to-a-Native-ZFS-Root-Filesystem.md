@@ -242,7 +242,7 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 
 2.2  Create the root dataset and copy the original root
 
-**_QUERY_**: in the Ubuntu 14.04 instructions, we utilize a sub-dataset called rpool/ROOT/ubuntu, why would we not (or should we not?) do similar for Fedora here? e.g. go with rpool/ROOT/fedora
+**_QUERY_**: in the Ubuntu 14.04 instructions, we utilize a sub-dataset called rpool/ROOT/ubuntu, why would we not (or should we not?) do similar for RHEL here? e.g. go with rpool/ROOT/rhel
 
 ```
 # zfs create rpool/ROOT
@@ -276,7 +276,7 @@ Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``
 GRUB_CMDLINE_LINUX="boot=zfs root=ZFS=rpool/ROOT
 ```
 
-**_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for Fedora here?. no rpool, and instead of "bootfs" we have "root"?
+**_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for RHEL here?. no rpool, and instead of "bootfs" we have "root"?
 
 Add part_gpt and zfs grub modules to ``GRUB_PRELOAD_MODULES``
 
