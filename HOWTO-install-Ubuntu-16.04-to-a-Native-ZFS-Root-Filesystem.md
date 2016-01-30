@@ -42,7 +42,7 @@ As an example, to initialize a disk (using disk id because it's safer to use des
 ```
 $ sudo parted -- /dev/disk/by-id/ata-ST9999999999_10000000 \
 mklabel gpt Y \
-mkpart zfs zfs 0% -512MB \ 
+mkpart zfs zfs 0% -512MB \
 mkpart efi fat32 -512MB 100% \
 set 2 boot on
 ```
