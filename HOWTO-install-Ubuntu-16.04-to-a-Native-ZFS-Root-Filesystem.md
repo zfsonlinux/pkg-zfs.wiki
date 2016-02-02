@@ -2,7 +2,7 @@
 
 # System Requirements
 
-* 64-bit Ubuntu 16.04 boot/install CD/USB/DVD
+* 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not netboot or alternative
 * 8GB free disk/partition available
 * 4GB memory recommended
 
@@ -22,7 +22,7 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 
 ## Install ZFS packages and activate kernel module.
 
-If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section.
+If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section. (If your install medium doesn't have zfs utilities, you might have to add "universe" to the repository list in /etc/apt/sources.list, "deb http://us.archive.ubuntu.com/ubuntu/ xenial universe" and run "apt-get update" first.)
 
 ```
 $ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms zfs-zed
