@@ -25,7 +25,7 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section.
 
 ```
-$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms  
+$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms zfs-zed
 $ sudo modprobe zfs
 ```
 
