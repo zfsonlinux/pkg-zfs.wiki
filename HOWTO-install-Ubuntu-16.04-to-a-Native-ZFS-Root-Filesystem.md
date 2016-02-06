@@ -65,8 +65,8 @@ $ sudo zpool create -d \
 -o feature@empty_bpobj=enabled \
 -o feature@lz4_compress=enabled \
 -o ashift=12 \
+-o autoexpand=on \
 -O compression=lz4 \
--O autoexpand=on \
 alexandria \
 raidz /dev/disk/by-id/ata-ST9999999999_10000000-part1 /dev/disk/by-id/ata-ST9999999999_02000000-part1
 
