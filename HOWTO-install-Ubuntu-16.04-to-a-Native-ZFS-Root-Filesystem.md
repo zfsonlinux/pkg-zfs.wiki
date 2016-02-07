@@ -57,14 +57,8 @@ Hereafter we'll assume a pool name of "alexandria", after the famous library, in
 
 Also, this uses the "raidz" organizing type for its new virtual device. Read the "zpool" man page for what the different virtual device types are. **This is up to you.** Don't just follow this example. Know what organization you want to have with your devices and fill in the pieces here. You can also add devices later.
 
-The bootloader grub doesn't support all of ZFS feature settings so we have to limit the ones we use when creating our pool. Note the "-o" options below.
-
 ```
-$ sudo zpool create -d \
--o feature@async_destroy=enabled \
--o feature@empty_bpobj=enabled \
--o feature@lz4_compress=enabled \
--o ashift=12 \
+$ sudo zpool create -o ashift=12 \
 -o autoexpand=on \
 -O compression=lz4 \
 alexandria \
@@ -77,11 +71,6 @@ $ sudo zpool import -d /dev/disk/by-id alexandria
 $ sudo zpool status -v alexandria
   pool: alexandria
  state: ONLINE
-status: Some supported features are not enabled on the pool. The pool can
-	still be used, but some features are unavailable.
-action: Enable all features using 'zpool upgrade'. Once this is done,
-	the pool may no longer be accessible by software that does not support
-	the features. See zpool-features(5) for details.
   scan: none requested
 config:
 
