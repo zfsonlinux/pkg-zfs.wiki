@@ -259,7 +259,7 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 If you still have swap on the same partition, you can leave swap entry enabled. If you use no-swap setup, use an empty fstab.
 
 ```
-# cat /rpool/ROOT/ubuntu/etc/fstab
+# cat /rpool/ROOT/etc/fstab
 #/dev/sda2 /               ext4    noatime,errors=remount-ro 0       1
 /dev/sda1 none            swap    sw              0       0
 ```
