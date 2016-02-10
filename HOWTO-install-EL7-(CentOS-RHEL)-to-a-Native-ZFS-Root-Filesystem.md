@@ -35,9 +35,11 @@ All commands must be run as root.
 1.1 Install EL7 on a eparate hard disk/USB disk that will NOT be part of the ZFS pool.
 
 EL7 installation process is not covered here, and should be pretty straight forward.
+* NOTE: You must be running the latest (yum/dnf update) before proceeding
  
 If you want zfs-only setup without any other partitions, the easiest way would be to install ubuntu-on-ext4 on a USB disk first, boot from there, and then manually create partitions on the hard disk that will be used by zfs later. Remember to leave some space for grub:
 * Using GPT necessitates creation of a small partition on the end for bios grub partition (see raidz2 example later in this howto)
+
 
 1.2 Install zfs
 
