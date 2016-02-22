@@ -2,7 +2,7 @@
 
 # System Requirements
 
-* 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not netboot or alternative
+* 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * 8GB free disk/partition available
 * 4GB memory recommended
 
