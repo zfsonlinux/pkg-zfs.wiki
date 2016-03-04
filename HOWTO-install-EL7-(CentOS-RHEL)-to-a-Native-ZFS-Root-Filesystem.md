@@ -353,7 +353,7 @@ Following the previous raidz2 example, /dev/sd[a-d]1 is the vdev, and grub will 
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/rpool/ROOT $d;done
 ```
 
-3.7  Remove ``zpool.cache`` from ext4 root
+2.7  Remove ``zpool.cache`` from ext4 root
 
 The presence of ``zpool.cache`` can speed up pool import, but it can also cause problems when the pool layout has changed. 
 
