@@ -1,4 +1,4 @@
-**in progress**
+**IN PROGRESS. Currently, the installer in 16.10 Beta 1 does not support ZFS partitions. You will have to install to a different filesystem and then proceed as if you are migrating an existing installation.** 
 
 # System Requirements
 
@@ -25,7 +25,7 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section. (If your install medium doesn't have zfs utilities, you might have to add "universe" to the repository list in /etc/apt/sources.list, "deb http://us.archive.ubuntu.com/ubuntu/ xenial universe" and run "apt-get update" first.)
 
 ```
-$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-dkms zfs-zed
+$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-zed
 $ sudo modprobe zfs
 ```
 
@@ -33,9 +33,9 @@ $ sudo modprobe zfs
 
 This section is for disks you want to erase completely and make into ZFS pool members.
 
-grub-probe doesn't support whole-disk device pools [TODO: Check these facts], so the disks we use in zfs pools must hold a disk label, and the partitions in it are pool devices instead. 
+grub-probe doesn't support whole-disk device pools [TODO: Check these facts], so the disks we use in zfs pools must hold a disk label, and the partitions in it are pool devices instead. [Actually, grub-probe doesn't support luks either. grub-probe might not support a lot of things, but that can be worked around by manually setting `GRUB_DEVICE` in `/etc/default/grub` to the real or mapped device which holds the zfs pool(s).  This may also require editing line 139 of `/usr/sbin/grub_mkconfig` to ignore grub-probe errors. ]
 
-AND, a single large partition can be mis-interpreted as whole-disk [TODO: Check these facts], so add a little partition at the end to keep the device scanner from finding it. We might as well use that as an [EFI system partition](https://en.wikipedia.org/wiki/EFI_System_partition). [TODO: Does ZFS handle EFI system data already, without this?]
+AND, a single large partition can be mis-interpreted as whole-disk [TODO: Check these facts], so add a little partition at the end to keep the device scanner from finding it. We might as well use that as an [EFI system partition](https://en.wikipedia.org/wiki/EFI_System_partition). [TODO: Does ZFS handle EFI system data already, without this? EDIT: Almost certainly not. It might even be a good idea to also create a boot ext2 partition, similar to how booting from luks usually works. ]
 
 As an example, to initialize a disk (using disk id because it's safer to use descriptions than arbitrary floating letters like sd-a, b, c):
 
@@ -91,14 +91,14 @@ Assuming pool name "alexandria"...
 
 ## Copy data from old root to new
 
-If you're installing fresh, you can skip this section.
+If you're installing fresh, you can skip this section. [TODO: *Since Ubiquity doesn't support ZFS yet, you actually cannot do a straight fresh install. You have to install to a temporary place and copy the files to zfs as outlined here.]
 
 Assuming pool name "alexandria"...
 
 ```
 $ sudo mkdir /tmp/oldroot
 $ sudo mount --bind / !$
-$ sudo rsync -avPX /tmp/oldroot/. /alexandria/root/.
+$ sudo rsync -avPX /tmp/oldroot/. /alexandria/root/. # [Do we need `-H`, `-A`, or `-W` flags? Why use `-P`? Also, it might be simpler to use `--one-file-system` rsync flag, like so: `rsync --one-file-system -aAXHW / /alexandria/root/`. But are we really instructing people to do the copy on a running system?]
 ```
 
 ## Clean up fstab and prepare grub
@@ -107,11 +107,15 @@ Assuming pool name "alexandria"...
 
 Remove the root mount lines from /alexandria/root/etc/fstab
 
+[TODO: We don't need to set `boot`, `rpool`, or `bootfs`. `root=ZFS=alexandria/root` is all that's necessary. Moreover, `update-grub` via `/etc/grub/10_linux` does plenty of work to detect the correct zpool and volume and set `root` itself. In `/etc/default/grub`, I only had to specify `GRUB_DEVICE` because grub-probe failed (see note above).]
+
 In /alexandria/root/etc/default/grub, add "boot" "rpool" and "bootfs" variables to GRUB_CMDLINE_LINUX .
 
 `GRUB_CMDLINE_LINUX="boot=zfs rpool=alexandria bootfs=alexandria/root"`
 
 Then, install grub.
+
+[ The boot and EFI partitions must be mounted to `/alexandria/root/boot` and `/alexandria/root/boot/efi`. ]
 
 ```
 $ for d in proc sys dev; do sudo mount --bind /$d /alexandria/root/$d; done
