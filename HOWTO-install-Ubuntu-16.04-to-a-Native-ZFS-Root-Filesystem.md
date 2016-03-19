@@ -1,4 +1,4 @@
-**IN PROGRESS. Currently, the installer in 16.10 Beta 1 does not support ZFS partitions. You will have to install to a different filesystem and then proceed as if you are migrating an existing installation.** 
+**IN PROGRESS. Currently, the installer in 16.04 Beta 1 does not support ZFS partitions. You will have to install to a different filesystem and then proceed as if you are migrating an existing installation.** 
 
 # System Requirements
 
