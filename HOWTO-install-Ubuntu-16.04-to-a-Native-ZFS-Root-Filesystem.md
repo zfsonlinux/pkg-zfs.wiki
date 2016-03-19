@@ -87,8 +87,10 @@ errors: No known data errors
 
 Assuming pool name "alexandria"...
 
-`$ sudo zfs create alexandria/ROOT`
-`$ sudo zfs create alexandria/ROOT/ubuntu-1`
+```
+$ sudo zfs create alexandria/ROOT
+$ sudo zfs create alexandria/ROOT/ubuntu-1
+```
 
 ## Copy data from old root to new
 
