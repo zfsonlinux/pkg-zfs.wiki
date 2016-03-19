@@ -87,7 +87,8 @@ errors: No known data errors
 
 Assuming pool name "alexandria"...
 
-`$ sudo zfs create alexandria/root`
+`$ sudo zfs create alexandria/ROOT`
+`$ sudo zfs create alexandria/ROOT/ubuntu-1`
 
 ## Copy data from old root to new
 
@@ -98,28 +99,28 @@ Assuming pool name "alexandria"...
 ```
 $ sudo mkdir /tmp/oldroot
 $ sudo mount --bind / !$
-$ sudo rsync -avPX /tmp/oldroot/. /alexandria/root/. # [Do we need `-H`, `-A`, or `-W` flags? Why use `-P`? Also, it might be simpler to use `--one-file-system` rsync flag, like so: `rsync --one-file-system -aAXHW / /alexandria/root/`. But are we really instructing people to do the copy on a running system?]
+$ sudo rsync -avPX /tmp/oldroot/. /alexandria/ROOT/ubuntu-1/. # [Do we need `-H`, `-A`, or `-W` flags? Why use `-P`? Also, it might be simpler to use `--one-file-system` rsync flag, like so: `rsync --one-file-system -aAXHW / /alexandria/ROOT/ubuntu-1/`. But are we really instructing people to do the copy on a running system?]
 ```
 
 ## Clean up fstab and prepare grub
 
 Assuming pool name "alexandria"...
 
-Remove the root mount lines from /alexandria/root/etc/fstab
+Remove the root mount lines from /alexandria/ROOT/ubuntu-1/etc/fstab
 
-[TODO: We don't need to set `boot`, `rpool`, or `bootfs`. `root=ZFS=alexandria/root` is all that's necessary. Moreover, `update-grub` via `/etc/grub/10_linux` does plenty of work to detect the correct zpool and volume and set `root` itself. In `/etc/default/grub`, I only had to specify `GRUB_DEVICE` because grub-probe failed (see note above).]
+[TODO: We don't need to set `boot`, `rpool`, or `bootfs`. `root=ZFS=alexandria/ROOT/ubuntu-1` is all that's necessary. Moreover, `update-grub` via `/etc/grub/10_linux` does plenty of work to detect the correct zpool and volume and set `root` itself. In `/etc/default/grub`, I only had to specify `GRUB_DEVICE` because grub-probe failed (see note above).]
 
-In /alexandria/root/etc/default/grub, add "boot" "rpool" and "bootfs" variables to GRUB_CMDLINE_LINUX .
+In /alexandria/ROOT/ubuntu-1/etc/default/grub, add "boot" "rpool" and "bootfs" variables to GRUB_CMDLINE_LINUX .
 
-`GRUB_CMDLINE_LINUX="boot=zfs rpool=alexandria bootfs=alexandria/root"`
+`GRUB_CMDLINE_LINUX="boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu-1"`
 
 Then, install grub.
 
-[ The boot and EFI partitions must be mounted to `/alexandria/root/boot` and `/alexandria/root/boot/efi`. ]
+[ The boot and EFI partitions must be mounted to `/alexandria/ROOT/ubuntu-1/boot` and `/alexandria/ROOT/ubuntu-1/boot/efi`. ]
 
 ```
-$ for d in proc sys dev; do sudo mount --bind /$d /alexandria/root/$d; done
-$ sudo chroot /alexandria/root/
+$ for d in proc sys dev; do sudo mount --bind /$d /alexandria/ROOT/ubuntu-1/$d; done
+$ sudo chroot /alexandria/ROOT/ubuntu-1/
 # update-grub
 ```
 
