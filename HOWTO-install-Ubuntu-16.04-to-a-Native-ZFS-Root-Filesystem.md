@@ -22,10 +22,12 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 
 ## Install ZFS packages and activate kernel module.
 
-If you're installing fresh off of 16.04 media, it probably already comes with zfs tools. You can skip this section. (If your install medium doesn't have zfs utilities, you might have to add "universe" to the repository list in /etc/apt/sources.list, "deb http://us.archive.ubuntu.com/ubuntu/ xenial universe" and run "apt-get update" first.)
+If you're installing fresh off of 16.04 media, it does not comes with zfs tools. You have to add "universe" to the repository list in /etc/apt/sources.list, then install the zfs tools.
 
 ```
-$ sudo apt-get install zfsutils-linux zfs-initramfs zfs-zed
+$ sudo echo "deb http://us.archive.ubuntu.com/ubuntu/xenial universe" | sudo tee -a /etc/apt/sources.list
+$ sudo apt-get update
+$ sudo apt-get install zfsutils-linux zfs-initramfs
 $ sudo modprobe zfs
 ```
 
