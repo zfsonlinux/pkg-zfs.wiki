@@ -25,7 +25,7 @@ To be safe, when describing devices using filenames, you should use /dev/by-id/P
 If you're installing fresh off of 16.04 media, it does not comes with zfs tools. You have to add "universe" to the repository list in /etc/apt/sources.list, then install the zfs tools.
 
 ```
-$ sudo echo "deb http://us.archive.ubuntu.com/ubuntu/xenial universe" | sudo tee -a /etc/apt/sources.list
+$ sudo echo "deb http://us.archive.ubuntu.com/ubuntu xenial universe" | sudo tee -a /etc/apt/sources.list
 $ sudo apt-get update
 $ sudo apt-get install zfsutils-linux zfs-initramfs
 $ sudo modprobe zfs
