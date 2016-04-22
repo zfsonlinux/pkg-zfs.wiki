@@ -96,7 +96,7 @@ $ sudo zfs create alexandria/ROOT/ubuntu-1
 
 ## Copy data from old root to new
 
-If you're installing fresh, you can skip this section. [TODO: *Since Ubiquity doesn't support ZFS yet, you actually cannot do a straight fresh install. You have to install to a temporary place and copy the files to zfs as outlined here.]
+If you're installing fresh, you can skip this section. [TODO: *Since Ubiquity doesn't support ZFS yet, you actually cannot do a straight fresh install. You have to install to a temporary place and copy the files to zfs.  This can be a second device, or a Zvol on the pool.  Install Ubuntu using Ubiquity, mount the zvol/device, then continuing with below.]
 
 Assuming pool name "alexandria"...
 
