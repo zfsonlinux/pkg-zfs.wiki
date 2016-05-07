@@ -1,5 +1,8 @@
 **IN PROGRESS. Currently, the installer in 16.04 Beta 1 does not support ZFS partitions. You will have to install to a different filesystem and then proceed as if you are migrating an existing installation.** 
 
+**note by: basil-twisleton. I found these instructions are not straight forward for 16.04 LTS.
+I found a great guide at http://dotfiles.tnetconsulting.net/articles/2016/0327/ubuntu-zfs-native-root.html which I can confirm works in VirtualBox. These instructions require bootstrapping Xenial as you will need either access to a LiveCD or another installed system**
+
 # System Requirements
 
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
