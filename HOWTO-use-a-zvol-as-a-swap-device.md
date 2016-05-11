@@ -1,31 +1,26 @@
-Current ZoL releases support swapping to a zvol.
+### Step 1: Create a volume dataset (zvol) for use as a swap device:
 
-### Step 1: Create a zvol for use as a swap device.
+    # zfs create -V 4G -b $(getconf PAGESIZE) -o compression=zle \
+          -o logbias=throughput -o sync=always \
+          -o primarycache=metadata -o secondarycache=none \
+          -o com.sun:auto-snapshot=false rpool/swap
 
-	# zfs create -V 4G -b 4K rpool/swap
-	# zfs set com.sun:auto-snapshot=false rpool/swap
-	# zfs set sync=always rpool/swap
+You can adjust the size (the `4G` part) to your needs.
 
-The volume block size should match the system page size, which is usually 4 kilobytes.  Some people have reported that the sync setting reduces memory pressure in systems already low on memory.
-Question: is there any interest in deactivating checksumming, and/or activating compression?
+The compression algorithm is set to `zle` because it is the cheapest available algorithm.  With `ashift=12` (4 kiB blocks on disk), the common case of a 4 kiB page size means that no compression algorithm can reduce I/O.  The exception is all-zero pages, which are dropped by ZFS; but some form of compression has to be enabled to get this behavior. If your pool uses `ashift=9`, you could use `compression=lz4`.
 
-### Step 2: Format the swap device.
+### Step 2:  Format the swap device:
 
-	# mkswap -f /dev/zvol/rpool/swap
-	Setting up swapspace version 1, size = 4194300 KiB
-	no label, UUID=...
+    # mkswap -f /dev/zvol/rpool/swap
+    Setting up swapspace version 1, size = 4194300 KiB
+    no label, UUID=...
 
-### Step 3: Update the `/etc/fstab` file.
+### Step 3: Update `/etc/fstab`:
 
-	# /etc/fstab: static file system information.
-	# <file system>  <mount point>  <type>  <options>  <dump>  <pass>
-	/dev/zvol/rpool/swap  none  swap  defaults  0  0
+    # echo /dev/zvol/rpool/swap none swap defaults 0 0 >> /etc/fstab
 
-**Remember**: Always use long `/dev/zvol` aliases in configuration files. Never use a short `/dev/zdX` device name.
+**Warning**: Always use long `/dev/zvol` aliases in configuration files. Never use a short `/dev/zdX` device name.
 
-### Step 4: Enable the swap device.
+### Step 4:  Enable the swap device:
 
-	# swapon --all --verbose
-	swapon on /dev/zd0
-	swapon: /dev/zd0: found swap signature: version 1: page-size 4, same byte order
-	swapon: /dev/zd0: pagesize=4096, swapsize=4294967296, devsize=4294967296
+    # swapon -av
