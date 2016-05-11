@@ -1,1 +1,1 @@
-For up-to-date instructions, see [Ubuntu](https://github.com/zfsonlinux/zfs/wiki/Ubuntu).
+For up-to-date instructions, see the [Ubuntu](https://github.com/zfsonlinux/zfs/wiki/Ubuntu) in the main wiki.
