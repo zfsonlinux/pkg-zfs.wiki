@@ -12,8 +12,6 @@ The compression algorithm is set to `zle` because it is the cheapest available a
 ### Step 2:  Format the swap device:
 
     # mkswap -f /dev/zvol/rpool/swap
-    Setting up swapspace version 1, size = 4194300 KiB
-    no label, UUID=...
 
 ### Step 3: Update `/etc/fstab`:
 
