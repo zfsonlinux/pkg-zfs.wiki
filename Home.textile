@@ -3,4 +3,3 @@
 * "Dual booting Linux and Solaris with ZFS aware GRUB 0.97":https://github.com/zfsonlinux/pkg-zfs/wiki/Dual-booting-Linux-and-Solaris-with-ZFS-aware-GRUB-0.97
 * "Dual booting OS X and Debian Jessie with ZFS root, cross mounting and full disk encryption":https://github.com/zfsonlinux/pkg-zfs/wiki/Dual-booting-OS-X-and-Debian-Jessie-with-ZFS-root,-cross-mounting-and-full-disk-encryption
 * "Ubuntu ZFS mountall FAQ and troubleshooting":https://github.com/zfsonlinux/pkg-zfs/wiki/Ubuntu-ZFS-mountall-FAQ-and-troubleshooting
-* "Debian GNU/Linux initrd options":https://github.com/zfsonlinux/pkg-zfs/wiki/Debian-GNU-Linux-initrd-documentation
