@@ -12,11 +12,11 @@ Currently, the Ubiquity installer in 16.04 does not support the ZFS filesystem. 
 
 The Ubiquity installer for 16.04 does not recognize the ZFS filesystem as a usable target, however it can be installed to a ZFS Zvol then manually copied to the ZFS filesystem.
 
-It is best practices, use devices found in "/dev/disk/by-id/", not /dev/sdx. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use a single disk "/dev/disk/by-id/ata-ST9999999999_10000000".
+It is best practice, to use devices found in "/dev/disk/by-id/", not /dev/ when creating pools. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use a single disk "/dev/disk/by-id/ata-ST9999999999_10000000".
 
 ## Install ZFS packages to the install environment
 
-As you boot off fresh Ubuntu 16.04 GUI media, it is not ZFS aware.  As you start the media, Select "Try Ubuntu", then open the terminal.  First activate Ubuntu's "universe" repository, then install the zfs tools.  We then create a pool and a ZVOL within that pool.  The example below is a single disk pool.  Feel free to create mirror or raidz(x) configurations if you wish.  Those options are beyond the scope of this wiki.  Following the pool creation, we create 10G zvol within the pool.  This creates a block device that can be used just as a physical drive.
+As you boot off fresh Ubuntu 16.04 GUI media, it is not ZFS aware.  As you start the media, Select "Try Ubuntu", then open the terminal.  First activate Ubuntu's "universe" repository, then install the zfs tools.  We then create a pool and a ZVOL within that pool.  The example below is a single disk pool.  Feel free to create mirror or raidz(x) configurations if you wish.  Doing so is beyond the scope of this wiki.  Following the pool creation, we create 10G zvol within the pool.  This creates a block device that can be used just as a physical drive.
 
 ```
 $ sudo su
@@ -45,7 +45,7 @@ At the end of the install select "Continue testing"
 
 ## Copy your Ubuntu image to the ZFS filesystem
 
-Now you will mount your Zvol, create your ZFS filesystem, then rsync your Ubuntu install from the ZVOL to the zfs filesystem.  This example shows how to make a single filesystem for your system.  If you wish to have additional filesystems, for example /home, or /var, you can create them also before the rsync.  Doing so is beyond the scope of this wiki.
+Now you will mount your Zvol, create your ZFS filesystem, then rsync your Ubuntu install from the ZVOL to the zfs filesystem.  This example shows how to make a single filesystem for your system.  If you wish to have additional filesystems, for example /home or /var, you can create them also before the rsync.  Creation and setting mountpoints are beyond the scope of this wiki.
 
 In the terminal ("sudo su" again if you closed the previous window):
 ````
@@ -56,7 +56,7 @@ In the terminal ("sudo su" again if you closed the previous window):
 ````
 ## Prepare your ZFS filesystem copy of Ubuntu to be ZFS aware
 
-Your ZFS filesystem needs to have ZFS support added so it can understand itself after reboot. We connect the active /proc, /dev, and /sys mounts to the ZFS filesystem copy and chroot into it.  We give it a nameserver and then update the repositories and install zfs binaries.  Then, we instruct grub on how to create a functional grub.cfg kernel line.  Finally, we remove the root filesystem from fstab, since zfs does this mounting for us.
+Your ZFS filesystem needs to have ZFS support added so it can understand itself after reboot. We connect the active /proc, /dev, and /sys mounts to the ZFS filesystem copy and chroot into it.  We give it a nameserver, update the repositories, and install zfs binaries.  Then, we instruct grub on how to create a functional grub.cfg kernel line.  Finally, we remove the root filesystem from fstab, since zfs does this mounting for us.
 ````
 # for d in proc sys dev; do mount --bind /$d /alexandria/ROOT/ubuntu-1/$d; done
 # chroot /alexandria/ROOT/ubuntu-1
@@ -64,12 +64,12 @@ Your ZFS filesystem needs to have ZFS support added so it can understand itself 
 # apt-get update
 # apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu-1"
-# nano /etc/fstab         ## comment out the line for mounpoint "/"
+# nano /etc/fstab         ## comment out the line for mountpoint "/"
 ````
 
 ## Create a BIOS Grub partion and install Grub
 
-ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, you need to EFI boot with an EFI partition present, or legacy boot with a GRUB BIOS partition present.  The structure created by ZFS whole disk formatting will only allow for the latter to be done.  In this section, we create a tiny GRUB BIOS partition in an unused section at the beginning of the drive, create a symbolic link in /dev because grub misidentifies zfs disks, and finally update and install grub to the disk.  If you created a multi-disk pool, this should be repeat the "sgdisk" and "ln" commands for all the disks in the pool, the update-grub, followed by "grub-install" for all your disks, so they are all capable of being the boot drive.
+ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, you need to EFI boot with an EFI partition present, or legacy boot with a GRUB BIOS partition present.  The structure created by ZFS whole disk formatting will only allow for the latter to be done.  In this section, we create a tiny GRUB BIOS partition in an unused section at the beginning of the drive, create a symbolic link in /dev because grub misidentifies zfs disks, and finally update and install grub to the disk.  If you created a multi-disk pool, this should be repeat the "sgdisk" and "ln" commands for all the disks in the pool, then update-grub, followed by "grub-install" against all your disks, so they are all capable of being the boot drive.
 ````
 # sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-ST9999999999_10000000
 # ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000
