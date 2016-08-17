@@ -20,11 +20,11 @@ As you boot off fresh Ubuntu 16.04 GUI media, it is not ZFS aware.  As you start
 
 ```
 $ sudo su
-$ apt-add-repository universe
-$ apt-get update
-$ apt-get zfs-initramfs
-$ zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD alexandria /dev/disk/by-id/ata-ST9999999999_10000000
-$ zfs create -V 10G alexandria/ubuntu-temp
+# apt-add-repository universe
+# apt-get update
+# apt-get zfs-initramfs
+# zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD alexandria /dev/disk/by-id/ata-ST9999999999_10000000
+# zfs create -V 10G alexandria/ubuntu-temp
 ```
 
 ## Run the Ubiquity Installer
@@ -49,44 +49,44 @@ Now you will mount your Zvol, create your ZFS filesystem, then rsync your Ubuntu
 
 In the terminal ("sudo su" again if you closed the previous window):
 ````
-$ mount /dev/zd0p1 /mnt
-$ zfs create alexandria/ROOT
-$ zfs create alexandria/ROOT/ubuntu-1
-$ rsync -avPX /mnt/. /alexandria/ROOT/ubuntu-1/.
+# mount /dev/zd0p1 /mnt
+# zfs create alexandria/ROOT
+# zfs create alexandria/ROOT/ubuntu-1
+# rsync -avPX /mnt/. /alexandria/ROOT/ubuntu-1/.
 ````
 ## Prepare your ZFS filesystem copy of Ubuntu to be ZFS aware
 
 Your ZFS filesystem needs to have ZFS support added so it can understand itself after reboot. We connect the active /proc, /dev, and /sys mounts to the ZFS filesystem copy and chroot into it.  We give it a nameserver and then update the repositories and install zfs binaries.  Then, we instruct grub on how to create a functional grub.cfg kernel line.  Finally, we remove the root filesystem from fstab, since zfs does this mounting for us.
 ````
-$ for d in proc sys dev; do mount --bind /$d /alexandria/ROOT/ubuntu-1/$d; done
-$ chroot /alexandria/ROOT/ubuntu-1
-$ echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
-$ apt-get update
-$ apt-get install zfs-initramfs
-$ nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu-1"
-$ nano /etc/fstab         ## comment out the line for mounpoint "/"
+# for d in proc sys dev; do mount --bind /$d /alexandria/ROOT/ubuntu-1/$d; done
+# chroot /alexandria/ROOT/ubuntu-1
+# echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
+# apt-get update
+# apt-get install zfs-initramfs
+# nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu-1"
+# nano /etc/fstab         ## comment out the line for mounpoint "/"
 ````
 
 ## Create a BIOS Grub partion and install Grub
 
 ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, you need to EFI boot with an EFI partition present, or legacy boot with a GRUB BIOS partition present.  The structure created by ZFS whole disk formatting will only allow for the latter to be done.  In this section, we create a tiny GRUB BIOS partition in an unused section at the beginning of the drive, create a symbolic link in /dev because grub misidentifies zfs disks, and finally update and install grub to the disk.  If you created a multi-disk pool, this should be repeat the "sgdisk" and "ln" commands for all the disks in the pool, the update-grub, followed by "grub-install" for all your disks, so they are all capable of being the boot drive.
 ````
-$ sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-ST9999999999_10000000
-$ ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000
-$ update-grub
-$ grub-install /dev/disk/by-id/ata-ST9999999999_10000000
+# sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-ST9999999999_10000000
+# ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000
+# update-grub
+# grub-install /dev/disk/by-id/ata-ST9999999999_10000000
 ````
 ## Set Mountpoint and reboot
 We now exit the chroot, unmount the /dev, /sys, and /proc from /alexandria/ROOT/ubuntu-1, as well a /alexandria/ROOT/ubuntu-1 itself.  We set our ZFS filesystem's mountpoint variable to /, snapshot our filesystem (optional), unmount our Zvol, then export our pool, then finally reboot.
 
 ````
 exit
-$ umount -R /alexandria/ROOT/ubuntu-1
-$ zfs set mountpoint=/ alexandria/ROOT/ubuntu-1
-$ zfs snapshot alexandria/ROOT/ubuntu-1@pre-reboot
-$ umount /mnt
-$ zpool export alexandria
-$ shutdown -r 0
+# umount -R /alexandria/ROOT/ubuntu-1
+# zfs set mountpoint=/ alexandria/ROOT/ubuntu-1
+# zfs snapshot alexandria/ROOT/ubuntu-1@pre-reboot
+# umount /mnt
+# zpool export alexandria
+# shutdown -r 0
 ````
 ## Finish installation
 
@@ -101,5 +101,3 @@ $ sudo apt-get update
 $ sudo apt-get dist-upgrade
 $ sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot-updates
 ````
-
-
