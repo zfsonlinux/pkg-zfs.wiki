@@ -77,7 +77,7 @@ ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, y
 # grub-install /dev/disk/by-id/ata-ST9999999999_10000000
 ````
 ## Set Mountpoint and reboot
-We now exit the chroot, unmount the /dev, /sys, and /proc from /alexandria/ROOT/ubuntu-1, as well a /alexandria/ROOT/ubuntu-1 itself.  We set our ZFS filesystem's mountpoint variable to /, snapshot our filesystem (optional), unmount our Zvol, then export our pool, then finally reboot.
+We now exit the chroot, unmount the /dev, /sys, and /proc from /alexandria/ROOT/ubuntu-1, as well as /alexandria/ROOT/ubuntu-1 itself.  We set our ZFS filesystem's mountpoint variable to /, snapshot our filesystem (optional), unmount our Zvol, then export our pool, then finally reboot.
 
 ````
 exit
@@ -90,7 +90,7 @@ exit
 ````
 ## Finish installation
 
-Congratulations, you should have successfully booted Ubuntu 16.04 using ZFS.  The remaining steps are all optional.  We will do a post install snapshot, destroy the ZVOL used during the installation, and run ubuntu updates.  One caveat to this system is that anytime you do need to install or update grub (think kernel updates), you must have run "ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000" (and for any other disks in your pool) prior.  Again, this is because grub does not properly identify the zfs filesystem natively.  This will likely be fix in the future.
+Congratulations, you should have successfully booted Ubuntu 16.04 using ZFS.  The remaining steps are all optional.  We will do a post install snapshot, destroy the ZVOL used during the installation, and run ubuntu updates.  One caveat to this system is that anytime you do need to install or update grub (think kernel updates), you must have run "ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000" (and for any other disks in your pool) prior.  Again, this is because grub does not properly identify the zfs filesystem natively.  This will likely be fixed in the future.
 
 In terminal:
 ````
