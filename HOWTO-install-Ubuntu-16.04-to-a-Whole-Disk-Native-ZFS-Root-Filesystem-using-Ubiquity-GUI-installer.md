@@ -71,7 +71,7 @@ Your ZFS filesystem needs to have ZFS support added so it can understand itself 
 
 ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, you need to EFI boot with an EFI partition present, or legacy boot with a GRUB BIOS partition present.  The structure created by ZFS whole disk formatting will only allow for the latter to be done.  In this section, we create a tiny GRUB BIOS partition in an unused section at the beginning of the drive, create a symbolic link in /dev because grub misidentifies zfs disks, and finally update and install grub to the disk.  If you created a multi-disk pool, this should be repeat the "sgdisk" and "ln" commands for all the disks in the pool, then update-grub, followed by "grub-install" against all your disks, so they are all capable of being the boot drive.
 ````
-# sgdisk -a1 -n2:512:50M -t2:EF02 /dev/disk/by-id/ata-ST9999999999_10000000
+# sgdisk -a1 -n2:512:100M -t2:EF02 /dev/disk/by-id/ata-ST9999999999_10000000
 # ln -sf /dev/ata-ST9999999999_10000000-part1 /dev/ata-ST9999999999_10000000
 # update-grub
 # grub-install /dev/disk/by-id/ata-ST9999999999_10000000
