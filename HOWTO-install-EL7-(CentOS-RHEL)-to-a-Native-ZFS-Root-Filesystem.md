@@ -204,6 +204,7 @@ Command (? for help): w
 ```
 
 Repeat the above process for each of the disks you want to use in your ZFS pool.
+NOTE: grub may not be able to boot from bios_boot partitions beyond 2TB.   
 
 2.1.2.2 Create the raidz2 pool
 
