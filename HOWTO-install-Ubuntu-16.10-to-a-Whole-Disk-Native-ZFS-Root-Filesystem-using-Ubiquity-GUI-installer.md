@@ -92,7 +92,7 @@ exit
 ````
 ## Finish installation
 
-Congratulations, you should have successfully booted Ubuntu 16.04 using ZFS.  The remaining steps are all optional.  We will do a post install snapshot, destroy the ZVOL used during the installation, and run ubuntu updates.
+Congratulations, you should have successfully booted Ubuntu 16.10 using ZFS.  The remaining steps are all optional.  We will do a post install snapshot, destroy the ZVOL used during the installation, and run ubuntu updates.
 In terminal:
 ````
 $ sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot
