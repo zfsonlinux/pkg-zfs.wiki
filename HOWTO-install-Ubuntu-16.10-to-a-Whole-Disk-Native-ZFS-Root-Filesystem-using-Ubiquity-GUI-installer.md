@@ -82,7 +82,7 @@ ZFS whole disk formatting uses GPT partitioning.  In order to boot a GPT disk, y
 We now exit the chroot, unmount the /dev, /sys, and /proc from /alexandria/ROOT/ubuntu-1, as well as /alexandria/ROOT/ubuntu-1 itself.  We set our ZFS filesystem's mountpoint variable to /, snapshot our filesystem (optional), unmount our Zvol, then export our pool, then finally reboot.
 
 ````
-exit
+# exit
 # umount -R /alexandria/ROOT/ubuntu-1
 # zfs set mountpoint=/ alexandria/ROOT/ubuntu-1
 # zfs snapshot alexandria/ROOT/ubuntu-1@pre-reboot
