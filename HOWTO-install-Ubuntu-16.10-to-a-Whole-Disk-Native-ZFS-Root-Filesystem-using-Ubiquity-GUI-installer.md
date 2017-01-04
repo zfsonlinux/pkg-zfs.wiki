@@ -25,7 +25,7 @@ As you boot off fresh Ubuntu 16.10 GUI media, it is not ZFS aware.  As you start
 $ sudo su
 # apt-add-repository universe
 # apt-get update
-# apt-get zfs-initramfs
+# apt-get install zfs-initramfs
 # zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD alexandria /dev/disk/by-id/ata-ST9999999999_10000000
 # zfs create -V 10G alexandria/ubuntu-temp
 ```
