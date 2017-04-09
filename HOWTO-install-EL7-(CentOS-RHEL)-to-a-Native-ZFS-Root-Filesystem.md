@@ -99,6 +99,15 @@ errors: No known data errors
 lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VB82d42f66-76355b71-part3 -> sda3
 ```
 
+Another example (tested  on CentOS 7.3.1611):
+
+```
+zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 -O copies=2 -O acltype=posixacl -O xattr=sa -O utf8only=on -O atime=off -O relatime=on rpool 
+
+```
+
+If you set `acltype=posixacl` you should set also `xattr=sa` (because it works faster this way). Because only one partition is used I set `copies=2` (data will be copied twice). `relatime=on` will be in effect only when `atime=on` (I set `relatime=on` it just in case).
+
 2.1.2  Example for pool with raidz2
 
 2.1.2.1  Create the partition table
@@ -245,7 +254,9 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 
 2.2  Create the root dataset and copy the original root
 
-**_QUERY_**: in the Ubuntu 14.04 instructions, we utilize a sub-dataset called rpool/ROOT/ubuntu, why would we not (or should we not?) do similar for RHEL here? e.g. go with rpool/ROOT/rhel
+**_QUERY_**: in the Ubuntu 14.04 instructions, we utilize a sub-dataset called rpool/ROOT/ubuntu, why would we not (or should we not?) do similar for RHEL here? e.g. go with rpool/ROOT/rhel.
+
+**Answer** I don't know, but I tested it with CentOS 7.3.1611 and it works (however with one problem: it does not work with `grub2-install --boot-directory=/rpool/ROOT /dev/sda` executed inside `chroot /rpool/ROOT/`, it worked with `grub2-install --boot-directory=/boot /dev/sda`). If you want to use `rpool/ROOT/rhel` you should make another filesystem (`zfs create rpool/ROOT/rhel`), but I can't explain why this is (or not) practical. Maybe the benefit of using `rpool/ROOT/something` is something related to inheritance of options.
 
 ```
 # zfs create rpool/ROOT
@@ -304,6 +315,19 @@ GRUB_PRELOAD_MODULES="part_gpt zfs"
 # for dir in proc sys dev;do umount /rpool/ROOT/$dir;done
 ```
 
+If you don't want to make test boot from existing grub installation (2.5) don't type exit and unmount proc, sys and dev (see 2.6).
+
+If you got error `failed to get canonical path of  ...`:
+```
+# grub2-mkconfig -o /boot/grub2/grub.cfg
+/usr/sbin/grub2-probe: error: failed to get canonical path of ‘/dev/ata-VBOX_HARDDISK_VB713ce3de-be27d19e-part2’.
+```
+You can fix it with:
+```
+# cd /dev/
+# ln -s /dev/disk/by-id/* . -i
+```
+
 2.5  (Optional) Test boot from existing grub installation
 
 This is to make sure that your root fs, initrd, and grub config file is already setup. In case something goes wrong in this stage, you will still boot Fedora on ext4 by default.
@@ -318,19 +342,19 @@ This is to make sure that your root fs, initrd, and grub config file is already 
         * You can use ``Tab`` for file name completion if you don't remember the partition numbers or file names
     - Example for single vdev pool, mbr, zfs on ``/dev/sda3``
 
-		```
-grub> insmod part_msdos
-grub> insmod zfs
-grub> configfile (hd0,msdos3)/ROOT/fedora@/boot/grub/grub.cfg
-		```
+    ```
+    grub> insmod part_msdos
+    grub> insmod zfs
+    grub> configfile (hd0,msdos3)/ROOT/fedora@/boot/grub/grub.cfg
+    ```
 
     - Example for raidz2 pool, gpt, with ``/dev/sdb1`` as one of the vdevs
 
-		```
-grub> insmod part_gpt
-grub> insmod zfs
-grub> configfile (hd1,gpt1)/ROOT/fedora@/boot/grub/grub.cfg
-		```
+    ```
+    grub> insmod part_gpt
+    grub> insmod zfs
+    grub> configfile (hd1,gpt1)/ROOT/fedora@/boot/grub/grub.cfg
+    ```
 
 * It will display new grub menu, press ``Enter`` to boot the first entry
 * See **Step 4: verify you're on zfs root** to verify that it actually works
@@ -338,12 +362,29 @@ grub> configfile (hd1,gpt1)/ROOT/fedora@/boot/grub/grub.cfg
 
 2.6  Install the new grub
 
-2.6.1  Example for pool with single vdev
+If you did not rebooted you should execute the commands for installing grub (`grub2-install ...`) and rebuilding dracut (`dracut ...`) before to exit from `chroot /rpool/ROOT/`. If you already exited, you can return with:
 
-While installing grub, it is necssary for the device node names used by ZFS to be in /dev rather than /dev/disk/by-id.
+```
+# for dir in proc sys dev;do mount --bind /$dir /rpool/ROOT/$dir;done
+# chroot /rpool/ROOT/
+# grub2-install ....
+# dracut ...
+# exit
+# # for dir in proc sys dev;do umount /rpool/ROOT/$dir;done
+```
+
+If you rebooted and `/rpool/ROOT/` is mounted on `/`, there is no need to `chroot /rpool/ROOT/`.
+
+While installing grub, it is necessary for the device node names used by ZFS to be in /dev rather than /dev/disk/by-id.
 
 ```
 # cd /dev; ln -s /dev/disk/by-id/* .
+```
+
+2.6.1  Example for pool with single vdev
+
+```
+# grub2-install --boot-directory=/boot /dev/sda
 ```
 
 2.6.2  Example for pool with raidz2
@@ -354,7 +395,17 @@ Following the previous raidz2 example, /dev/sd[a-d]1 is the vdev, and grub will 
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/rpool/ROOT $d;done
 ```
 
+** The above example is maybe wrong ** For me it only worked with `--boot-directory=/boot` (command executed within the new root (before to exit from `chroot /rpool/ROOT/`)). With `--boot-directory=/rpool/ROOT`, executed from the old root (after exiting from `chroot /rpool/ROOT/`), it does not boot. It does not make sense to edit `/rpool/ROOT/etc/default/grub` and to execute grub2-install within old root.
+
+I think this is correct (executed within `chroot /rpool/ROOT/`):
+
+```
+# for d in /dev/sd[b-f];do grub2-install --boot-directory=/boot $d;done
+```
+
 2.7  Remove ``zpool.cache`` from ext4 root
+
+(Why "from ext4 root"? We are still within the `chroot /rpool/ROOT/`!)
 
 The presence of ``zpool.cache`` can speed up pool import, but it can also cause problems when the pool layout has changed. 
 
