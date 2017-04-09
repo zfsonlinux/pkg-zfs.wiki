@@ -431,6 +431,64 @@ Finally, rebuild the initramfs:
 # dracut -f -v /boot/initramfs-$(uname -r).img $(uname -r)
 ```
 
+*BUG!* In my system (CentOS 7.3.1611) the above command was not enough. My GRUB menu looks like this:
+
+<img src="https://i.imgur.com/hx0XjvR.png" />
+
+It does not boot when I select the first element of the menu:
+
+<img src="https://i.imgur.com/ClQTBEv.png" />
+
+However, it works when I select the second element from the menu.
+
+The problem is that:
+
+```
+# uname -r
+3.10.0-514.el7.x86_64
+```
+
+and when I type:
+
+```
+# dracut -f -v /boot/initramfs-$(uname -r).img $(uname -r)
+```
+
+actually is executed this:
+
+```
+# dracut -f -v /boot/initramfs-3.10.0-514.el7.x86_64.img 3.10.0-514.el7.x86_64
+```
+In order system to be bootable when the first element of the menu (default) is selected, the `dracut` command should be executed *also* with these parameters:
+
+```
+# dracut -f -v /boot/initramfs-3.10.0-514.10.2.el7.x86_64.img 3.10.0-514.10.2.el7.x86_64
+```
+
+You can find the correct number using this command (look at the numbers after the "vmlinuz-" on the first line):
+
+```
+# grep ZFS /boot/grub2/grub.cfg 
+	linux16 /ROOT@/boot/vmlinuz-3.10.0-514.10.2.el7.x86_64 root=ZFS=rpool/ROOT ro rhgb quiet 
+	linux16 /ROOT@/boot/vmlinuz-3.10.0-514.el7.x86_64 root=ZFS=rpool/ROOT ro rhgb quiet 
+	linux16 /ROOT@/boot/vmlinuz-0-rescue-4a06423a8b17417bb13254434dfc077c root=ZFS=rpool/ROOT ro rhgb quiet
+```
+
+or look at the output of the `grub2-mkconfig` command you wrote before (look at the numbers after the "vmlinuz-" on the first line):
+
+```
+[root@localhost /]# grub2-mkconfig -o /boot/grub2/grub.cfg
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-3.10.0-514.10.2.el7.x86_64
+Found initrd image: /boot/initramfs-3.10.0-514.10.2.el7.x86_64.img
+Found linux image: /boot/vmlinuz-3.10.0-514.el7.x86_64
+Found initrd image: /boot/initramfs-3.10.0-514.el7.x86_64.img
+Found linux image: /boot/vmlinuz-0-rescue-4a06423a8b17417bb13254434dfc077c
+Found initrd image: /boot/initramfs-0-rescue-4a06423a8b17417bb13254434dfc077c.img
+done
+```
+
+
 2.8  Reboot
 
 ```
