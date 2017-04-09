@@ -284,7 +284,7 @@ You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu durin
 #GRUB_HIDDEN_TIMEOUT=0
 ```
 
-Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``:
+Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX`` (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
 
 Old line:
 
@@ -300,7 +300,7 @@ GRUB_CMDLINE_LINUX="rhgb quiet boot=zfs root=ZFS=rpool/ROOT"
 
 **_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for RHEL here?. no rpool, and instead of "bootfs" we have "root"?
 
-Add part_gpt and zfs grub modules to ``GRUB_PRELOAD_MODULES``
+Add part_gpt and zfs grub modules to ``GRUB_PRELOAD_MODULES`` (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
 
 ```
 GRUB_PRELOAD_MODULES="part_gpt zfs"
@@ -421,7 +421,7 @@ The presence of ``zpool.cache`` can speed up pool import, but it can also cause 
 # rm /etc/zfs/zpool.cache
 ```
 
-Add zfs to the list of modules dracut should include by default to /etc/dracut.conf (this is why you need to install zfs-dracut package mentioned early on):
+Add zfs to the list of modules dracut should include by default to /etc/dracut.conf (this is why you need to install zfs-dracut package mentioned early on) (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
 ```
 add_dracutmodules+="zfs"
 ```
@@ -465,7 +465,7 @@ In order system to be bootable when the first element of the menu (default) is s
 # dracut -f -v /boot/initramfs-3.10.0-514.10.2.el7.x86_64.img 3.10.0-514.10.2.el7.x86_64
 ```
 
-You can find the correct number using this command (look at the numbers after the "vmlinuz-" on the first line):
+You can find the correct version string using this command (look at the string after the "vmlinuz-" on the first line):
 
 ```
 # grep ZFS /boot/grub2/grub.cfg 
@@ -474,7 +474,7 @@ You can find the correct number using this command (look at the numbers after th
 	linux16 /ROOT@/boot/vmlinuz-0-rescue-4a06423a8b17417bb13254434dfc077c root=ZFS=rpool/ROOT ro rhgb quiet
 ```
 
-or look at the output of the `grub2-mkconfig` command you wrote before (look at the numbers after the "vmlinuz-" on the first line):
+or look at the output of the `grub2-mkconfig` command you wrote before (look at the string after the "vmlinuz-" on the first line):
 
 ```
 [root@localhost /]# grub2-mkconfig -o /boot/grub2/grub.cfg
