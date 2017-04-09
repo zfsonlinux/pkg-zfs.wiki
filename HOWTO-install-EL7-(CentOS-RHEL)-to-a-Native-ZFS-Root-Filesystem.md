@@ -284,10 +284,18 @@ You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu durin
 #GRUB_HIDDEN_TIMEOUT=0
 ```
 
-Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``
+Next, add zfs boot parameter to ``GRUB_CMDLINE_LINUX``:
+
+Old line:
 
 ```
-GRUB_CMDLINE_LINUX="boot=zfs root=ZFS=rpool/ROOT
+GRUB_CMDLINE_LINUX="rhgb quiet"
+```
+
+After adding `boot=zfs root=ZFS=rpool/ROOT`:
+
+```
+GRUB_CMDLINE_LINUX="rhgb quiet boot=zfs root=ZFS=rpool/ROOT"
 ```
 
 **_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for RHEL here?. no rpool, and instead of "bootfs" we have "root"?
