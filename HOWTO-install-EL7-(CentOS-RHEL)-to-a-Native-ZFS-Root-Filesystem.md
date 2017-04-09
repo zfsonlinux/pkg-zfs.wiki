@@ -395,7 +395,7 @@ Following the previous raidz2 example, /dev/sd[a-d]1 is the vdev, and grub will 
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/rpool/ROOT $d;done
 ```
 
-** The above example is maybe wrong ** For me it only worked with `--boot-directory=/boot` (command executed within the new root (before to exit from `chroot /rpool/ROOT/`)). With `--boot-directory=/rpool/ROOT`, executed from the old root (after exiting from `chroot /rpool/ROOT/`), it does not boot. It does not make sense to edit `/rpool/ROOT/etc/default/grub` and to execute grub2-install within old root.
+**The above example is maybe wrong.** For me it only worked with `--boot-directory=/boot` (command executed within the new root (before to exit from `chroot /rpool/ROOT/`)). With `--boot-directory=/rpool/ROOT`, executed from the old root (after exiting from `chroot /rpool/ROOT/`), it does not boot. It does not make sense to edit `/rpool/ROOT/etc/default/grub` and to execute grub2-install within old root.
 
 I think this is correct (executed within `chroot /rpool/ROOT/`):
 
