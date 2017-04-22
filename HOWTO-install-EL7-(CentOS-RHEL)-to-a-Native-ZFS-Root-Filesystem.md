@@ -502,3 +502,6 @@ Make sure current root is on zfs
 Filesystem         Size  Used Avail Use% Mounted on
 rpool/ROOT     7.5G  823M  6.7G  11% /
 ```
+
+### Videos of example installation
+* [Installing CentOS on a ZFS root filesystem on virtual server with one disk](https://www.youtube.com/watch?v=JbkDr6Sl6zQ)
