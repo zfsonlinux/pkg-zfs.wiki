@@ -32,7 +32,7 @@ These instructions were adapted from [the original HOWTO](HOWTO-install-Ubuntu-1
 
 All commands must be run as root.
 
-1.1 Install EL7 on a eparate hard disk/USB disk that will NOT be part of the ZFS pool.
+1.1 Install EL7 on a separate hard disk/USB disk that will NOT be part of the ZFS pool.
 
 EL7 installation process is not covered here, and should be pretty straight forward.
 * NOTE: You must be running the latest (yum/dnf update) before proceeding
