@@ -44,7 +44,7 @@ If you want zfs-only setup without any other partitions, the easiest way would b
 1.2 Install zfs
 
 
-Install zfs as per the [instructions on the ZoL site] (http://zfsonlinux.org/epel.html)
+Install zfs as per the [instructions on the ZoL site] (https://github.com/zfsonlinux/zfs/wiki/RHEL-%26-CentOS)
 As a final step, install the zfs-dracut package:
 ```
 # yum install zfs-dracut
