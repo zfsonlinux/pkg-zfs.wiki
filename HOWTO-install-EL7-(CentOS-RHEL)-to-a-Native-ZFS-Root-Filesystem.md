@@ -178,7 +178,7 @@ Hex code or GUID (L to show codes, Enter = 8300): ef02
 Changed type of partition to 'BIOS boot partition'
 
 Command (? for help): n
-Partition number (1-128, default 1): p
+Partition number (1-128, default 1): 
 First sector (34-487348223, default = 2048) or {+-}size{KMGTP}: 
 Last sector (2048-487348223, default = 487348223) or {+-}size{KMGTP}: 
 Current type is 'Linux filesystem'
