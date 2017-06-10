@@ -37,8 +37,8 @@ All commands must be run as root.
 EL7 installation process is not covered here, and should be pretty straight forward.
 * NOTE: You must be running the latest (yum/dnf update) before proceeding
  
-If you want zfs-only setup without any other partitions, the easiest way would be to install ubuntu-on-ext4 on a USB disk first, boot from there, and then manually create partitions on the hard disk that will be used by zfs later. Remember to leave some space for grub:
-* Using GPT necessitates creation of a small partition on the end for bios grub partition (see raidz2 example later in this howto)
+If you want zfs-only setup without any other partitions, the easiest way would be to install ubuntu-on-ext4 on a USB disk first, boot from there, and then manually create partitions on the hard disk that will be used by zfs later. Remember to leave some space for GRUB:
+* Using GPT necessitates creation of a small partition on the end for BIOS GRUB partition (see raidz2 example later in this howto)
 
 
 1.2 Install zfs
@@ -71,7 +71,7 @@ Run ``udevadm trigger`` afterwards to make sure that the new udev rule is run.
 
 2.1.1  Example for pool with single vdev
 
-Create zpool with only grub-supported features enabled
+Create zpool with only GRUB-supported features enabled
 
 ```
 # zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 rpool /dev/sda3
@@ -114,7 +114,7 @@ If you set `acltype=posixacl` you should set also `xattr=sa` (because it works f
 
 In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will not be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``2.1.2.2``.
 
-We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as a vdev, and in a GPT setup, it will also be used by grub. The final goal is to set each disk up so that it looks like this (example shown for one disk, /dev/sdb):
+We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as a vdev, and in a GPT setup, it will also be used by GRUB. The final goal is to set each disk up so that it looks like this (example shown for one disk, /dev/sdb):
 
 ```
 # gdisk /dev/sdb
@@ -213,11 +213,11 @@ Command (? for help): **w**
 ```
 
 Repeat the above process for each of the disks you want to use in your ZFS pool.
-NOTE: grub may not be able to boot from bios_boot partitions beyond 2TB.   
+NOTE: GRUB may not be able to boot from bios_boot partitions beyond 2TB.   
 
 2.1.2.2 Create the raidz2 pool
 
-From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions. The zpool must be created with only grub-supported features enabled
+From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions. The zpool must be created with only GRUB-supported features enabled
 
 ```
 # zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
@@ -276,9 +276,9 @@ If you still have swap on the same partition, you can leave swap entry enabled. 
 /dev/sda1 none            swap    sw              0       0
 ```
 
-2.3  Edit new grub config on ``/rpool/ROOT/etc/default/grub``
+2.3  Edit new GRUB config on ``/rpool/ROOT/etc/default/grub``
 
-You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get grub menu during boot. This is needed to be able to select other boot entries.
+You might need to comment-out ``GRUB_HIDDEN_TIMEOUT`` so you get GRUB menu during boot. This is needed to be able to select other boot entries.
 
 ```
 #GRUB_HIDDEN_TIMEOUT=0
@@ -300,13 +300,13 @@ GRUB_CMDLINE_LINUX="rhgb quiet boot=zfs root=ZFS=rpool/ROOT"
 
 **_QUERY_**: in the Ubuntu 14.04 instructions, we go with: "boot=zfs rpool=rpool bootfs=rpool/ROOT/ubuntu", why is it different for RHEL here?. no rpool, and instead of "bootfs" we have "root"?
 
-Add part_gpt and zfs grub modules to ``GRUB_PRELOAD_MODULES`` (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
+Add part_gpt and zfs GRUB modules to ``GRUB_PRELOAD_MODULES`` (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
 
 ```
 GRUB_PRELOAD_MODULES="part_gpt zfs"
 ```
 
-2.4  Generate new grub config, and verify it has the correct root entry
+2.4  Generate new GRUB config, and verify it has the correct root entry
 
 ```
 # for dir in proc sys dev;do mount --bind /$dir /rpool/ROOT/$dir;done
@@ -323,7 +323,7 @@ GRUB_PRELOAD_MODULES="part_gpt zfs"
 # for dir in proc sys dev;do umount /rpool/ROOT/$dir;done
 ```
 
-If you don't want to make test boot from existing grub installation (2.5) don't type exit and unmount proc, sys and dev (see 2.6).
+If you don't want to make test boot from existing GRUB installation (2.5) don't type exit and unmount proc, sys and dev (see 2.6).
 
 If you get the error `failed to get canonical path of  ...` when doing `grub2-mkconfig`:
 ```
@@ -370,7 +370,7 @@ This is to make sure that your root fs, initrd, and grub config file is already 
 
 2.6  Install GRUB onto the new BIOS boot partition/s
 
-If you did not rebooted you should execute the commands for installing grub (`grub2-install ...`) and rebuilding dracut (`dracut ...`) before to exit from `chroot /rpool/ROOT/`. If you already exited, you can return with:
+If you did not rebooted you should execute the commands for installing GRUB (`grub2-install ...`) and rebuilding dracut (`dracut ...`) before to exit from `chroot /rpool/ROOT/`. If you already exited, you can return with:
 
 ```
 # for dir in proc sys dev;do mount --bind /$dir /rpool/ROOT/$dir;done
@@ -379,7 +379,7 @@ If you did not rebooted you should execute the commands for installing grub (`gr
 
 If you rebooted and `/rpool/ROOT/` is mounted on `/`, there is no need to `chroot /rpool/ROOT/`.
 
-While installing grub, it is necessary for the device node names used by ZFS to be in /dev rather than /dev/disk/by-id.
+While installing GRUB, it is necessary for the device node names used by ZFS to be in /dev rather than /dev/disk/by-id.
 
 ```
 # cd /dev; ln -s /dev/disk/by-id/* .
@@ -395,7 +395,7 @@ Now let's install GRUB onto our new BIOS boot partition/s.
 
 2.6.2  Example for pool with raidz2
 
-Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will be installed on on all disks (/dev/sd[b-f]).
+Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and GRUB will be installed on on all disks (/dev/sd[b-f]).
 
 ```
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/boot $d;done
