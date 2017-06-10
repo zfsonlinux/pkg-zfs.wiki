@@ -114,7 +114,7 @@ If you set `acltype=posixacl` you should set also `xattr=sa` (because it works f
 
 In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will not be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``2.1.2.2``.
 
-We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as a vdev. On GPT setup, it will also be used by grub. The final goal is to set each disk up so that it looks like this (example shown for one disk, /dev/sdb):
+We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as a vdev, and in a GPT setup, it will also be used by grub. The final goal is to set each disk up so that it looks like this (example shown for one disk, /dev/sdb):
 
 ```
 # gdisk /dev/sdb
@@ -368,17 +368,13 @@ This is to make sure that your root fs, initrd, and grub config file is already 
 * See **Step 4: verify you're on zfs root** (`mount |grep ' / '`) to verify that it actually works
 * Reboot, then proceed to Step 2.6.
 
-2.6  Install the new grub
+2.6  Install GRUB onto the new BIOS boot partition/s
 
 If you did not rebooted you should execute the commands for installing grub (`grub2-install ...`) and rebuilding dracut (`dracut ...`) before to exit from `chroot /rpool/ROOT/`. If you already exited, you can return with:
 
 ```
 # for dir in proc sys dev;do mount --bind /$dir /rpool/ROOT/$dir;done
 # chroot /rpool/ROOT/
-# grub2-install ....
-# dracut ...
-# exit
-# # for dir in proc sys dev;do umount /rpool/ROOT/$dir;done
 ```
 
 If you rebooted and `/rpool/ROOT/` is mounted on `/`, there is no need to `chroot /rpool/ROOT/`.
@@ -388,6 +384,8 @@ While installing grub, it is necessary for the device node names used by ZFS to 
 ```
 # cd /dev; ln -s /dev/disk/by-id/* .
 ```
+
+Now let's install GRUB onto our new BIOS boot partition/s.
 
 2.6.1  Example for pool with single vdev
 
@@ -482,9 +480,10 @@ The presence of ``zpool.cache`` can speed up pool import, but it can also cause 
 # rm /etc/zfs/zpool.cache
 ```
 
-2.8  Reboot
+2.8  Exit the chroot and reboot
 
 ```
+# exit
 # reboot
 ```
 
