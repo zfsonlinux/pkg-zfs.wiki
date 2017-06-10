@@ -114,10 +114,10 @@ If you set `acltype=posixacl` you should set also `xattr=sa` (because it works f
 
 In this example, 5 disks (``/dev/sd[b-f]``) will be used by zfs. It will not be used for anything else (e.g. swap, another OS, etc). If you have an existing disk/partition setup, go straight to ``2.1.2.2``.
 
-We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as vdev. On GPT setup, it will also be used by grub. Setup your disk so it looks like this:
+We need to create the partition table manually since grub-probe does not support whole-disk pools. On each disk, the first partition will be used by zfs. The second small partition at the end is necessary to prevent zfs from incorrectly detecting the whole disk as a vdev. On GPT setup, it will also be used by grub. The final goal is to set each disk up so that it looks like this (example shown for one disk, /dev/sdb):
 
 ```
-# gdisk /dev/sda
+# gdisk /dev/sdb
 GPT fdisk (gdisk) version 0.8.6
 
 Partition table scan:
@@ -128,7 +128,7 @@ Partition table scan:
 
 Found valid GPT with protective MBR; using GPT.
 
-Command (? for help): p
+Command (? for help): **p**
 Disk /dev/sda: 488397168 sectors, 232.9 GiB
 Logical sector size: 512 bytes
 Disk identifier (GUID): 948B55B3-300A-4610-A9D0-022FD36BD186
@@ -142,10 +142,10 @@ Number  Start (sector)    End (sector)  Size       Code  Name
    9       487348224       488397134   512.2 MiB   EF02  BIOS boot partition
 ```
 
-If you want to use GPT label, and your zfs disks are ``sda-sdd``, you can follow the following script.
+If you want to use GPT labels, and your zfs disks are ``sdb-sdf``, you can follow the following script (example only shown for one disk, /dev/sdb).
 
 ```
-# gdisk /dev/sda
+# gdisk /dev/sdb
 GPT fdisk (gdisk) version 0.8.6
 
 Partition table scan:
@@ -155,7 +155,7 @@ Partition table scan:
   GPT: present
 
 Found valid GPT with protective MBR; using GPT.
-Command (? for help): p
+Command (? for help): **p**
 Disk /dev/sda: 488397168 sectors, 232.9 GiB
 Logical sector size: 512 bytes
 Disk identifier (GUID): 948B55B3-300A-4610-A9D0-022FD36BD186
@@ -166,29 +166,29 @@ Total free space is 488397101 sectors (232.9 GiB)
 
 Number  Start (sector)    End (sector)  Size       Code  Name
 
-Command (? for help): n
-Partition number (1-128, default 1): 9
-First sector (34-488397134, default = 2048) or {+-}size{KMGTP}: -512M
+Command (? for help): **n**
+Partition number (1-128, default 1): **9**
+First sector (34-488397134, default = 2048) or {+-}size{KMGTP}: **-512M**
 Information: Moved requested sector from 487348558 to 487348224 in
 order to align on 2048-sector boundaries.
 Use 'l' on the experts' menu to adjust alignment
 Last sector (487348224-488397134, default = 488397134) or {+-}size{KMGTP}: 
 Current type is 'Linux filesystem'
-Hex code or GUID (L to show codes, Enter = 8300): ef02
+Hex code or GUID (L to show codes, Enter = 8300): **ef02**
 Changed type of partition to 'BIOS boot partition'
 
-Command (? for help): n
+Command (? for help): **n**
 Partition number (1-128, default 1): 
 First sector (34-487348223, default = 2048) or {+-}size{KMGTP}: 
 Last sector (2048-487348223, default = 487348223) or {+-}size{KMGTP}: 
 Current type is 'Linux filesystem'
-Hex code or GUID (L to show codes, Enter = 8300): bf01
+Hex code or GUID (L to show codes, Enter = 8300): **bf01**
 Changed type of partition to 'Solaris /usr & Mac ZFS'
 
-Command (? for help): x
+Command (? for help): **x**
 
-Expert command (? for help): a
-Partition number (1-9): 9
+Expert command (? for help): **a**
+Partition number (1-9): **9**
 Known attributes are:
 0: system partition
 1: hide from EFI
@@ -200,16 +200,16 @@ Known attributes are:
 Attribute value is 0000000000000000. Set fields are:
   No fields set
 
-Toggle which attribute field (0-63, 64 or <Enter> to exit): 2
+Toggle which attribute field (0-63, 64 or <Enter> to exit): **2**
 Have enabled the 'legacy BIOS bootable' attribute.
 Attribute value is 0000000000000004. Set fields are:
 2 (legacy BIOS bootable)
 
 Toggle which attribute field (0-63, 64 or <Enter> to exit): 
 
-Expert command (? for help): m
+Expert command (? for help): **m**
 
-Command (? for help): w
+Command (? for help): **w**
 ```
 
 Repeat the above process for each of the disks you want to use in your ZFS pool.
@@ -217,7 +217,7 @@ NOTE: grub may not be able to boot from bios_boot partitions beyond 2TB.
 
 2.1.2.2 Create the raidz2 pool
 
-From the example above, the vdevs are ``/dev/sd[a-d]1``. Adjust as appropriate if you create your own partitions. The zpool must be created with only grub-supported features enabled
+From the example above, the vdevs are ``/dev/sd[b-f]1``. Adjust as appropriate if you create your own partitions. The zpool must be created with only grub-supported features enabled
 
 ```
 # zpool create -d -o feature@async_destroy=enabled -o feature@empty_bpobj=enabled -o feature@lz4_compress=enabled -o ashift=12 -O compression=lz4 rpool raidz2 /dev/sd[b-f]1
@@ -397,7 +397,7 @@ While installing grub, it is necessary for the device node names used by ZFS to 
 
 2.6.2  Example for pool with raidz2
 
-Following the previous raidz2 example, /dev/sd[a-d]1 is the vdev, and grub will be installed on on all disks (/dev/sd[a-d]).
+Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will be installed on on all disks (/dev/sd[b-f]).
 
 ```
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/boot $d;done
