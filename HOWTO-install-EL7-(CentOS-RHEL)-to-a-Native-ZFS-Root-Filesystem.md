@@ -325,7 +325,7 @@ GRUB_PRELOAD_MODULES="part_gpt zfs"
 
 If you don't want to make test boot from existing grub installation (2.5) don't type exit and unmount proc, sys and dev (see 2.6).
 
-If you got error `failed to get canonical path of  ...`:
+If you got the error `failed to get canonical path of  ...` when using `grub2-mkconfig`:
 ```
 # grub2-mkconfig -o /boot/grub2/grub.cfg
 /usr/sbin/grub2-probe: error: failed to get canonical path of ‘/dev/ata-VBOX_HARDDISK_VB713ce3de-be27d19e-part2’.
@@ -365,7 +365,7 @@ This is to make sure that your root fs, initrd, and grub config file is already 
     ```
 
 * It will display new grub menu, press ``Enter`` to boot the first entry
-* See **Step 4: verify you're on zfs root** to verify that it actually works
+* See **Step 4: verify you're on zfs root** (`mount |grep ' / '`) to verify that it actually works
 * Reboot, then proceed to Step 2.6.
 
 2.6  Install the new grub
