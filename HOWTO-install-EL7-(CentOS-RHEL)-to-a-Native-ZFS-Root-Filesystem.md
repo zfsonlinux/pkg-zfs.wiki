@@ -403,15 +403,7 @@ Following the previous raidz2 example, /dev/sd[b-f]1 is the vdev, and grub will 
 # for d in /dev/sd[b-f];do grub2-install --boot-directory=/boot $d;done
 ```
 
-2.7  Remove ``zpool.cache`` from ext4 root
-
-(Why "from ext4 root"? We are still within the `chroot /rpool/ROOT/`!)
-
-The presence of ``zpool.cache`` can speed up pool import, but it can also cause problems when the pool layout has changed. 
-
-```
-# rm /etc/zfs/zpool.cache
-```
+2.6.3  Build a new initramfs image with ZFS support
 
 Add zfs to the list of modules dracut should include by default to /etc/dracut.conf (this is why you need to install zfs-dracut package mentioned early on) (_tested it with CentOS 7.3.1611 and confirmed that there is no need to do this, maybe it was needed in old versions_):
 ```
@@ -480,6 +472,15 @@ Found initrd image: /boot/initramfs-0-rescue-4a06423a8b17417bb13254434dfc077c.im
 done
 ```
 
+2.7  Remove ``zpool.cache`` from ext4 root
+
+(Why "from ext4 root"? We are still within the `chroot /rpool/ROOT/`!)
+
+The presence of ``zpool.cache`` can speed up pool import, but it can also cause problems when the pool layout has changed. 
+
+```
+# rm /etc/zfs/zpool.cache
+```
 
 2.8  Reboot
 
