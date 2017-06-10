@@ -353,7 +353,7 @@ This is to make sure that your root fs, initrd, and grub config file is already 
     ```
     grub> insmod part_msdos
     grub> insmod zfs
-    grub> configfile (hd0,msdos3)/ROOT/fedora@/boot/grub/grub.cfg
+    grub> configfile (hd0,msdos3)/ROOT/@/boot/grub2/grub.cfg
     ```
 
     - Example for raidz2 pool, gpt, with ``/dev/sdb1`` as one of the vdevs
@@ -361,7 +361,7 @@ This is to make sure that your root fs, initrd, and grub config file is already 
     ```
     grub> insmod part_gpt
     grub> insmod zfs
-    grub> configfile (hd1,gpt1)/ROOT/fedora@/boot/grub/grub.cfg
+    grub> configfile (hd1,gpt1)/ROOT/@/boot/grub2/grub.cfg
     ```
 
 * It will display new grub menu, press ``Enter`` to boot the first entry
