@@ -511,4 +511,4 @@ rpool/ROOT     7.5G  823M  6.7G  11% /
 * [Installing CentOS on a ZFS root filesystem on virtual server with one disk](https://www.youtube.com/watch?v=JbkDr6Sl6zQ)
 ### This bug is appearing when using kmod-zfs
 * [CentOS not booting after 'yum update' (using zfs-kmod)](https://rootvideochannel.blogspot.com/2017/10/centos-not-booting-after-yum-update.html) - It looks like the bug is appearing only when using kmod-zfs. I tried to migrate to zfs-dkms [like described here](https://rootvideochannel.blogspot.bg/2017/11/migrating-from-kmod-zfs-to-zfs-dkms-on.html) and it works. I found anecdotal evidence on Reddit that it works with zfs-dkms without problems.
-
+* [Verify that the kernel module zfs.ko is included in the initramfs image with this bash script](https://rootvideochannel.blogspot.com/2017/11/verify-that-kernel-module-zfsko-is.html) - you should not expect that all of your kernels will boot the system if you are using kmod-zfs.
