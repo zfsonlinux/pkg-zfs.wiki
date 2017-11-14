@@ -2,6 +2,7 @@
 
 **Note** 
 - zfs repositories have been upgraded to ``0.6.5.2`` which has known incompatibilities with upstream grub. Do **NOT** run ``zpool upgrade rpool`` as it could cause unbootable system
+- Make sure you are using the correct repository version (change it if needed **before** to run 'yum update' - it's in the '/etc/yum.repos.d/zfs.repo' file on multiple lines) and the zfs.ko kernel module is present in the initramfs image of the default kernel. [Do not reboot until you are sure that the default kernel in the Grub menu is ok.](#this-bug-is-appearing-when-using-kmod-zfs)
 
 ---
 
