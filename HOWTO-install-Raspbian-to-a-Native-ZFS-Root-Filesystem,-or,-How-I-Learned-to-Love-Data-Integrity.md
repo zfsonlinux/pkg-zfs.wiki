@@ -160,6 +160,9 @@ ALERT!  ZFS=rastank/raspbian-stretch does not exist.  Dropping to a shell!
 
 sh: 2: zpool: not found
 
+### Tell dkms to build and install the missing zfs module:
+`sudo dkms install zfs/0.7.6 -k 4.14.34-v7+`
+
 ### ZFS cache file out of date or drive is missing:
 
 Command: /sbin/zpool import -c /etc/zfs/zpool.cache -N   'rastank'
