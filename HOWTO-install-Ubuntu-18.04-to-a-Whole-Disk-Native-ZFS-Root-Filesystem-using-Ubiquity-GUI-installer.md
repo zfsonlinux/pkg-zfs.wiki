@@ -19,13 +19,11 @@ It is best practice, to use devices found in "/dev/disk/by-id/", not "/dev/" whe
 # The Process
 ## Install ZFS packages to the install environment
 
-Initially, Ubuntu 18.04 LiveCD media is not ZFS aware.  As you start the media, Select "Try Ubuntu", then open the terminal.  First activate Ubuntu's "universe" repository, then install the zfs tools.  Then, create a pool and a ZVOL within that pool.  The example below is a single disk pool.  Feel free to create mirror(s) or raidz(x) configurations if you wish.  Doing so is beyond the scope of this wiki.  The ZVOL is a block device that can be used just as a physical drive.  Finally, we execute the Ubiquity installer.
+Initially, Ubuntu 18.04 LiveCD media is not ZFS aware.  As you start the media, Select "Try Ubuntu", then open the terminal.  First, install the zfs tools, then create a pool and a ZVOL within that pool.  The example below is a single disk pool.  Feel free to create mirror(s) or raidz(x) configurations if you wish.  Doing so is beyond the scope of this wiki.  The ZVOL is a block device that can be used just as a physical drive.  Finally, we execute the Ubiquity installer.
 
 ```
 Open Terminal (Ctrl+Alt+T)
 $ sudo su
-# apt-add-repository universe
-# apt update
 # apt install -y zfs-initramfs
 # zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD -O recordsize=1M -O xattr=sa alexandria /dev/disk/by-id/ata-ST9999999999_10000000
 # zfs create -V 10G alexandria/ubuntu-temp
