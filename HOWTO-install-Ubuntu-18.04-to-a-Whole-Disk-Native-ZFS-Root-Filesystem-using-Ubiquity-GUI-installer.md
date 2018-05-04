@@ -24,7 +24,7 @@ Initially, Ubuntu 18.04 LiveCD media is not ZFS aware.  As you start the media, 
 ```
 Open Terminal (Ctrl+Alt+T)
 $ sudo su
-# apt install -y zfs-utils
+# apt install -y zfsutils
 # zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD -O recordsize=1M -O xattr=sa alexandria /dev/disk/by-id/ata-ST9999999999_10000000
 # zfs create -V 10G alexandria/ubuntu-temp
 # ubiquity --no-bootloader
