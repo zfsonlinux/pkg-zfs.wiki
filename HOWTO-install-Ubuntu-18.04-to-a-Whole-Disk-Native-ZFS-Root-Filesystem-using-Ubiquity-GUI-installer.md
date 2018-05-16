@@ -31,8 +31,12 @@ $ sudo su
 ```
 
 ## Configuring the Ubiquity Installer
-
-Choose any options you wish until you get to the "Installation Type" screen and select "Erase disk and install Ubuntu" and "Continue".  In the next screen, change the "Select drive:" dropdown to "/dev/zd0 - 10.7 GB Unknown" and click "Install Now".  A popup appears summarizing choices and asking "Write the changes to disks?".  Click "Continue" again.  At this point continue through the installer normally (selecting location, user, and computer info).  Finally, a message comes up "Installation Complete".  Click the "Continue Testing" Button.
+1. Choose any options you wish until you get to the 'Installation Type' screen.
+2. Select 'Erase disk and install Ubuntu' and click 'Continue'.
+3. Change the 'Select drive:' dropdown to '/dev/zd0 - 10.7 GB Unknown' and click 'Install Now'.
+4. A popup summarizes your choices and asks 'Write the changes to disks?".  Click 'Continue'.
+5. At this point continue through the installer normally.
+6. Finally, a message comes up 'Installation Complete'.  Click the 'Continue Testing'.
 
 ## Copy your Ubuntu image to the ZFS filesystem
 
