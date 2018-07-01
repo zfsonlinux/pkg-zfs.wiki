@@ -25,22 +25,21 @@ $ sudo su
 # apt-get install zfs-initramfs
 # zpool create -f -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD alexandria /dev/disk/by-id/ata-ST9999999999_10000000
 # zfs create -V 10G alexandria/ubuntu-temp
+# ubiquity --no-bootloader
 ```
 
-## Run the Ubiquity Installer
-
-From the desktop of the GUI, Start the "Install Ubuntu"
+## Configuring the Ubiquity Installer
 
 Choose any options you wish until you get to the "Installation Type" screen and select "Something Else"
 
-Listed in the drive section, you will see "/dev/zd0".  Select it and choose "New Partition Table".
+Listed in the drive section, you will see "/dev/zd0".  Select it and choose "New Partition Table...".
+"Continue" through the "Create new empty partition table on this device?" message.
 Then, Select /dev/zd0 Free Space and press the "+" button.
-Select EXT4 and mountpoint=/
-In the Bootloader dropdown, select "/dev/zd0"
-Press "Install Now"
+Select "Use As: Ext4 journaling file system" and "Mount point: /", then click "OK"
+Click "Install Now"
+Acknowledge "Write the changes to disks?" dialog by clicking "Continue"
 
-Additional Screens will come up such as timezone and user account creation.  Complete these with your information.
-Eventually you will get an error about the bootloader not being able to be installed.  Choose "Continue without a bootloader"
+Additional Screens will come up such as language, timezone, user account creation, and computer name.  Complete these with your information.
 At the end of the install select "Continue testing"
 
 ## Copy your Ubuntu image to the ZFS filesystem
