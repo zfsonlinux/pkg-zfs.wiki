@@ -259,6 +259,8 @@ lrwxrwxrwx 1 root root 4 Aug  8 13:25 /dev/ata-VBOX_HARDDISK_VBfbf70a2a-d7002bce
 
 **Answer** I don't know, but I tested it with CentOS 7.3.1611 and it works (however with one problem: it does not work with `grub2-install --boot-directory=/rpool/ROOT /dev/sda` executed inside `chroot /rpool/ROOT/`, it worked with `grub2-install --boot-directory=/boot /dev/sda`). If you want to use `rpool/ROOT/rhel` you should make another filesystem (`zfs create rpool/ROOT/rhel`), but I can't explain why this is (or not) practical. Maybe the benefit of using `rpool/ROOT/something` is something related to inheritance of options.
 
+**Answer** I tested with the sub-dataset under rpool/ROOT/centos7 and it worked (CentOS 7.5.1804).  Only after I exported the ZPOOL_VDEV_NAME_PATH=YES, the grub2-install command worked fine even without --boot-directory option passed, and grub2-mkconfig worked as well in the chroot environment.
+
 ```
 # zfs create rpool/ROOT
 # mkdir /mnt/tmp
