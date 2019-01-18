@@ -22,3 +22,7 @@ The compression algorithm is set to `zle` because it is the cheapest available a
 ### Step 4:  Enable the swap device:
 
     # swapon -av
+
+## Swap lockups
+
+On systems with extremely high memory pressure, using a zvol for swap can result in lockup, regardless of how much swap is still available.  This issue is currently being investigated in https://github.com/zfsonlinux/zfs/issues/7734
