@@ -4,6 +4,8 @@
 * Write OS to sd card, edit config.txt. Remove init=/usr/lib/raspi-config/init_resize.sh
 * create “ssh” file in boot partition to enable ssh
 
+<!-- exp with writing a comment -->
+
 Boot the rpi
 
 ### uncomment deb-src line in sources.list and update packages
