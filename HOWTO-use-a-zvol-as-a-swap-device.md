@@ -1,3 +1,5 @@
+**CAUTION**: for now swap on zvol may lead to deadlock, in this case please send your logs [here](https://github.com/zfsonlinux/zfs/issues/7734).
+
 ### Step 1: Create a volume dataset (zvol) for use as a swap device:
 
     # zfs create -V 4G -b $(getconf PAGESIZE) -o compression=zle \
