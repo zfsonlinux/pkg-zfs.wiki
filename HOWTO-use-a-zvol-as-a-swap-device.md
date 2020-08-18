@@ -1,7 +1,7 @@
 **CAUTION**: for now swap on zvol may lead to deadlock, in this case please send your logs [here](https://github.com/zfsonlinux/zfs/issues/7734).
 
 ### Info
-Linux swaps based on sysctl vm.page-cluster (https://www.kernel.org/doc/Documentation/sysctl/vm.txt) it defaults to 3 which is 2^3 pages (8 pages per swap operation, on x86 4 * 8kb = 32kb) thus blocksize could potentially be based on page-cluster. If using with zswap compression shouldn't be used as zswap will punt uncompressable pages to disk, zswap will also 'dedupe' same pages vs a compressed zvol which will still need to store same but swapped pages.
+Linux swaps based on sysctl vm.page-cluster (https://www.kernel.org/doc/Documentation/sysctl/vm.txt) it defaults to 3 which is 2^3 pages (8 pages per swap operation, on x86 8 * 4kb = 32kb) thus blocksize could potentially be based on page-cluster. If using with zswap compression shouldn't be used as zswap will punt uncompressable pages to disk, zswap will also 'dedupe' same pages vs a compressed zvol which will still need to store same but swapped pages.
 
 ### Step 1: Create a volume dataset (zvol) for use as a swap device:
 
