@@ -5,7 +5,7 @@ Linux swaps based on sysctl vm.page-cluster (https://www.kernel.org/doc/Document
 
 ### Step 1: Create a volume dataset (zvol) for use as a swap device:
 
-    # zfs create -V 4G -b $(getconf PAGESIZE ^ ) -o compression=zle \
+    # zfs create -V 4G -b $(getconf PAGESIZE) -o compression=zle \
           -o logbias=throughput -o sync=standard \
           -o primarycache=metadata -o secondarycache=none \
           -o com.sun:auto-snapshot=false rpool/swap
